@@ -153,12 +153,12 @@ def verify_donors(archive, output):
               "independent_human_speaker_claim":False,"training_allowed":False})
     return receipts
 
-def resource_snapshot():
+def resource_snapshot(enforce=True):
     disk=shutil.disk_usage(os.environ.get("RUNNER_TEMP","/tmp")).free
     mem=0
     for line in Path("/proc/meminfo").read_text().splitlines():
         if line.startswith("MemAvailable:"): mem=int(line.split()[1])*1024; break
-    need(disk>=25*1024**3 and mem>=4*1024**3,"STOP_RESOURCE_FLOOR")
+    if enforce: need(disk>=25*1024**3 and mem>=4*1024**3,"STOP_RESOURCE_FLOOR")
     return {"available_disk_bytes":disk,"available_ram_bytes":mem}
 
 def row_id(donor,phrase,speed):
@@ -269,7 +269,7 @@ def generate(model, binary, donor_archive, historical_dir, output, run_identity)
       "successful_native_calls":sum(bool(x["native_returned"]) for x in base_receipts)},
       "base_calls":base_receipts,"rows":rows,"denominator":12,
       "successful_rows":counts["success"],"failed_rows":counts["failed"],
-      "resources":{"before_generation":facts,"after_generation":resource_snapshot()},
+      "resources":{"before_generation":facts,"after_generation":resource_snapshot(enforce=False)},
       "historical_duplicate_check":duplicate_check,
       "historical_metadata_artifacts":history_index["artifact_ids"],
       "historical_audio_members_opened":False,
