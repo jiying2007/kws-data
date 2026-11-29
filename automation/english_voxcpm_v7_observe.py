@@ -17,6 +17,7 @@ import signal
 import struct
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SCHEMA = "english-voxcpm-v7-observer-v1"
