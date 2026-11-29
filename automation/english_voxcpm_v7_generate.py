@@ -162,11 +162,10 @@ def resource_snapshot(enforce=True):
     return {"available_disk_bytes":disk,"available_ram_bytes":mem}
 
 def row_id(donor,phrase,speed):
-    role="train" if donor["role"]=="train" else "dev"
-    voice="bella" if donor["id"].endswith("bella") else "aoede"
-    return f"{role}-{voice}-{phrase['candidate'].lower()}-{speed}"
+    identity=f"{donor['id']}|{phrase['candidate']}|{speed}"
+    return "clip-"+sha(identity.encode("utf-8"))[:20]
 
-def generate(model, binary, donor_archive, historical_dir, output, run_identity):
+def generate(model, binary, donor_archive, historical_dir, output, blind_output, run_identity):
     p=plan(); facts=resource_snapshot()
     import english_voxcpm_v7_history as history
     history_index=history.collect(historical_dir,donor_archive)
@@ -254,6 +253,39 @@ def generate(model, binary, donor_archive, historical_dir, output, run_identity)
             base_index+=1
     counts=Counter(r["generation_status"] for r in rows)
     duplicate_check=history.compare(rows,history_index)
+    blind_source_info=None
+    if counts["success"]==12 and duplicate_check["status"]=="PASS_NO_DUPLICATES":
+        blind_root=Path(blind_output)
+        need(not blind_root.exists(),"FRESH_BLIND_SOURCE_NO_RETRY")
+        blind_root.mkdir(mode=0o700,parents=True)
+        blind_rows=[]
+        for row in rows:
+            blind_row={key:row[key] for key in ("id","wav_path","pcm_path","pcm_samples",
+                         "wav_sha256","pcm_sha256","generation_status")}
+            blind_rows.append(blind_row)
+            for key in ("wav_path","pcm_path"):
+                raw=regular(root/row[key],16*1024**2)
+                dest=within(blind_root,row[key]); dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                with dest.open("xb") as handle: handle.write(raw)
+        blind_manifest={"schema":"english-voxcpm-v7-blind-source-v1","run":run_identity,
+          "denominator":12,"rows":blind_rows,"blind_to_target_text":True,
+          "target_text_included":False,"candidate_labels_included":False,"ipa_included":False,
+          "speed_labels_included":False,"donor_identity_included":False,
+          "training_allowed":False,"human_gold":False,"retry_count":0}
+        blind_raw=canonical(blind_manifest)
+        with (root/"BLIND_SOURCE.json").open("xb") as handle: handle.write(blind_raw)
+        with (blind_root/"BLIND_SOURCE.json").open("xb") as handle: handle.write(blind_raw)
+        blind_files=[]
+        for path in sorted(blind_root.rglob("*")):
+            need(not path.is_symlink(),"NO_BLIND_SOURCE_SYMLINK")
+            if path.is_file() and path.name!="FILES.json":
+                raw=regular(path,16*1024**2)
+                blind_files.append({"path":path.relative_to(blind_root).as_posix(),
+                    "bytes":len(raw),"sha256":sha(raw)})
+        write(blind_root/"FILES.json",{"schema":"english-voxcpm-v7-blind-files-v1",
+            "files":blind_files,"self_excluded":"FILES.json"})
+        blind_source_info={"sha256":sha(blind_raw),"file_count":len(blind_files),
+            "rows":12,"target_text_included":False,"candidate_labels_included":False}
     source={"schema":SCHEMA,"run":run_identity,"pipeline_commit":PIPELINE_SHA,
       "plan_sha256":sha(regular(PLAN)),"donor_artifact":{"run_id":DONOR_RUN,
       "artifact_id":DONOR_ARTIFACT,"sha256":DONOR_SHA256},"donors":donor_receipts,
@@ -272,7 +304,7 @@ def generate(model, binary, donor_archive, historical_dir, output, run_identity)
       "resources":{"before_generation":facts,"after_generation":resource_snapshot(enforce=False)},
       "historical_duplicate_check":duplicate_check,
       "historical_metadata_artifacts":history_index["artifact_ids"],
-      "historical_audio_members_opened":False,
+      "historical_audio_members_opened":False,"blind_source":blind_source_info,
       "retry_count":0,**FLAGS,"calibration_locked_bytes_opened":False}
     write(root/"SOURCE.json",source)
     write(root/"RESULT.json",{"schema":SCHEMA+"/result","status":"COMPLETE" if counts["success"]==12 and duplicate_check["status"]=="PASS_NO_DUPLICATES" else ("STOP_DUPLICATE_PCM" if duplicate_check["duplicate_count"] else "INCOMPLETE"),
@@ -288,6 +320,38 @@ def generate(model, binary, donor_archive, historical_dir, output, run_identity)
             entries.append({"path":path.relative_to(root).as_posix(),"bytes":len(raw),"sha256":sha(raw)})
     write(root/"FILES.json",{"schema":SCHEMA+"/files","files":entries,"self_excluded":"FILES.json"})
     return validate_source(root,run_identity)
+
+def validate_blind_source(root,expected_run=None):
+    root=Path(root)
+    inv=json.loads(regular(root/"FILES.json"))
+    need(inv.get("schema")=="english-voxcpm-v7-blind-files-v1","BLIND_FILE_SCHEMA")
+    actual={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    listed={x["path"] for x in inv["files"]}
+    need(actual==listed|{"FILES.json"} and len(listed)==len(inv["files"]),"CLOSED_BLIND_FILES")
+    for item in inv["files"]:
+        raw=regular(within(root,item["path"]),16*1024**2)
+        need(len(raw)==item["bytes"] and sha(raw)==item["sha256"],"BLIND_FILE_HASH")
+    source=json.loads(regular(root/"BLIND_SOURCE.json"))
+    need(source.get("schema")=="english-voxcpm-v7-blind-source-v1"
+      and source.get("denominator")==12 and source.get("training_allowed") is False
+      and source.get("human_gold") is False and source.get("retry_count")==0
+      and source.get("target_text_included") is False
+      and source.get("candidate_labels_included") is False
+      and source.get("ipa_included") is False and source.get("speed_labels_included") is False
+      and source.get("donor_identity_included") is False,"BLIND_LABEL_EXCLUSION")
+    if expected_run is not None: need(source.get("run")==expected_run,"BLIND_RUN_BINDING")
+    rows=source.get("rows"); need(type(rows) is list and len(rows)==12,"BLIND_12_ROWS")
+    allowed={"id","wav_path","pcm_path","pcm_samples","wav_sha256","pcm_sha256","generation_status"}
+    need(all(set(row)==allowed and row.get("generation_status")=="success" for row in rows),
+         "BLIND_ROW_FIELDS_ONLY")
+    for row in rows:
+        wav=regular(within(root,row["wav_path"]),16*1024**2)
+        pcm=regular(within(root,row["pcm_path"]),2*1024**2)
+        _,n,quality=inspect_wav(wav)
+        need(sha(wav)==row["wav_sha256"] and sha(pcm)==row["pcm_sha256"]
+          and len(pcm)==2*n==2*row["pcm_samples"] and quality["rail_fraction"]<=0.001
+          and 0.005<=quality["rms"]<=0.5,"BLIND_AUDIO_HASH_AND_QUALITY")
+    return source,rows
 
 def validate_source(root,expected_run=None):
     root=Path(root)
@@ -323,6 +387,15 @@ def validate_source(root,expected_run=None):
     need(duplicate_check.get("status")=="PASS_NO_DUPLICATES" and duplicate_check.get("duplicate_count")==0,
          "NO_HISTORICAL_OR_WITHIN_PILOT_PCM_DUPLICATES")
     result=json.loads(regular(root/"RESULT.json"))
+    blind=source.get("blind_source")
+    need(result.get("status")=="COMPLETE" and isinstance(blind,dict)
+         and blind.get("rows")==12 and blind.get("target_text_included") is False
+         and sha(regular(root/"BLIND_SOURCE.json"))==blind.get("sha256"),
+         "COMPLETE_BLIND_SOURCE_BINDING")
+    blind_manifest=json.loads(regular(root/"BLIND_SOURCE.json"))
+    need(len(blind_manifest.get("rows",[]))==12
+         and all(not ({"candidate","requested_text","ipa","speed","donor_id"} & set(row))
+                 for row in blind_manifest["rows"]),"BLIND_MANIFEST_NO_LABELS")
     need(result.get("status")=="COMPLETE" and result.get("denominator")==12 and result.get("successful_rows")==len(successful)
          and result.get("failed_rows")==12-len(successful),"SOURCE_RESULT_DENOMINATOR")
     return source,successful
@@ -332,13 +405,13 @@ def main():
     ap.add_argument("--source-check",action="store_true")
     ap.add_argument("--run",action="store_true")
     ap.add_argument("--model",type=Path); ap.add_argument("--binary",type=Path)
-    ap.add_argument("--donor-archive",type=Path); ap.add_argument("--historical-dir",type=Path); ap.add_argument("--output",type=Path)
+    ap.add_argument("--donor-archive",type=Path); ap.add_argument("--historical-dir",type=Path); ap.add_argument("--output",type=Path); ap.add_argument("--blind-output",type=Path)
     args=ap.parse_args()
     need(sum((args.source_check,args.run))==1,"EXACT_ONE_MODE")
     if args.source_check: print(json.dumps(source_check(),sort_keys=True)); return
-    need(args.model and args.binary and args.donor_archive and args.historical_dir and args.output,"RUN_ARGUMENTS")
+    need(args.model and args.binary and args.donor_archive and args.historical_dir and args.output and args.blind_output,"RUN_ARGUMENTS")
     identity={"repository":os.environ["GITHUB_REPOSITORY"],"commit":os.environ["GITHUB_SHA"],
       "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
       "event":os.environ["GITHUB_EVENT_NAME"]}
-    print(json.dumps({"status":"SOURCE_WRITTEN","successful_rows":len(generate(args.model,args.binary,args.donor_archive,args.historical_dir,args.output,identity)[1])},sort_keys=True))
+    print(json.dumps({"status":"SOURCE_WRITTEN","successful_rows":len(generate(args.model,args.binary,args.donor_archive,args.historical_dir,args.output,args.blind_output,identity)[1])},sort_keys=True))
 if __name__=="__main__": main()
