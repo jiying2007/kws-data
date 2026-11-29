@@ -321,8 +321,8 @@ def readback(*, provider, source_root, observer_root, plan, run_identity):
     source_check(plan)
     need(provider in PROVIDERS, "FIXED_PROVIDER")
     import english_voxcpm_v7_generate as generate
-    source, successful = generate.validate_source(source_root, run_identity)
-    need(len(successful) == 12, "SOURCE_COMPLETE_FOR_OBSERVATION_JOIN")
+    source, successful = generate.validate_blind_source(source_root, run_identity)
+    need(len(successful) == 12, "BLIND_SOURCE_COMPLETE_FOR_OBSERVATION_JOIN")
     source_sha = sha(regular(Path(source_root) / "BLIND_SOURCE.json"))
     root = None if observer_root is None else Path(observer_root)
     terminal = bool(root and (root / "RESULT.json").is_file() and (root / "FILES.json").is_file())
