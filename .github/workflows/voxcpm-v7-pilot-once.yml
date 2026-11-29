@@ -50,7 +50,7 @@ jobs:
           assert hashlib.sha256(Path('automation/english_voxcpm_v7_evaluate.py').read_bytes()).hexdigest() == plan['evaluator_code_sha256']
           assert plan['enabled'] is True and plan['training_allowed'] is False
           assert plan['retry_count'] == 0 and plan['maximum_calls_per_observer'] == 12
-          assert plan['maximum_total_model_calls'] == 60
+          assert plan['maximum_total_model_calls'] == 52
           PY
       - name: Run source tests under normal, optimized and stripped interpreters
         shell: bash
