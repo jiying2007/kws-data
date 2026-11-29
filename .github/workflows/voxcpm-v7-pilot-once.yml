@@ -195,9 +195,12 @@ jobs:
           Path(os.environ['RUNNER_TEMP'],'model-identity.json').write_text(json.dumps({'repository':repo,'revision':rev,'license':'Apache-2.0','files_sha256':actual},sort_keys=True,indent=2)+'\n')
           PY
           python3 -I -S -B - <<'PY'
-          import os,shutil
+          import json,os,shutil
+          from pathlib import Path
           free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free
-          print({"free_disk_before_gguf_conversion":free})
+          value={"free_disk_before_gguf_conversion":free}
+          Path(os.environ["RUNNER_TEMP"],"voxcpm-preflight","conversion.json").write_text(json.dumps(value,sort_keys=True,indent=2)+"\\n")
+          print(json.dumps(value,sort_keys=True))
           assert free >= 5*1024**3
           PY
           "$P" - "$RUNNER_TEMP/VoxCPM.cpp/scripts/convert_voxcpm_to_gguf.py" "$RUNNER_TEMP/OpenBMB-VoxCPM/src" "$RUNNER_TEMP/model" "$RUNNER_TEMP/model-f32.gguf" <<'PY'
@@ -227,7 +230,10 @@ jobs:
                   for b in iter(lambda:f.read(1048576),b''): h.update(b)
               return h.hexdigest()
           m=json.loads((r/'model-identity.json').read_text()); v=r/'VoxCPM.cpp'
-          x={'model_repository':'openbmb/VoxCPM1.5','model_revision':'09c7a389438c27100dfa4e6cda1f8f0dd0d2fbfa','model_license':'Apache-2.0','model_files_sha256':m['files_sha256'],
+          runner_preflight=json.loads((r/'voxcpm-preflight/runner.json').read_text())
+          conversion_preflight=json.loads((r/'voxcpm-preflight/conversion.json').read_text())
+          x={'runner_preflight':runner_preflight,'conversion_preflight':conversion_preflight,
+             'model_repository':'openbmb/VoxCPM1.5','model_revision':'09c7a389438c27100dfa4e6cda1f8f0dd0d2fbfa','model_license':'Apache-2.0','model_files_sha256':m['files_sha256'],
              'runtime_repository':'bluryar/VoxCPM.cpp','runtime_commit':'e5b89534e379c79b923c9969b79c3858d140bedb','runtime_license':'Apache-2.0',
              'converter_repository':'bluryar/VoxCPM.cpp','converter_commit':'e5b89534e379c79b923c9969b79c3858d140bedb','converter_license':'Apache-2.0',
              'model_python_repository':'OpenBMB/VoxCPM','model_python_commit':'300e4260b509066151d623dc9c0aa922cf82232b',
@@ -278,6 +284,8 @@ jobs:
             ${{ runner.temp }}/model-preparation.json
             ${{ runner.temp }}/model-identity.json
             ${{ runner.temp }}/apt-packages.txt
+            ${{ runner.temp }}/voxcpm-preflight/runner.json
+            ${{ runner.temp }}/voxcpm-preflight/conversion.json
           if-no-files-found: warn
           retention-days: 90
 
