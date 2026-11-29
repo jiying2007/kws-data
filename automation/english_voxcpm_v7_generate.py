@@ -5,11 +5,12 @@ are read from the immutable donor archive. Calibration/locked-test members are
 never extracted or opened. Output is research-only and permanently non-training.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, os, shutil, struct, subprocess, time, wave, zipfile
+import argparse, hashlib, json, math, os, shutil, struct, subprocess, sys, time, wave, zipfile
 from pathlib import Path
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 PLAN = ROOT / ".github/triggers/voxcpm-v7-pilot-plan.json"
 SCHEMA = "english-voxcpm-v7-source-v1"
 REPO = "jiying2007/kws-data"
@@ -25,8 +26,10 @@ MODEL_FILES = {
 }
 RUNTIME_REPO = "bluryar/VoxCPM.cpp"
 RUNTIME_COMMIT = "e5b89534e379c79b923c9969b79c3858d140bedb"
-CONVERTER_REPO = "OpenBMB/VoxCPM"
-CONVERTER_COMMIT = "300e4260b509066151d623dc9c0aa922cf82232b"
+CONVERTER_REPO = "bluryar/VoxCPM.cpp"
+CONVERTER_COMMIT = "e5b89534e379c79b923c9969b79c3858d140bedb"
+MODEL_PYTHON_REPO = "OpenBMB/VoxCPM"
+MODEL_PYTHON_COMMIT = "300e4260b509066151d623dc9c0aa922cf82232b"
 DONORS = (
     {"id":"synthetic-af_bella","role":"train","member":"wav/synthetic-af_bella.wav",
      "wav_sha256":"cb8103bb68e8888b68c85780e7b3b4dfe2eac0d7f48022e102e0268abb9dea59"},
@@ -84,6 +87,7 @@ def plan():
       "donor_artifact_sha256":DONOR_SHA256,"model_repository":MODEL_REPO,"model_revision":MODEL_REV,
       "model_files":MODEL_FILES,"runtime_repository":RUNTIME_REPO,"runtime_commit":RUNTIME_COMMIT,
       "converter_repository":CONVERTER_REPO,"converter_commit":CONVERTER_COMMIT,
+      "model_python_repository":MODEL_PYTHON_REPO,"model_python_commit":MODEL_PYTHON_COMMIT,
       "base_tts_calls":4,"final_audio_rows":12,"observer_calls_per_provider":12,
       "providers":["qwen","whisper","parakeet","phoneme"],"retry_count":0,
       "speed_factors":{"slow":0.92,"normal":1.0,"fast":1.08},
@@ -186,6 +190,8 @@ def generate(model, binary, donor_archive, historical_dir, model_preparation, ou
       and model_prep.get("runtime_commit")==RUNTIME_COMMIT
       and model_prep.get("converter_repository")==CONVERTER_REPO
       and model_prep.get("converter_commit")==CONVERTER_COMMIT
+      and model_prep.get("model_python_repository")==MODEL_PYTHON_REPO
+      and model_prep.get("model_python_commit")==MODEL_PYTHON_COMMIT
       and model_prep.get("model_gguf_sha256")==model_sha
       and model_prep.get("quantization")=="Q8_0+AudioVAE-F16"
       and model_prep.get("model_license")=="Apache-2.0"
