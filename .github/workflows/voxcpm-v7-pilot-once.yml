@@ -236,6 +236,7 @@ jobs:
           import hashlib,json,os,platform,subprocess
           from pathlib import Path
           r=Path(os.environ['RUNNER_TEMP'])
+          root=r/'OpenBMB-VoxCPM'
           def sha(p):
               h=hashlib.sha256()
               with Path(p).open('rb') as f:
