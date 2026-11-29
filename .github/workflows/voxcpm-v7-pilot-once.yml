@@ -1,0 +1,405 @@
+name: English KWS V7 VoxCPM 1.5 pilot and four blind observers
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/voxcpm-v7-pilot-once.yml
+      - .github/triggers/voxcpm-v7-pilot-plan.json
+      - automation/english_voxcpm_v7_*.py
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/voxcpm-v7-pilot-once.yml
+      - .github/triggers/voxcpm-v7-pilot-plan.json
+      - automation/english_voxcpm_v7_*.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: english-kws-voxcpm-v7-pilot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-contract:
+    if: github.repository == 'jiying2007/kws-data' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify frozen source, observer and evaluator identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B automation/english_voxcpm_v7_generate.py --source-check
+          python3 -I -S -B - <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'automation')
+          import english_voxcpm_v7_observe as observer
+          plan=json.loads(Path('.github/triggers/voxcpm-v7-pilot-plan.json').read_bytes())
+          observer.source_check(plan)
+          assert hashlib.sha256(Path('automation/english_voxcpm_v7_evaluate.py').read_bytes()).hexdigest() == plan['evaluator_code_sha256']
+          assert plan['enabled'] is True and plan['training_allowed'] is False
+          assert plan['retry_count'] == 0 and plan['maximum_calls_per_observer'] == 12
+          assert plan['maximum_total_model_calls'] == 60
+          PY
+      - name: Run source tests under normal, optimized and stripped interpreters
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B automation/test_english_voxcpm_v7_generate.py -v
+          python3 -I -S -B -O automation/test_english_voxcpm_v7_generate.py -v
+          python3 -I -S -B -OO automation/test_english_voxcpm_v7_generate.py -v
+          git diff --check
+          test -z "$(git status --porcelain)"
+
+  generate:
+    needs: source-contract
+    if: github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      source_ready: ${{ steps.pilot.outputs.source_ready }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Enforce exact first public main successor
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          p=json.loads(Path('.github/triggers/voxcpm-v7-pilot-plan.json').read_bytes())
+          e=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
+          assert os.environ['GITHUB_REPOSITORY']==p['repository']=='jiying2007/kws-data'
+          assert os.environ['GITHUB_REF']=='refs/heads/main' and os.environ['GITHUB_EVENT_NAME']=='push'
+          assert os.environ['GITHUB_RUN_ATTEMPT']=='1' and e['before']==p['main_before']
+          assert e['after']==os.environ['GITHUB_SHA'] and e['forced'] is False and e['deleted'] is False
+          assert e['repository']['private'] is False
+          assert subprocess.check_output(['git','rev-parse','HEAD^1'],text=True).strip()==p['main_before']
+          assert p['pipeline_commit']=='eb0c82309ef96214559d127216a5d053206334ac'
+          assert p['training_allowed'] is False and p['automatic_expansion'] is False
+          PY
+      - name: Check actual runner capacity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY'
+          import json, os, platform, shutil
+          from pathlib import Path
+          ram=next(int(x.split()[1])*1024 for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:'))
+          disk=shutil.disk_usage(os.environ['RUNNER_TEMP']).free
+          value={'machine':platform.machine(),'cpu_count':os.cpu_count(),'available_ram_bytes':ram,'available_disk_bytes':disk}
+          print(json.dumps(value,sort_keys=True))
+          assert value['machine']=='x86_64' and value['cpu_count']>=2 and ram>=4*1024**3 and disk>=8*1024**3
+          PY
+      - name: Download and authenticate donor and historical metadata archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/voxcpm-history"
+          python3 -I -S -B - <<'PY' > "$RUNNER_TEMP/artifacts.tsv"
+          import json
+          from pathlib import Path
+          p=json.loads(Path('.github/triggers/voxcpm-v7-pilot-plan.json').read_bytes())
+          print(f"{p['donor_artifact_id']}\t652901\t{p['donor_artifact_sha256']}")
+          for x in p['historical_artifacts']: print(f"{x['id']}\t{x['bytes']}\t{x['sha256']}")
+          PY
+          while IFS=$'\t' read -r id size digest; do
+            gh api "repos/jiying2007/kws-data/actions/artifacts/$id" > "$RUNNER_TEMP/$id.json"
+            python3 -I -S -B - "$RUNNER_TEMP/$id.json" "$id" "$size" "$digest" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1],encoding='utf-8'))
+          assert x['id']==int(sys.argv[2]) and x['expired'] is False and x['size_in_bytes']==int(sys.argv[3])
+          assert x['digest']=='sha256:'+sys.argv[4]
+          PY
+            curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/jiying2007/kws-data/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/voxcpm-history/$id.zip"
+            python3 -I -S -B - "$RUNNER_TEMP/voxcpm-history/$id.zip" "$size" "$digest" <<'PY'
+          import hashlib,os,sys
+          h=hashlib.sha256()
+          with open(sys.argv[1],'rb') as f:
+              for b in iter(lambda:f.read(1048576),b''): h.update(b)
+          assert os.path.getsize(sys.argv[1])==int(sys.argv[2]) and h.hexdigest()==sys.argv[3]
+          PY
+          done < "$RUNNER_TEMP/artifacts.tsv"
+          cp "$RUNNER_TEMP/voxcpm-history/14406282094.zip" "$RUNNER_TEMP/donor.zip"
+      - name: Install native build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends build-essential cmake ninja-build pkg-config libopenblas-dev libssl-dev libcurl4-openssl-dev ffmpeg
+          dpkg-query -W -f='${Package}=${Version}\n' build-essential cmake ninja-build pkg-config libopenblas-dev libssl-dev libcurl4-openssl-dev ffmpeg > "$RUNNER_TEMP/apt-packages.txt"
+      - name: Build pinned VoxCPM.cpp CPU runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/VoxCPM.cpp"
+          git -C "$RUNNER_TEMP/VoxCPM.cpp" remote add origin https://github.com/bluryar/VoxCPM.cpp.git
+          git -C "$RUNNER_TEMP/VoxCPM.cpp" fetch --depth 1 origin e5b89534e379c79b923c9969b79c3858d140bedb
+          git -C "$RUNNER_TEMP/VoxCPM.cpp" checkout --detach FETCH_HEAD
+          git -C "$RUNNER_TEMP/VoxCPM.cpp" submodule update --init --depth 1
+          test "$(git -C "$RUNNER_TEMP/VoxCPM.cpp" rev-parse HEAD)" = e5b89534e379c79b923c9969b79c3858d140bedb
+          grep -q 'Apache License' "$RUNNER_TEMP/VoxCPM.cpp/LICENSE"
+          cmake -S "$RUNNER_TEMP/VoxCPM.cpp" -B "$RUNNER_TEMP/VoxCPM.cpp/build" -DCMAKE_BUILD_TYPE=Release -DVOXCPM_BUILD_BENCHMARK=OFF -DVOXCPM_BUILD_TESTS=OFF
+          cmake --build "$RUNNER_TEMP/VoxCPM.cpp/build" --parallel 4
+          test -x "$RUNNER_TEMP/VoxCPM.cpp/build/examples/voxcpm_tts"
+          test -x "$RUNNER_TEMP/VoxCPM.cpp/build/examples/voxcpm_quantize"
+      - name: Convert official VoxCPM1.5 to Q8_0 plus AudioVAE F16
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/convert-venv"
+          P="$RUNNER_TEMP/convert-venv/bin/python"; I="$RUNNER_TEMP/convert-venv/bin/pip"
+          "$I" install --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu'
+          "$I" install --disable-pip-version-check --no-input 'numpy==2.2.6' 'safetensors==0.6.2' 'transformers==4.46.3' 'tokenizers==0.20.3' 'pydantic==2.12.5' 'huggingface-hub==0.36.2' 'gguf==0.17.1'
+          git init "$RUNNER_TEMP/OpenBMB-VoxCPM"
+          git -C "$RUNNER_TEMP/OpenBMB-VoxCPM" remote add origin https://github.com/OpenBMB/VoxCPM.git
+          git -C "$RUNNER_TEMP/OpenBMB-VoxCPM" fetch --depth 1 origin 300e4260b509066151d623dc9c0aa922cf82232b
+          git -C "$RUNNER_TEMP/OpenBMB-VoxCPM" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/OpenBMB-VoxCPM" rev-parse HEAD)" = 300e4260b509066151d623dc9c0aa922cf82232b
+          grep -q 'Apache-2.0' "$RUNNER_TEMP/OpenBMB-VoxCPM/pyproject.toml"
+          "$I" install --disable-pip-version-check --no-input --no-deps -e "$RUNNER_TEMP/OpenBMB-VoxCPM"
+          "$P" - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          from huggingface_hub import HfApi,snapshot_download
+          repo='openbmb/VoxCPM1.5'; rev='09c7a389438c27100dfa4e6cda1f8f0dd0d2fbfa'
+          info=HfApi().model_info(repo,revision=rev,files_metadata=True)
+          assert (getattr(info.card_data,'license',None) or '').lower() in ('apache-2.0','apache 2.0')
+          root=Path(os.environ['RUNNER_TEMP'])/'model'
+          snapshot_download(repo_id=repo,revision=rev,local_dir=root)
+          expected={'model.safetensors':'7e97ee2cd2ca891662f7da368921df08368a616410afe67461253e4dcd3823cc','audiovae.pth':'8160987a7f10acd4c49b72a9a3e974c0b5c1c786538cd4bcaac5f2df388c0f14'}
+          actual={}
+          for name,want in expected.items():
+              h=hashlib.sha256()
+              with (root/name).open('rb') as f:
+                  for b in iter(lambda:f.read(1048576),b''): h.update(b)
+              actual[name]=h.hexdigest(); assert actual[name]==want
+          Path(os.environ['RUNNER_TEMP'],'model-identity.json').write_text(json.dumps({'repository':repo,'revision':rev,'license':'Apache-2.0','files_sha256':actual},sort_keys=True,indent=2)+'\n')
+          PY
+          "$P" "$RUNNER_TEMP/VoxCPM.cpp/scripts/convert_voxcpm_to_gguf.py" "$RUNNER_TEMP/model" --output "$RUNNER_TEMP/model-f32.gguf"
+          "$RUNNER_TEMP/VoxCPM.cpp/build/examples/voxcpm_quantize" --input "$RUNNER_TEMP/model-f32.gguf" --output "$RUNNER_TEMP/model-q8-audiovae-f16.gguf" --type Q8_0 --audio-vae-mode f16 --threads 4
+          test -s "$RUNNER_TEMP/model-q8-audiovae-f16.gguf"
+      - name: Record exact model preparation evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY' > "$RUNNER_TEMP/model-preparation.json"
+          import hashlib,json,os,platform,subprocess
+          from pathlib import Path
+          r=Path(os.environ['RUNNER_TEMP'])
+          def sha(p):
+              h=hashlib.sha256()
+              with Path(p).open('rb') as f:
+                  for b in iter(lambda:f.read(1048576),b''): h.update(b)
+              return h.hexdigest()
+          m=json.loads((r/'model-identity.json').read_text()); v=r/'VoxCPM.cpp'
+          x={'model_repository':'openbmb/VoxCPM1.5','model_revision':'09c7a389438c27100dfa4e6cda1f8f0dd0d2fbfa','model_license':'Apache-2.0','model_files_sha256':m['files_sha256'],
+             'runtime_repository':'bluryar/VoxCPM.cpp','runtime_commit':'e5b89534e379c79b923c9969b79c3858d140bedb','runtime_license':'Apache-2.0',
+             'converter_repository':'OpenBMB/VoxCPM','converter_commit':'300e4260b509066151d623dc9c0aa922cf82232b','converter_license':'Apache-2.0',
+             'quantization':'Q8_0+AudioVAE-F16','model_gguf_sha256':sha(r/'model-q8-audiovae-f16.gguf'),'f32_gguf_sha256':sha(r/'model-f32.gguf'),
+             'tts_binary_sha256':sha(v/'build/examples/voxcpm_tts'),'quantizer_binary_sha256':sha(v/'build/examples/voxcpm_quantize'),
+             'converter_script_sha256':sha(v/'scripts/convert_voxcpm_to_gguf.py'),'python_version':platform.python_version(),
+             'platform':platform.platform(),'cmake_version':subprocess.check_output(['cmake','--version'],text=True).splitlines()[0],
+             'ffmpeg_version':subprocess.check_output(['ffmpeg','-version'],text=True).splitlines()[0],'cpu_count':os.cpu_count(),'training_allowed':False}
+          print(json.dumps(x,sort_keys=True,indent=2))
+          PY
+      - name: Run exactly four native VoxCPM calls and create twelve fixed variants
+        id: pilot
+        shell: bash
+        run: |
+          set -uo pipefail
+          python3 -I -S -B automation/english_voxcpm_v7_generate.py --run --model "$RUNNER_TEMP/model-q8-audiovae-f16.gguf" --binary "$RUNNER_TEMP/VoxCPM.cpp/build/examples/voxcpm_tts" --donor-archive "$RUNNER_TEMP/donor.zip" --historical-dir "$RUNNER_TEMP/voxcpm-history" --model-preparation "$RUNNER_TEMP/model-preparation.json" --output "$RUNNER_TEMP/source" --blind-output "$RUNNER_TEMP/blind-source"
+          rc=$?
+          if [ "$rc" -eq 0 ]; then echo 'source_ready=true' >> "$GITHUB_OUTPUT"; else echo 'source_ready=false' >> "$GITHUB_OUTPUT"; fi
+          exit "$rc"
+      - name: Upload source and exact generation receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voxcpm-v7-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/source/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Upload target-free blind audio source
+        if: steps.pilot.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voxcpm-v7-blind-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/blind-source/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload model preparation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voxcpm-v7-model-preparation-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/model-preparation.json
+            ${{ runner.temp }}/model-identity.json
+            ${{ runner.temp }}/apt-packages.txt
+          if-no-files-found: warn
+          retention-days: 90
+
+  observers:
+    needs: generate
+    if: needs.generate.result == 'success' && needs.generate.outputs.source_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [qwen, whisper, parakeet, phoneme]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: voxcpm-v7-blind-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/blind-source
+      - name: Install pinned ASR observer dependencies
+        env:
+          PROVIDER: ${{ matrix.provider }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/observer-venv"
+          P="$RUNNER_TEMP/observer-venv/bin/pip"
+          if [ "$PROVIDER" = 'parakeet' ]; then
+            "$P" install --disable-pip-version-check --no-input 'huggingface-hub==0.36.2' 'hf-xet==1.2.0'
+          else
+            if [ "$PROVIDER" = 'phoneme' ]; then
+              "$P" install --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu'
+            else
+              "$P" install --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu' 'torchaudio==2.9.1+cpu'
+            fi
+            if [ "$PROVIDER" = 'qwen' ]; then "$P" install --disable-pip-version-check --no-input 'qwen-asr==0.0.6' 'huggingface-hub==0.36.2'; fi
+            if [ "$PROVIDER" = 'whisper' ]; then "$P" install --disable-pip-version-check --no-input 'openai-whisper==20250625'; fi
+            if [ "$PROVIDER" = 'phoneme' ]; then "$P" install --disable-pip-version-check --no-input 'transformers==4.46.3' 'huggingface-hub==0.36.2' 'numpy==1.26.4'; fi
+          fi
+          "$RUNNER_TEMP/observer-venv/bin/python" -I -m pip check
+          "$RUNNER_TEMP/observer-venv/bin/python" -I -m pip freeze > "$RUNNER_TEMP/observer-freeze.txt"
+      - name: Execute one blind pass for this observer
+        id: observe
+        env:
+          PROVIDER: ${{ matrix.provider }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/observer-venv/bin/python" -I -S -B - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,'automation')
+          import english_voxcpm_v7_observe as observer
+          plan=json.loads(Path('.github/triggers/voxcpm-v7-pilot-plan.json').read_bytes())
+          identity={'repository':os.environ['GITHUB_REPOSITORY'],'commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'event':os.environ['GITHUB_EVENT_NAME']}
+          result=observer.run(provider=os.environ['PROVIDER'],source_root=Path(os.environ['RUNNER_TEMP'])/'blind-source',output_root=Path(os.environ['RUNNER_TEMP'])/'observer-output',asset_root=Path(os.environ['RUNNER_TEMP'])/'observer-assets',plan=plan,run_identity=identity)
+          print(json.dumps({'provider':os.environ['PROVIDER'],'status':result['status'],'actual_forward_attempts':result['actual_forward_attempts'],'native_forward_returns':result['native_forward_returns']},sort_keys=True))
+          PY
+      - name: Record UNKNOWN when observer did not start
+        if: always()
+        env:
+          PROVIDER: ${{ matrix.provider }}
+          STEP_OUTCOME: ${{ steps.observe.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/observer-output"
+          if [ ! -d "$O" ]; then
+            mkdir -p "$O"
+            python3 -I -S -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          x={'stage':os.environ['PROVIDER'],'run':{'repository':os.environ['GITHUB_REPOSITORY'],'commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'event':os.environ['GITHUB_EVENT_NAME']},'command_step_outcome':os.environ.get('STEP_OUTCOME') or 'skipped','has_terminal_result':False,'diagnostic_only':True,'training_allowed':False,'retry_count':0,'missing_terminal_is_zero':False,'actual_model_calls':None}
+          Path(os.environ['RUNNER_TEMP'],'observer-output','UNOBSERVED.json').write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+          PY
+          fi
+      - name: Upload observer receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voxcpm-v7-observer-${{ matrix.provider }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/observer-output/
+            ${{ runner.temp }}/observer-freeze.txt
+          if-no-files-found: warn
+          retention-days: 90
+
+  evaluate:
+    needs: [generate, observers]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/source
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-blind-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/blind-source
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-qwen-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/qwen
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-whisper-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/whisper
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-parakeet-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/parakeet
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-phoneme-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/phoneme
+      - name: Reconstruct exact four-observer receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/blind-source" "$RUNNER_TEMP/observers"
+          python3 -I -S -B automation/english_voxcpm_v7_evaluate.py --source "$RUNNER_TEMP/source" --blind-source "$RUNNER_TEMP/blind-source" --observers "$RUNNER_TEMP/observers" --output "$RUNNER_TEMP/evaluation"
+      - name: Upload final acceptance report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voxcpm-v7-pilot-evaluation-${{ github.run_id }}
+          path: ${{ runner.temp }}/evaluation/
+          if-no-files-found: warn
+          retention-days: 90
