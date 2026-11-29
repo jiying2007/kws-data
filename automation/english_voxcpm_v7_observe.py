@@ -210,7 +210,7 @@ def _execute_rows(provider, source_root, rows, output, run_identity, source_sha,
         except BaseException as exc:
             progress.update(status="failed", error=type(exc).__name__ + ": " + str(exc)[:2000])
             write(directory / "FAILED.json", base | progress)
-            if not isinstance(exc, Exception):
+            if not isinstance(exc, Exception) or isinstance(exc, TimeoutError):
                 raise
 
 
@@ -268,7 +268,9 @@ def run(*, provider, source_root, output_root, asset_root, plan, run_identity):
         signal.alarm(0)
         backend, lock = (loaded[:3], loaded[3]) if provider == "phoneme" else loaded
         write(output / "MODEL_LOCK.json", lock)
+        signal.alarm(2040)
         _execute_rows(provider, source_root, rows, output, run_identity, source_sha, backend, ledger)
+        signal.alarm(0)
     except BaseException as exc:
         failure = type(exc).__name__ + ": " + str(exc)[:2000]
     finally:
