@@ -30,6 +30,7 @@ CONVERTER_REPO = "bluryar/VoxCPM.cpp"
 CONVERTER_COMMIT = "e5b89534e379c79b923c9969b79c3858d140bedb"
 MODEL_PYTHON_REPO = "OpenBMB/VoxCPM"
 MODEL_PYTHON_COMMIT = "300e4260b509066151d623dc9c0aa922cf82232b"
+MODEL_PYTHON_AUDIO_VAE_SHA256 = "cabe57717c94437ace644b8da7fa4db811a5bdacb437e341a875f890bf8308f9"
 DONORS = (
     {"id":"synthetic-af_bella","role":"train","member":"wav/synthetic-af_bella.wav",
      "wav_sha256":"cb8103bb68e8888b68c85780e7b3b4dfe2eac0d7f48022e102e0268abb9dea59"},
@@ -88,6 +89,7 @@ def plan():
       "model_files":MODEL_FILES,"runtime_repository":RUNTIME_REPO,"runtime_commit":RUNTIME_COMMIT,
       "converter_repository":CONVERTER_REPO,"converter_commit":CONVERTER_COMMIT,
       "model_python_repository":MODEL_PYTHON_REPO,"model_python_commit":MODEL_PYTHON_COMMIT,
+      "model_python_audio_vae_sha256":MODEL_PYTHON_AUDIO_VAE_SHA256,
       "base_tts_calls":4,"final_audio_rows":12,"observer_calls_per_provider":12,
       "providers":["qwen","whisper","parakeet","phoneme"],"retry_count":0,
       "speed_factors":{"slow":0.92,"normal":1.0,"fast":1.08},
@@ -192,6 +194,7 @@ def generate(model, binary, donor_archive, historical_dir, model_preparation, ou
       and model_prep.get("converter_commit")==CONVERTER_COMMIT
       and model_prep.get("model_python_repository")==MODEL_PYTHON_REPO
       and model_prep.get("model_python_commit")==MODEL_PYTHON_COMMIT
+      and model_prep.get("model_python_audio_vae_sha256")==MODEL_PYTHON_AUDIO_VAE_SHA256
       and model_prep.get("model_gguf_sha256")==model_sha
       and model_prep.get("quantization")=="Q8_0+AudioVAE-F16"
       and model_prep.get("model_license")=="Apache-2.0"
@@ -316,6 +319,8 @@ def generate(model, binary, donor_archive, historical_dir, model_preparation, ou
       "source_model_files_sha256":MODEL_FILES,"quantization":"Q8_0+AudioVAE-F16",
       "model_gguf_sha256":model_sha,"runtime_repository":RUNTIME_REPO,"runtime_license":"Apache-2.0",
       "converter_license":"Apache-2.0",
+      "model_python_repository":MODEL_PYTHON_REPO,"model_python_commit":MODEL_PYTHON_COMMIT,
+      "model_python_audio_vae_sha256":MODEL_PYTHON_AUDIO_VAE_SHA256,
       "runtime_commit":RUNTIME_COMMIT,"converter_repository":CONVERTER_REPO,
       "converter_commit":CONVERTER_COMMIT,"backend":"cpu","threads":8,
       "inference_timesteps":10,"cfg_value":2.0,"native_calls":4,
