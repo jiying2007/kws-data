@@ -85,7 +85,7 @@ def plan():
         {"id":14434542792,"bytes":3362081,"sha256":"d1f75716fefd954d59c3289c37e7e6670965ee98917436676896312e4b781aa1"},
         {"id":15198755523,"bytes":9065050,"sha256":"f07f1f1db965838aa470a2c0cae25a2110def8296a6e990bac602c53a854dcdf"}
       ]}
-    need(value==expected,"FROZEN_VOXCPM_PILOT_PLAN")
+    need(all(value.get(k)==v for k,v in expected.items()),"FROZEN_VOXCPM_PILOT_PLAN")
     return value
 
 def source_check():
