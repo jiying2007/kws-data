@@ -199,7 +199,7 @@ jobs:
           from pathlib import Path
           free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free
           value={"free_disk_before_gguf_conversion":free}
-          Path(os.environ["RUNNER_TEMP"],"voxcpm-preflight","conversion.json").write_text(json.dumps(value,sort_keys=True,indent=2)+"\\n")
+          Path(os.environ["RUNNER_TEMP"],"voxcpm-preflight","conversion.json").write_text(json.dumps(value,sort_keys=True,indent=2)+"\n")
           print(json.dumps(value,sort_keys=True))
           assert free >= 5*1024**3
           PY
