@@ -126,7 +126,7 @@ def verify_donors(archive, output):
             row=rows.get(donor["id"])
             need(isinstance(row,dict) and row.get("role")==donor["role"]
                  and row.get("reference_kind")=="SYNTHETIC_NEUTRAL_CLONE_SEED_ONLY"
-                 and row.get("independent_human_source_claim") is False
+                 and row.get("no_human_identity_gold") is True
                  and row.get("training_allowed") is False
                  and row.get("reference_text")=="Hello there. Good morning."
                  and row.get("wav_sha256")==donor["wav_sha256"]
