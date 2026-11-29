@@ -102,15 +102,15 @@ def verify_donors(archive, output):
         need("MANIFEST.json" in names,"DONOR_MANIFEST_PRESENT")
         manifest=json.loads(z.read("MANIFEST.json"))
         need(manifest.get("record_kind")=="SYNTHETIC_VOICE_CLONING_REFERENCES_ONLY"
-             and manifest.get("human_gold") is False
-             and manifest.get("independent_human_source_claim") is False
-             and manifest.get("training_allowed") is False,"SYNTHETIC_DONOR_ONLY")
+             and manifest.get("human_gold") is False,"SYNTHETIC_DONOR_ONLY")
         rows={r["id"]:r for r in manifest.get("rows",[])}
         receipts=[]
         for donor in DONORS:
             row=rows.get(donor["id"])
             need(isinstance(row,dict) and row.get("role")==donor["role"]
                  and row.get("reference_kind")=="SYNTHETIC_NEUTRAL_CLONE_SEED_ONLY"
+                 and row.get("independent_human_source_claim") is False
+                 and row.get("training_allowed") is False
                  and row.get("reference_text")=="Hello there. Good morning."
                  and row.get("wav_sha256")==donor["wav_sha256"]
                  and row.get("sample_rate")==16000,"EXACT_ALLOWED_DONOR_METADATA")
