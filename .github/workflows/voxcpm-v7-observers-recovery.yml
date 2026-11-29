@@ -1,0 +1,236 @@
+name: VoxCPM V7 four-observer recovery on frozen generated audio
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/voxcpm-v7-observers-recovery.yml
+      - .github/triggers/voxcpm-v7-observer-recovery-plan.json
+      - automation/voxcpm_observer_recovery.py
+      - automation/voxcpm_observer_recovery_evaluate.py
+      - automation/test_voxcpm_observer_recovery.py
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/voxcpm-v7-observers-recovery.yml
+      - .github/triggers/voxcpm-v7-observer-recovery-plan.json
+      - automation/voxcpm_observer_recovery.py
+      - automation/voxcpm_observer_recovery_evaluate.py
+      - automation/test_voxcpm_observer_recovery.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: voxcpm-v7-observer-recovery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-contract:
+    if: github.repository == 'jiying2007/kws-data' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify recovery contract without model imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B automation/voxcpm_observer_recovery.py --source-check
+          python3 -I -S -B automation/test_voxcpm_observer_recovery.py -v
+          git diff --check
+          test -z "$(git status --porcelain)"
+
+  observers:
+    needs: source-contract
+    if: github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [qwen, whisper, parakeet, phoneme]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Download and authenticate the existing blind VoxCPM audio packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/blind-source"
+          python3 -I -S -B - <<'PY' > "$RUNNER_TEMP/source-artifact.tsv"
+          import json
+          from pathlib import Path
+          p=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
+          x=p['source_artifacts']['blind']
+          print(f"{x['id']}\t{x['bytes']}\t{x['sha256']}\t{x['name']}")
+          PY
+          IFS=$'\t' read -r id size digest name < "$RUNNER_TEMP/source-artifact.tsv"
+          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id" -o "$RUNNER_TEMP/artifact.json"
+          python3 -I -S -B - "$RUNNER_TEMP/artifact.json" "$id" "$size" "$digest" "$name" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1],encoding='utf-8'))
+          assert x['id']==int(sys.argv[2]) and x['expired'] is False and x['size_in_bytes']==int(sys.argv[3])
+          assert x['digest']=='sha256:'+sys.argv[4] and x['name']==sys.argv[5]
+          PY
+          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/blind-source.zip"
+          python3 -I -S -B - "$RUNNER_TEMP/blind-source.zip" "$size" "$digest" <<'PY'
+          import hashlib,os,sys
+          h=hashlib.sha256()
+          with open(sys.argv[1],'rb') as f:
+              for b in iter(lambda:f.read(1048576),b''): h.update(b)
+          assert os.path.getsize(sys.argv[1])==int(sys.argv[2]) and h.hexdigest()==sys.argv[3]
+          PY
+          unzip -q "$RUNNER_TEMP/blind-source.zip" -d "$RUNNER_TEMP/blind-source"
+      - name: Install pinned observer dependencies in an active virtual environment
+        env:
+          PROVIDER: ${{ matrix.provider }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/observer-venv"
+          P="$RUNNER_TEMP/observer-venv/bin/pip"
+          if [ "$PROVIDER" = 'parakeet' ]; then
+            "$P" install --disable-pip-version-check --no-input 'huggingface-hub==0.36.2' 'hf-xet==1.2.0'
+          else
+            if [ "$PROVIDER" = 'phoneme' ]; then
+              "$P" install --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu'
+            else
+              "$P" install --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu' 'torchaudio==2.9.1+cpu'
+            fi
+            if [ "$PROVIDER" = 'qwen' ]; then "$P" install --disable-pip-version-check --no-input 'qwen-asr==0.0.6' 'huggingface-hub==0.36.2'; fi
+            if [ "$PROVIDER" = 'whisper' ]; then "$P" install --disable-pip-version-check --no-input 'openai-whisper==20250625'; fi
+            if [ "$PROVIDER" = 'phoneme' ]; then "$P" install --disable-pip-version-check --no-input 'transformers==4.46.3' 'huggingface-hub==0.36.2' 'numpy==1.26.4'; fi
+          fi
+          "$RUNNER_TEMP/observer-venv/bin/python" -I -m pip check
+          "$RUNNER_TEMP/observer-venv/bin/python" -I -m pip freeze > "$RUNNER_TEMP/observer-freeze.txt"
+      - name: Execute the first real observer forwards on the reused VoxCPM packet
+        id: observe
+        env:
+          PROVIDER: ${{ matrix.provider }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/observer-output" "$RUNNER_TEMP/observer-assets"
+          "$RUNNER_TEMP/observer-venv/bin/python" -I -B automation/voxcpm_observer_recovery.py --run --provider "$PROVIDER" --blind-source "$RUNNER_TEMP/blind-source" --output "$RUNNER_TEMP/observer-output/$PROVIDER" --assets "$RUNNER_TEMP/observer-assets/$PROVIDER"
+      - name: Record UNKNOWN if observer did not start
+        if: always()
+        env:
+          PROVIDER: ${{ matrix.provider }}
+          STEP_OUTCOME: ${{ steps.observe.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/observer-output/$PROVIDER"
+          if [ ! -d "$O" ]; then
+            mkdir -p "$O"
+            python3 -I -S -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
+          x={'stage':os.environ['PROVIDER'],'run':p['source_run'],'command_step_outcome':os.environ.get('STEP_OUTCOME') or 'skipped',
+             'has_terminal_result':False,'diagnostic_only':True,'training_allowed':False,'retry_count':0,
+             'missing_terminal_is_zero':False,'actual_model_calls':None}
+          Path(os.environ['RUNNER_TEMP'],'observer-output',os.environ['PROVIDER'],'UNOBSERVED.json').write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+          PY
+          fi
+      - name: Upload observer recovery receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voxcpm-v7-observer-recovery-${{ matrix.provider }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/observer-output/${{ matrix.provider }}/
+          if-no-files-found: warn
+          retention-days: 90
+
+  evaluate:
+    needs: [observers]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Download and authenticate original VoxCPM source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/blind-source"
+          python3 -I -S -B - <<'PY' > "$RUNNER_TEMP/source-artifacts.tsv"
+          import json
+          from pathlib import Path
+          p=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
+          for key in ('full','blind'):
+              x=p['source_artifacts'][key]
+              print(f"{key}\t{x['id']}\t{x['bytes']}\t{x['sha256']}\t{x['name']}")
+          PY
+          while IFS=$'\t' read -r key id size digest name; do
+            curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id" -o "$RUNNER_TEMP/$key-meta.json"
+            python3 -I -S -B - "$RUNNER_TEMP/$key-meta.json" "$id" "$size" "$digest" "$name" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1],encoding='utf-8'))
+          assert x['id']==int(sys.argv[2]) and x['expired'] is False and x['size_in_bytes']==int(sys.argv[3])
+          assert x['digest']=='sha256:'+sys.argv[4] and x['name']==sys.argv[5]
+          PY
+            curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$key.zip"
+            python3 -I -S -B - "$RUNNER_TEMP/$key.zip" "$size" "$digest" <<'PY'
+          import hashlib,os,sys
+          h=hashlib.sha256()
+          with open(sys.argv[1],'rb') as f:
+              for b in iter(lambda:f.read(1048576),b''): h.update(b)
+          assert os.path.getsize(sys.argv[1])==int(sys.argv[2]) and h.hexdigest()==sys.argv[3]
+          PY
+            if [ "$key" = 'full' ]; then unzip -q "$RUNNER_TEMP/full.zip" -d "$RUNNER_TEMP/source"; else unzip -q "$RUNNER_TEMP/blind.zip" -d "$RUNNER_TEMP/blind-source"; fi
+          done < "$RUNNER_TEMP/source-artifacts.tsv"
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-recovery-qwen-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/qwen
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-recovery-whisper-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/whisper
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-recovery-parakeet-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/parakeet
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        continue-on-error: true
+        with:
+          name: voxcpm-v7-observer-recovery-phoneme-${{ github.run_id }}
+          path: ${{ runner.temp }}/observers/phoneme
+      - name: Independently join all four recovery receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evaluation" "$RUNNER_TEMP/observers"
+          python3 -I -S -B automation/voxcpm_observer_recovery_evaluate.py --source "$RUNNER_TEMP/source" --blind-source "$RUNNER_TEMP/blind-source" --observers "$RUNNER_TEMP/observers" --output "$RUNNER_TEMP/evaluation"
+      - name: Upload observer recovery evaluation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voxcpm-v7-observer-recovery-evaluation-${{ github.run_id }}
+          path: ${{ runner.temp }}/evaluation/
+          if-no-files-found: warn
+          retention-days: 90
