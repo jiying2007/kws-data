@@ -1,0 +1,298 @@
+"""One-shot VoxCPM V7 pilot: 4 native calls -> 12 deterministic speed variants.
+
+Only the two explicitly selected TRAIN/DEVELOPMENT synthetic donor WAV members
+are read from the immutable donor archive. Calibration/locked-test members are
+never extracted or opened. Output is research-only and permanently non-training.
+"""
+from __future__ import annotations
+import argparse, hashlib, json, os, shutil, subprocess, time, wave, zipfile
+from pathlib import Path
+from collections import Counter
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = ROOT / ".github/triggers/voxcpm-v7-pilot-plan.json"
+SCHEMA = "english-voxcpm-v7-source-v1"
+REPO = "jiying2007/kws-data"
+PIPELINE_SHA = "eb0c82309ef96214559d127216a5d053206334ac"
+DONOR_RUN = 44256271861
+DONOR_ARTIFACT = 14406282094
+DONOR_SHA256 = "8b86b46759f6f2bd084cd37e1c804c72058fe52ec57f6c221c912eeca96092e5"
+MODEL_REPO = "openbmb/VoxCPM1.5"
+MODEL_REV = "09c7a389438c27100dfa4e6cda1f8f0dd0d2fbfa"
+MODEL_FILES = {
+    "model.safetensors": "7e97ee2cd2ca891662f7da368921df08368a616410afe67461253e4dcd3823cc",
+    "audiovae.pth": "8160987a7f10acd4c49b72a9a3e974c0b5c1c786538cd4bcaac5f2df388c0f14",
+}
+RUNTIME_REPO = "bluryar/VoxCPM.cpp"
+RUNTIME_COMMIT = "e5b89534e379c79b923c9969b79c3858d140bedb"
+CONVERTER_REPO = "OpenBMB/VoxCPM"
+CONVERTER_COMMIT = "300e4260b509066151d623dc9c0aa922cf82232b"
+DONORS = (
+    {"id":"synthetic-af_bella","role":"train","member":"wav/synthetic-af_bella.wav",
+     "wav_sha256":"cb8103bb68e8888b68c85780e7b3b4dfe2eac0d7f48022e102e0268abb9dea59"},
+    {"id":"synthetic-af_aoede","role":"development","member":"wav/synthetic-af_aoede.wav",
+     "wav_sha256":"9cbc06a7b4829ac90c68ae1bb609fd2a013e8537ffa4ec687c11c7ee38c3742a"},
+)
+PHRASES = (
+    {"candidate":"MERO","text":"Hey Mero.","ipa":"/heɪ ˈmɛroʊ/"},
+    {"candidate":"VOSEN","text":"Hey Vosen.","ipa":"/heɪ ˈvoʊ.sən/"},
+)
+SPEEDS = (("slow",0.92),("normal",1.0),("fast",1.08))
+FLAGS = {"diagnostic_only":True,"training_allowed":False,"human_gold":False,
+         "independent_human_speaker_claim":False,"product_promotion_allowed":False}
+
+def need(value, code):
+    if not value: raise ValueError(code)
+
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+
+def canonical(value):
+    return (json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+
+def write(path,value):
+    path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open("xb") as f: f.write(canonical(value))
+    return {"path":path.relative_to(path.parents[len(path.parts)-1]).as_posix() if False else path.name,
+            "bytes":path.stat().st_size,"sha256":sha(path.read_bytes())}
+
+def regular(path,limit=128*1024**2):
+    path=Path(path)
+    need(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=limit,"REGULAR_BOUNDED_FILE")
+    return path.read_bytes()
+
+def plan():
+    value=json.loads(regular(PLAN,1024*1024))
+    expected={"schema":"english-voxcpm-v7-pilot-plan-v1","repository":REPO,
+      "enabled":True,"main_before":"5902f1f8d4fdc8096a864eb5d814c253d6f58ff2",
+      "pipeline_commit":PIPELINE_SHA,"donor_run_id":DONOR_RUN,"donor_artifact_id":DONOR_ARTIFACT,
+      "donor_artifact_sha256":DONOR_SHA256,"model_repository":MODEL_REPO,"model_revision":MODEL_REV,
+      "model_files":MODEL_FILES,"runtime_repository":RUNTIME_REPO,"runtime_commit":RUNTIME_COMMIT,
+      "converter_repository":CONVERTER_REPO,"converter_commit":CONVERTER_COMMIT,
+      "base_tts_calls":4,"final_audio_rows":12,"observer_calls_per_provider":12,
+      "providers":["qwen","whisper","parakeet","phoneme"],"retry_count":0,
+      "speed_factors":{"slow":0.92,"normal":1.0,"fast":1.08},
+      "training_allowed":False,"calibration_locked_bytes_opened":False,
+      "automatic_expansion":False}
+    need(value==expected,"FROZEN_VOXCPM_PILOT_PLAN")
+    return value
+
+def source_check():
+    p=plan()
+    return {"status":"SOURCE_ONLY","plan_sha256":sha(regular(PLAN)),
+      "base_tts_calls":p["base_tts_calls"],"final_audio_rows":p["final_audio_rows"],
+      "providers":p["providers"],"model_calls":0,"training_allowed":False,
+      "calibration_locked_bytes_opened":False}
+
+def inspect_wav(raw):
+    import io
+    with wave.open(io.BytesIO(raw),"rb") as w:
+        need((w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getcomptype())==(1,2,16000,"NONE"),
+             "PCM16_MONO_16K_WAV")
+        n=w.getnframes(); pcm=w.readframes(n)
+        need(n>=3200 and len(pcm)==n*2 and not w.readframes(1),"COMPLETE_PCM_WAV")
+    return pcm,n
+
+def verify_donors(archive, output):
+    """Read only MANIFEST.json and the two allowed TRAIN/DEV WAV members."""
+    archive=Path(archive); output=Path(output)
+    need(sha(regular(archive,256*1024**2))==DONOR_SHA256,"DONOR_ARTIFACT_SHA256")
+    output.mkdir(mode=0o700,parents=True,exist_ok=False)
+    with zipfile.ZipFile(archive,"r") as z:
+        names=set(z.namelist())
+        need("MANIFEST.json" in names,"DONOR_MANIFEST_PRESENT")
+        manifest=json.loads(z.read("MANIFEST.json"))
+        need(manifest.get("record_kind")=="SYNTHETIC_VOICE_CLONING_REFERENCES_ONLY"
+             and manifest.get("human_gold") is False
+             and manifest.get("independent_human_source_claim") is False
+             and manifest.get("training_allowed") is False,"SYNTHETIC_DONOR_ONLY")
+        rows={r["id"]:r for r in manifest.get("rows",[])}
+        receipts=[]
+        for donor in DONORS:
+            row=rows.get(donor["id"])
+            need(isinstance(row,dict) and row.get("role")==donor["role"]
+                 and row.get("reference_kind")=="SYNTHETIC_NEUTRAL_CLONE_SEED_ONLY"
+                 and row.get("reference_text")=="Hello there. Good morning."
+                 and row.get("wav_sha256")==donor["wav_sha256"]
+                 and row.get("sample_rate")==16000,"EXACT_ALLOWED_DONOR_METADATA")
+            # This is the only audio member read for this donor.
+            raw=z.read(donor["member"])
+            need(sha(raw)==donor["wav_sha256"],"ALLOWED_DONOR_WAV_SHA256")
+            pcm,n=inspect_wav(raw)
+            dest=output/(donor["id"]+".wav")
+            with dest.open("xb") as f:f.write(raw)
+            receipts.append({"id":donor["id"],"role":donor["role"],"member":donor["member"],
+              "wav_sha256":sha(raw),"pcm_sha256":sha(pcm),"pcm_samples":n,
+              "reference_text":"Hello there. Good morning.","human_gold":False})
+    return receipts
+
+def resource_snapshot():
+    disk=shutil.disk_usage(os.environ.get("RUNNER_TEMP","/tmp")).free
+    mem=0
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        if line.startswith("MemAvailable:"): mem=int(line.split()[1])*1024; break
+    need(disk>=25*1024**3 and mem>=4*1024**3,"STOP_RESOURCE_FLOOR")
+    return {"available_disk_bytes":disk,"available_ram_bytes":mem}
+
+def row_id(donor,phrase,speed):
+    role="train" if donor["role"]=="train" else "dev"
+    voice="bella" if donor["id"].endswith("bella") else "aoede"
+    return f"{role}-{voice}-{phrase['candidate'].lower()}-{speed}"
+
+def generate(model, binary, donor_archive, output, run_identity):
+    p=plan(); facts=resource_snapshot()
+    root=Path(output)
+    need(not root.exists(),"FRESH_OUTPUT_NO_RETRY")
+    root.mkdir(mode=0o700,parents=True)
+    donor_root=root/"donors"
+    donor_receipts=verify_donors(donor_archive,donor_root)
+    ffmpeg=subprocess.run(["ffmpeg","-version"],capture_output=True,text=True,check=True).stdout.splitlines()[0]
+    model=Path(model).resolve(); binary=Path(binary).resolve()
+    need(model.is_file() and binary.is_file() and os.access(binary,os.X_OK),"PINNED_MODEL_AND_RUNTIME")
+    model_sha=sha(regular(model,8*1024**3))
+    base_root=root/"bases"; base_root.mkdir()
+    rows=[]; base_receipts=[]; base_index=0
+    started=time.monotonic()
+    for donor,donor_receipt in zip(DONORS,donor_receipts):
+        prompt=donor_root/(donor["id"]+".wav")
+        for phrase in PHRASES:
+            base_id=f"{donor['id']}-{phrase['candidate'].lower()}"
+            base_path=base_root/(base_id+".wav")
+            base_record={"base_id":base_id,"donor_id":donor["id"],"donor_role":donor["role"],
+              "candidate":phrase["candidate"],"requested_text":phrase["text"],"ipa":phrase["ipa"],
+              "prompt_wav_sha256":donor_receipt["wav_sha256"],"prompt_text":"Hello there. Good morning.",
+              "model_path_sha256":model_sha,"runtime_commit":RUNTIME_COMMIT,
+              "backend":"cpu","threads":8,"inference_timesteps":10,"cfg_value":2.0,
+              "native_attempts":0,"native_returned":False}
+            write(root/"bases"/(base_id+".started.json"),base_record)
+            try:
+                cmd=[str(binary),"--model-path",str(model),"--prompt-audio",str(prompt),
+                     "--prompt-text","Hello there. Good morning.","--text",phrase["text"],
+                     "--output",str(base_path),"--backend","cpu","--threads","8",
+                     "--inference-timesteps","10","--cfg-value","2.0"]
+                base_record["native_attempts"]=1
+                write(root/"bases"/(base_id+".attempt.json"),base_record)
+                completed=subprocess.run(cmd,capture_output=True,text=True,timeout=900,check=False)
+                need(completed.returncode==0 and base_path.is_file(),"VOXCPM_NATIVE_CALL_FAILED_NO_RETRY")
+                base_raw=regular(base_path,64*1024**2)
+                base_record.update({"native_returned":True,"base_wav_sha256":sha(base_raw),
+                  "base_wav_bytes":len(base_raw),"stdout_tail":completed.stdout[-1000:],
+                  "stderr_tail":completed.stderr[-1000:]})
+                write(root/"bases"/(base_id+".returned.json"),base_record)
+                base_ok=True
+            except Exception as exc:
+                base_record.update({"native_returned":False,"failure_type":type(exc).__name__,
+                                    "failure":str(exc)[:1000]})
+                write(root/"bases"/(base_id+".failed.json"),base_record)
+                base_ok=False
+            base_receipts.append(base_record)
+            for speed,factor in SPEEDS:
+                rid=row_id(donor,phrase,speed)
+                row={"id":rid,"donor_id":donor["id"],"source_role":donor["role"],
+                  "source_group_id":donor["id"],"candidate":phrase["candidate"],
+                  "requested_text":phrase["text"],"ipa":phrase["ipa"],"speed":speed,
+                  "tempo_factor":factor,"base_id":base_id,"base_wav_sha256":base_record.get("base_wav_sha256"),
+                  "generation_status":"not_started","tts_attempts":1 if base_ok else base_record["native_attempts"],
+                  "tts_returned":base_ok,"retry_count":0,"training_allowed":False,
+                  "human_gold":False,"independent_human_speaker_claim":False}
+                if base_ok:
+                    out=root/"rows"/rid/"audio.wav"; out.parent.mkdir(parents=True,exist_ok=False)
+                    cmd=["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-n","-i",str(base_path),
+                         "-filter:a",f"atempo={factor:.2f}","-ac","1","-ar","16000",
+                         "-c:a","pcm_s16le",str(out)]
+                    try:
+                        proc=subprocess.run(cmd,capture_output=True,text=True,timeout=180,check=False)
+                        need(proc.returncode==0 and out.is_file(),"TEMPO_DERIVATION_FAILED")
+                        wav=regular(out,16*1024**2); pcm,n=inspect_wav(wav)
+                        row.update({"generation_status":"success","wav_path":f"rows/{rid}/audio.wav",
+                          "pcm_path":f"rows/{rid}/audio.pcm","wav_sha256":sha(wav),
+                          "pcm_sha256":sha(pcm),"pcm_samples":n,"wav_bytes":len(wav),
+                          "duration_seconds":n/16000,"tempo_tool":ffmpeg,
+                          "derivation":"ffmpeg atempo on exact base waveform; then mono PCM16 16k",
+                          "derivation_parent_sha256":base_record["base_wav_sha256"]})
+                        with (out.parent/"audio.pcm").open("xb") as f:f.write(pcm)
+                    except Exception as exc:
+                        row.update({"generation_status":"failed","failure_type":type(exc).__name__,
+                                    "failure":str(exc)[:500]})
+                else:
+                    row.update({"generation_status":"failed","failure_type":"BASE_TTS_FAILED",
+                                "failure":"base synthesis failed; no retry"})
+                rows.append(row)
+                write(root/"rows"/rid/"ROW.json",row)
+            base_index+=1
+    counts=Counter(r["generation_status"] for r in rows)
+    source={"schema":SCHEMA,"run":run_identity,"pipeline_commit":PIPELINE_SHA,
+      "plan_sha256":sha(regular(PLAN)),"donor_artifact":{"run_id":DONOR_RUN,
+      "artifact_id":DONOR_ARTIFACT,"sha256":DONOR_SHA256},"donors":donor_receipts,
+      "tts":{"model_repository":MODEL_REPO,"model_revision":MODEL_REV,
+      "model_gguf_sha256":model_sha,"runtime_repository":RUNTIME_REPO,
+      "runtime_commit":RUNTIME_COMMIT,"converter_repository":CONVERTER_REPO,
+      "converter_commit":CONVERTER_COMMIT,"backend":"cpu","threads":8,
+      "inference_timesteps":10,"cfg_value":2.0,"native_calls":4,
+      "successful_native_calls":sum(bool(x["native_returned"]) for x in base_receipts)},
+      "base_calls":base_receipts,"rows":rows,"denominator":12,
+      "successful_rows":counts["success"],"failed_rows":counts["failed"],
+      "retry_count":0,**FLAGS,"calibration_locked_bytes_opened":False}
+    write(root/"SOURCE.json",source)
+    write(root/"RESULT.json",{"schema":SCHEMA+"/result","status":"COMPLETE" if counts["success"]==12 else "INCOMPLETE",
+      "run":run_identity,"denominator":12,"successful_rows":counts["success"],
+      "failed_rows":counts["failed"],"native_tts_calls":4,
+      "successful_native_calls":source["tts"]["successful_native_calls"],
+      "retry_count":0,"elapsed_seconds":round(time.monotonic()-started,3),**FLAGS})
+    entries=[]
+    for path in sorted(root.rglob("*")):
+        need(not path.is_symlink(),"NO_SYMLINK_OUTPUT")
+        if path.is_file() and path.name!="FILES.json":
+            raw=regular(path,64*1024**2)
+            entries.append({"path":path.relative_to(root).as_posix(),"bytes":len(raw),"sha256":sha(raw)})
+    write(root/"FILES.json",{"schema":SCHEMA+"/files","files":entries,"self_excluded":"FILES.json"})
+    return validate_source(root,run_identity)
+
+def validate_source(root,expected_run=None):
+    root=Path(root)
+    inv=json.loads(regular(root/"FILES.json"))
+    need(inv.get("schema")==SCHEMA+"/files","SOURCE_FILE_SCHEMA")
+    actual={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    listed={x["path"] for x in inv["files"]}
+    need(actual==listed|{"FILES.json"} and len(listed)==len(inv["files"]),"CLOSED_SOURCE_FILES")
+    for item in inv["files"]:
+        raw=regular(root/item["path"],64*1024**2)
+        need(len(raw)==item["bytes"] and sha(raw)==item["sha256"],"SOURCE_FILE_HASH")
+    source=json.loads(regular(root/"SOURCE.json"))
+    need(source.get("schema")==SCHEMA and source.get("training_allowed") is False
+      and source.get("diagnostic_only") is True and source.get("retry_count")==0
+      and source.get("calibration_locked_bytes_opened") is False,"SOURCE_BOUNDARY")
+    if expected_run is not None: need(source.get("run")==expected_run,"SOURCE_RUN_BINDING")
+    rows=source.get("rows"); need(type(rows) is list and len(rows)==12,"FIXED_12_ROWS")
+    expected={(d["id"],p["candidate"],s[0]) for d in DONORS for p in PHRASES for s in SPEEDS}
+    actual={(r["donor_id"],r["candidate"],r["speed"]) for r in rows}
+    need(actual==expected,"EXACT_PILOT_MATRIX")
+    successful=[]
+    for row in rows:
+        need(row.get("retry_count")==0 and row.get("training_allowed") is False
+             and row.get("human_gold") is False,"ROW_RESEARCH_ONLY")
+        if row["generation_status"]=="success":
+            wav=regular(root/row["wav_path"],16*1024**2); pcm=regular(root/row["pcm_path"],2*1024**2)
+            _,n=inspect_wav(wav)
+            need(sha(wav)==row["wav_sha256"] and sha(pcm)==row["pcm_sha256"]
+                 and len(pcm)==2*n==2*row["pcm_samples"],"ROW_AUDIO_HASH_GEOMETRY")
+            successful.append(row)
+    result=json.loads(regular(root/"RESULT.json"))
+    need(result.get("denominator")==12 and result.get("successful_rows")==len(successful)
+         and result.get("failed_rows")==12-len(successful),"SOURCE_RESULT_DENOMINATOR")
+    return source,successful
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--source-check",action="store_true")
+    ap.add_argument("--run",action="store_true")
+    ap.add_argument("--model",type=Path); ap.add_argument("--binary",type=Path)
+    ap.add_argument("--donor-archive",type=Path); ap.add_argument("--output",type=Path)
+    args=ap.parse_args()
+    need(sum((args.source_check,args.run))==1,"EXACT_ONE_MODE")
+    if args.source_check: print(json.dumps(source_check(),sort_keys=True)); return
+    need(args.model and args.binary and args.donor_archive and args.output,"RUN_ARGUMENTS")
+    identity={"repository":os.environ["GITHUB_REPOSITORY"],"commit":os.environ["GITHUB_SHA"],
+      "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
+      "event":os.environ["GITHUB_EVENT_NAME"]}
+    print(json.dumps({"status":"SOURCE_WRITTEN","successful_rows":len(generate(args.model,args.binary,args.donor_archive,args.output,identity)[1])},sort_keys=True))
+if __name__=="__main__": main()
