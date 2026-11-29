@@ -2,7 +2,7 @@
   "schema": "english-voxcpm-v7-pilot-plan-v1",
   "repository": "jiying2007/kws-data",
   "enabled": true,
-  "main_before": "dd05fb67016d1c33c270052d13b0ab9a85aac74e",
+  "main_before": "cda53809489d970185d8c891627af7731bfe6482",
   "pipeline_commit": "eb0c82309ef96214559d127216a5d053206334ac",
   "donor_run_id": 44256271861,
   "donor_artifact_id": 14406282094,
@@ -98,5 +98,21 @@
     "observer_forward_calls": 0,
     "model_inference_started": false,
     "failure": "conversion.json could not be written because voxcpm-preflight directory was not created"
-  }
+  },
+  "superseded_runs": [
+    {
+      "run_id": 46222083653,
+      "native_tts_calls": 0,
+      "observer_forward_calls": 0,
+      "model_inference_started": false,
+      "stop": "preflight directory missing before GGUF conversion"
+    },
+    {
+      "run_id": 46222829471,
+      "native_tts_calls": 0,
+      "observer_forward_calls": 0,
+      "model_inference_started": false,
+      "stop": "model-preparation receipt referenced undefined digest() helper after successful GGUF conversion"
+    }
+  ]
 }
