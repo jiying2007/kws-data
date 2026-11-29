@@ -149,7 +149,8 @@ def verify_donors(archive, output):
             with dest.open("xb") as f:f.write(raw)
             receipts.append({"id":donor["id"],"role":donor["role"],"member":donor["member"],
               "wav_sha256":sha(raw),"pcm_sha256":sha(pcm),"pcm_samples":n,"rms":quality["rms"],"peak":quality["peak"],
-              "reference_text":"Hello there. Good morning.","human_gold":False})
+              "reference_text":"Hello there. Good morning.","human_gold":False,
+              "independent_human_speaker_claim":False,"training_allowed":False})
     return receipts
 
 def resource_snapshot():
@@ -256,14 +257,19 @@ def generate(model, binary, donor_archive, historical_dir, output, run_identity)
     source={"schema":SCHEMA,"run":run_identity,"pipeline_commit":PIPELINE_SHA,
       "plan_sha256":sha(regular(PLAN)),"donor_artifact":{"run_id":DONOR_RUN,
       "artifact_id":DONOR_ARTIFACT,"sha256":DONOR_SHA256},"donors":donor_receipts,
-      "tts":{"model_repository":MODEL_REPO,"model_revision":MODEL_REV,
-      "model_gguf_sha256":model_sha,"runtime_repository":RUNTIME_REPO,
+      "donor_model":{"repository":"hexgrad/Kokoro-82M","revision":"f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "license":"Apache-2.0","voice_preset_derivative_rights":"NOT_ASSERTED"},
+      "tts":{"model_repository":MODEL_REPO,"model_revision":MODEL_REV,"model_license":"Apache-2.0",
+      "source_model_files_sha256":MODEL_FILES,"quantization":"Q8_0+AudioVAE-F16",
+      "model_gguf_sha256":model_sha,"runtime_repository":RUNTIME_REPO,"runtime_license":"Apache-2.0",
+      "converter_license":"Apache-2.0",
       "runtime_commit":RUNTIME_COMMIT,"converter_repository":CONVERTER_REPO,
       "converter_commit":CONVERTER_COMMIT,"backend":"cpu","threads":8,
       "inference_timesteps":10,"cfg_value":2.0,"native_calls":4,
       "successful_native_calls":sum(bool(x["native_returned"]) for x in base_receipts)},
       "base_calls":base_receipts,"rows":rows,"denominator":12,
       "successful_rows":counts["success"],"failed_rows":counts["failed"],
+      "resources":{"before_generation":facts,"after_generation":resource_snapshot()},
       "historical_duplicate_check":duplicate_check,
       "historical_metadata_artifacts":history_index["artifact_ids"],
       "historical_audio_members_opened":False,
