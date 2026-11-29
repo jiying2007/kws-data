@@ -214,7 +214,8 @@ jobs:
           m=json.loads((r/'model-identity.json').read_text()); v=r/'VoxCPM.cpp'
           x={'model_repository':'openbmb/VoxCPM1.5','model_revision':'09c7a389438c27100dfa4e6cda1f8f0dd0d2fbfa','model_license':'Apache-2.0','model_files_sha256':m['files_sha256'],
              'runtime_repository':'bluryar/VoxCPM.cpp','runtime_commit':'e5b89534e379c79b923c9969b79c3858d140bedb','runtime_license':'Apache-2.0',
-             'converter_repository':'OpenBMB/VoxCPM','converter_commit':'300e4260b509066151d623dc9c0aa922cf82232b','converter_license':'Apache-2.0',
+             'converter_repository':'bluryar/VoxCPM.cpp','converter_commit':'e5b89534e379c79b923c9969b79c3858d140bedb','converter_license':'Apache-2.0',
+             'model_python_repository':'OpenBMB/VoxCPM','model_python_commit':'300e4260b509066151d623dc9c0aa922cf82232b',
              'quantization':'Q8_0+AudioVAE-F16','model_gguf_sha256':sha(r/'model-q8-audiovae-f16.gguf'),'f32_gguf_sha256':sha(r/'model-f32.gguf'),
              'tts_binary_sha256':sha(v/'build/examples/voxcpm_tts'),'quantizer_binary_sha256':sha(v/'build/examples/voxcpm_quantize'),
              'converter_script_sha256':sha(v/'scripts/convert_voxcpm_to_gguf.py'),'python_version':platform.python_version(),
