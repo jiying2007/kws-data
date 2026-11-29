@@ -429,6 +429,8 @@ def readback(*, provider, source_root, observer_root, plan, run_identity):
         elif terminal:
             need(not progress["input_started"], "TERMINAL_STARTED_ROW_NEEDS_FAILURE_OR_CAPTURE")
             progress["status"] = "not_started"
+        else:
+            progress["status"] = "unknown"
         if terminal:
             claimed = result["rows"][index]
             need(all(type(claimed.get(k)) is type(v) and claimed.get(k) == v for k, v in progress.items()),
