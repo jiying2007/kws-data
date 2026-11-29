@@ -5,7 +5,7 @@ are read from the immutable donor archive. Calibration/locked-test members are
 never extracted or opened. Output is research-only and permanently non-training.
 """
 from __future__ import annotations
-import argparse, hashlib, json, os, shutil, subprocess, time, wave, zipfile
+import argparse, hashlib, json, math, os, shutil, struct, subprocess, time, wave, zipfile
 from pathlib import Path
 from collections import Counter
 
@@ -46,6 +46,12 @@ def need(value, code):
 
 def sha(raw): return hashlib.sha256(raw).hexdigest()
 
+def file_sha(path):
+    h=hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda:stream.read(1024*1024),b""): h.update(block)
+    return h.hexdigest()
+
 def canonical(value):
     return (json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
 
@@ -72,7 +78,13 @@ def plan():
       "providers":["qwen","whisper","parakeet","phoneme"],"retry_count":0,
       "speed_factors":{"slow":0.92,"normal":1.0,"fast":1.08},
       "training_allowed":False,"calibration_locked_bytes_opened":False,
-      "automatic_expansion":False}
+      "automatic_expansion":False,
+      "historical_artifacts":[
+        {"id":14422271973,"bytes":4505217,"sha256":"26396073f5be2f91e35575bedb586737405162388e32bfe85633ed3d796a9583"},
+        {"id":14429578824,"bytes":3359173,"sha256":"34cf7879f974f62c9f6046a72a964002f30bf59d2186a423ac382a76ff69d0e9"},
+        {"id":14434542792,"bytes":3362081,"sha256":"d1f75716fefd954d59c3289c37e7e6670965ee98917436676896312e4b781aa1"},
+        {"id":15198755523,"bytes":9065050,"sha256":"f07f1f1db965838aa470a2c0cae25a2110def8296a6e990bac602c53a854dcdf"}
+      ]}
     need(value==expected,"FROZEN_VOXCPM_PILOT_PLAN")
     return value
 
@@ -89,8 +101,13 @@ def inspect_wav(raw):
         need((w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getcomptype())==(1,2,16000,"NONE"),
              "PCM16_MONO_16K_WAV")
         n=w.getnframes(); pcm=w.readframes(n)
-        need(n>=3200 and len(pcm)==n*2 and not w.readframes(1),"COMPLETE_PCM_WAV")
-    return pcm,n
+        need(3200<=n<=240000 and len(pcm)==n*2 and not w.readframes(1),"COMPLETE_PCM_WAV")
+    values=[x[0] for x in struct.iter_unpack("<h",pcm)]
+    peak=max(abs(v) for v in values)/32768.0
+    rms=math.sqrt(sum(v*v for v in values)/(len(values)*32768.0**2))
+    rail=sum(abs(v)>=32767 for v in values)/len(values)
+    return pcm,n,{"peak":peak,"rms":rms,"rail_fraction":rail,
+                  "clipped_samples":sum(abs(v)>=32767 for v in values)}
 
 def verify_donors(archive, output):
     """Read only MANIFEST.json and the two allowed TRAIN/DEV WAV members."""
@@ -117,11 +134,11 @@ def verify_donors(archive, output):
             # This is the only audio member read for this donor.
             raw=z.read(donor["member"])
             need(sha(raw)==donor["wav_sha256"],"ALLOWED_DONOR_WAV_SHA256")
-            pcm,n=inspect_wav(raw)
+            pcm,n,quality=inspect_wav(raw)
             dest=output/(donor["id"]+".wav")
             with dest.open("xb") as f:f.write(raw)
             receipts.append({"id":donor["id"],"role":donor["role"],"member":donor["member"],
-              "wav_sha256":sha(raw),"pcm_sha256":sha(pcm),"pcm_samples":n,
+              "wav_sha256":sha(raw),"pcm_sha256":sha(pcm),"pcm_samples":n,"rms":quality["rms"],"peak":quality["peak"],
               "reference_text":"Hello there. Good morning.","human_gold":False})
     return receipts
 
@@ -138,8 +155,10 @@ def row_id(donor,phrase,speed):
     voice="bella" if donor["id"].endswith("bella") else "aoede"
     return f"{role}-{voice}-{phrase['candidate'].lower()}-{speed}"
 
-def generate(model, binary, donor_archive, output, run_identity):
+def generate(model, binary, donor_archive, historical_dir, output, run_identity):
     p=plan(); facts=resource_snapshot()
+    import english_voxcpm_v7_history as history
+    history_index=history.collect(historical_dir,donor_archive)
     root=Path(output)
     need(not root.exists(),"FRESH_OUTPUT_NO_RETRY")
     root.mkdir(mode=0o700,parents=True)
@@ -148,7 +167,7 @@ def generate(model, binary, donor_archive, output, run_identity):
     ffmpeg=subprocess.run(["ffmpeg","-version"],capture_output=True,text=True,check=True).stdout.splitlines()[0]
     model=Path(model).resolve(); binary=Path(binary).resolve()
     need(model.is_file() and binary.is_file() and os.access(binary,os.X_OK),"PINNED_MODEL_AND_RUNTIME")
-    model_sha=sha(regular(model,8*1024**3))
+    model_sha=file_sha(model)
     base_root=root/"bases"; base_root.mkdir()
     rows=[]; base_receipts=[]; base_index=0
     started=time.monotonic()
@@ -202,11 +221,14 @@ def generate(model, binary, donor_archive, output, run_identity):
                     try:
                         proc=subprocess.run(cmd,capture_output=True,text=True,timeout=180,check=False)
                         need(proc.returncode==0 and out.is_file(),"TEMPO_DERIVATION_FAILED")
-                        wav=regular(out,16*1024**2); pcm,n=inspect_wav(wav)
+                        wav=regular(out,16*1024**2); pcm,n,quality=inspect_wav(wav)
+                        need(0.005<=quality["rms"]<=0.5 and quality["rail_fraction"]<=0.001,
+                             "AUDIO_LEVEL_OR_CLIPPING_GATE")
                         row.update({"generation_status":"success","wav_path":f"rows/{rid}/audio.wav",
                           "pcm_path":f"rows/{rid}/audio.pcm","wav_sha256":sha(wav),
                           "pcm_sha256":sha(pcm),"pcm_samples":n,"wav_bytes":len(wav),
-                          "duration_seconds":n/16000,"tempo_tool":ffmpeg,
+                          "duration_seconds":n/16000,"rms":quality["rms"],"peak":quality["peak"],
+                          "rail_fraction":quality["rail_fraction"],"clipped_samples":quality["clipped_samples"],"tempo_tool":ffmpeg,
                           "derivation":"ffmpeg atempo on exact base waveform; then mono PCM16 16k",
                           "derivation_parent_sha256":base_record["base_wav_sha256"]})
                         with (out.parent/"audio.pcm").open("xb") as f:f.write(pcm)
@@ -220,6 +242,7 @@ def generate(model, binary, donor_archive, output, run_identity):
                 write(root/"rows"/rid/"ROW.json",row)
             base_index+=1
     counts=Counter(r["generation_status"] for r in rows)
+    duplicate_check=history.compare(rows,history_index)
     source={"schema":SCHEMA,"run":run_identity,"pipeline_commit":PIPELINE_SHA,
       "plan_sha256":sha(regular(PLAN)),"donor_artifact":{"run_id":DONOR_RUN,
       "artifact_id":DONOR_ARTIFACT,"sha256":DONOR_SHA256},"donors":donor_receipts,
@@ -231,9 +254,12 @@ def generate(model, binary, donor_archive, output, run_identity):
       "successful_native_calls":sum(bool(x["native_returned"]) for x in base_receipts)},
       "base_calls":base_receipts,"rows":rows,"denominator":12,
       "successful_rows":counts["success"],"failed_rows":counts["failed"],
+      "historical_duplicate_check":duplicate_check,
+      "historical_metadata_artifacts":history_index["artifact_ids"],
+      "historical_audio_members_opened":False,
       "retry_count":0,**FLAGS,"calibration_locked_bytes_opened":False}
     write(root/"SOURCE.json",source)
-    write(root/"RESULT.json",{"schema":SCHEMA+"/result","status":"COMPLETE" if counts["success"]==12 else "INCOMPLETE",
+    write(root/"RESULT.json",{"schema":SCHEMA+"/result","status":"COMPLETE" if counts["success"]==12 and duplicate_check["status"]=="PASS_NO_DUPLICATES" else ("STOP_DUPLICATE_PCM" if duplicate_check["duplicate_count"] else "INCOMPLETE"),
       "run":run_identity,"denominator":12,"successful_rows":counts["success"],
       "failed_rows":counts["failed"],"native_tts_calls":4,
       "successful_native_calls":source["tts"]["successful_native_calls"],
@@ -272,12 +298,16 @@ def validate_source(root,expected_run=None):
              and row.get("human_gold") is False,"ROW_RESEARCH_ONLY")
         if row["generation_status"]=="success":
             wav=regular(root/row["wav_path"],16*1024**2); pcm=regular(root/row["pcm_path"],2*1024**2)
-            _,n=inspect_wav(wav)
+            _,n,quality=inspect_wav(wav)
             need(sha(wav)==row["wav_sha256"] and sha(pcm)==row["pcm_sha256"]
-                 and len(pcm)==2*n==2*row["pcm_samples"],"ROW_AUDIO_HASH_GEOMETRY")
+                 and len(pcm)==2*n==2*row["pcm_samples"] and quality["rail_fraction"]<=0.001
+                 and 0.005<=quality["rms"]<=0.5,"ROW_AUDIO_HASH_GEOMETRY_AND_QUALITY")
             successful.append(row)
+    duplicate_check=source.get("historical_duplicate_check",{})
+    need(duplicate_check.get("status")=="PASS_NO_DUPLICATES" and duplicate_check.get("duplicate_count")==0,
+         "NO_HISTORICAL_OR_WITHIN_PILOT_PCM_DUPLICATES")
     result=json.loads(regular(root/"RESULT.json"))
-    need(result.get("denominator")==12 and result.get("successful_rows")==len(successful)
+    need(result.get("status")=="COMPLETE" and result.get("denominator")==12 and result.get("successful_rows")==len(successful)
          and result.get("failed_rows")==12-len(successful),"SOURCE_RESULT_DENOMINATOR")
     return source,successful
 
@@ -286,13 +316,13 @@ def main():
     ap.add_argument("--source-check",action="store_true")
     ap.add_argument("--run",action="store_true")
     ap.add_argument("--model",type=Path); ap.add_argument("--binary",type=Path)
-    ap.add_argument("--donor-archive",type=Path); ap.add_argument("--output",type=Path)
+    ap.add_argument("--donor-archive",type=Path); ap.add_argument("--historical-dir",type=Path); ap.add_argument("--output",type=Path)
     args=ap.parse_args()
     need(sum((args.source_check,args.run))==1,"EXACT_ONE_MODE")
     if args.source_check: print(json.dumps(source_check(),sort_keys=True)); return
-    need(args.model and args.binary and args.donor_archive and args.output,"RUN_ARGUMENTS")
+    need(args.model and args.binary and args.donor_archive and args.historical_dir and args.output,"RUN_ARGUMENTS")
     identity={"repository":os.environ["GITHUB_REPOSITORY"],"commit":os.environ["GITHUB_SHA"],
       "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
       "event":os.environ["GITHUB_EVENT_NAME"]}
-    print(json.dumps({"status":"SOURCE_WRITTEN","successful_rows":len(generate(args.model,args.binary,args.donor_archive,args.output,identity)[1])},sort_keys=True))
+    print(json.dumps({"status":"SOURCE_WRITTEN","successful_rows":len(generate(args.model,args.binary,args.donor_archive,args.historical_dir,args.output,identity)[1])},sort_keys=True))
 if __name__=="__main__": main()
