@@ -24,7 +24,7 @@ def normalize_ipa(tokens):
 def expected_ipa(candidate):
     return "heɪmɛroʊ" if candidate=="MERO" else "heɪvoʊsən"
 
-def evaluate(source_root, observer_roots, output, identity):
+def evaluate(source_root, blind_source_root, observer_roots, output, identity):
     plan=read(PLAN)
     observe.source_check(plan)
     report={"schema":"english-voxcpm-v7-pilot-evaluation-v1","run":identity,
@@ -43,11 +43,19 @@ def evaluate(source_root, observer_roots, output, identity):
           scale_up_allowed=False,naturalness_gate="NOT_RUN")
         return write_report(output,report)
 
+    try:
+        blind_source, blind_rows = generate.validate_blind_source(blind_source_root,identity)
+        report["blind_source_status"]="PASS"
+    except Exception as exc:
+        report.update(status="INCOMPLETE_BLIND_SOURCE",blind_source_status="FAIL",
+          error=type(exc).__name__+": "+str(exc)[:1500],scale_up_allowed=False,naturalness_gate="NOT_RUN")
+        return write_report(output,report)
+
     observations={}
     for provider in PROVIDERS:
         root=observer_roots.get(provider)
         try:
-            result=observe.readback(provider=provider,source_root=source_root,
+            result=observe.readback(provider=provider,source_root=blind_source_root,
                 observer_root=root,plan=plan,run_identity=identity)
             report["observer_summaries"][provider]=result["summary"]
             observations[provider]={r["id"]:r for r in result["rows"]}
@@ -129,6 +137,7 @@ def write_report(output,report):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--source",type=Path,required=True)
+    ap.add_argument("--blind-source",type=Path,required=True)
     ap.add_argument("--observers",type=Path,required=True)
     ap.add_argument("--output",type=Path,required=True)
     a=ap.parse_args()
@@ -136,7 +145,7 @@ def main():
       "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
       "event":os.environ["GITHUB_EVENT_NAME"]}
     roots={p:(a.observers/p) if (a.observers/p).is_dir() else None for p in PROVIDERS}
-    result=evaluate(a.source,roots,a.output,identity)
+    result=evaluate(a.source,a.blind_source,roots,a.output,identity)
     print(json.dumps({"status":result["status"],"observation_collection":result.get("observation_collection"),
       "machine_pronunciation_gate":result.get("machine_pronunciation_gate"),
       "scale_up_allowed":result.get("scale_up_allowed")},ensure_ascii=False,sort_keys=True))
