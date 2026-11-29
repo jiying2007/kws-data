@@ -162,7 +162,7 @@ def resource_snapshot(enforce=True):
     mem=0
     for line in Path("/proc/meminfo").read_text().splitlines():
         if line.startswith("MemAvailable:"): mem=int(line.split()[1])*1024; break
-    if enforce: need(disk>=8*1024**3 and mem>=4*1024**3,"STOP_RESOURCE_FLOOR")
+    if enforce: need(disk>=2*1024**3 and mem>=3*1024**3,"STOP_RESOURCE_FLOOR")
     return {"available_disk_bytes":disk,"available_ram_bytes":mem}
 
 def row_id(donor,phrase,speed):
