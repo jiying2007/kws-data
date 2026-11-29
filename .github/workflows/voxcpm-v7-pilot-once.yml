@@ -176,6 +176,16 @@ jobs:
           git -C "$RUNNER_TEMP/OpenBMB-VoxCPM" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/OpenBMB-VoxCPM" rev-parse HEAD)" = 300e4260b509066151d623dc9c0aa922cf82232b
           grep -q 'Apache-2.0' "$RUNNER_TEMP/OpenBMB-VoxCPM/pyproject.toml"
+          "$P" - "$RUNNER_TEMP/OpenBMB-VoxCPM/src" <<'PY'
+          import sys,types
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          for name,path in [('voxcpm',root/'voxcpm'),('voxcpm.modules',root/'voxcpm'/'modules'),('voxcpm.modules.audiovae',root/'voxcpm'/'modules'/'audiovae')]:
+              m=types.ModuleType(name); m.__path__=[str(path)]; m.__package__=name; sys.modules[name]=m
+          from voxcpm.modules.audiovae.audio_vae import AudioVAEConfig
+          assert AudioVAEConfig().sample_rate==16000
+          print('Pinned AudioVAEConfig import: PASS; full VoxCPM package init intentionally bypassed')
+          PY
           "$P" - <<'PY'
           import hashlib,json,os
           from pathlib import Path
