@@ -242,8 +242,8 @@ def _finish(output, provider, rows, run_identity, source_sha, failure):
 def run(*, provider, source_root, output_root, asset_root, plan, run_identity):
     public_guard(plan, provider, run_identity)
     import english_voxcpm_v7_generate as generate
-    source, rows = generate.validate_source(source_root, run_identity)
-    need(len(rows) == len(source["rows"]) == 12, "ALL_TWELVE_SOURCE_CAPTURES_REQUIRED")
+    source, rows = generate.validate_blind_source(source_root, run_identity)
+    need(len(rows) == len(source["rows"]) == 12, "ALL_TWELVE_BLIND_SOURCE_CAPTURES_REQUIRED")
     output, assets, source_root = (Path(p).absolute() for p in (output_root, asset_root, source_root))
     for path in (output, assets):
         need(not path.exists() and path.parent.is_dir()
@@ -253,7 +253,7 @@ def run(*, provider, source_root, output_root, asset_root, plan, run_identity):
     need(output != source_root and output not in source_root.parents and source_root not in output.parents,
          "SOURCE_AND_OUTPUT_SEPARATE")
     output.mkdir(mode=0o700)
-    source_sha, ledger = sha(regular(source_root / "SOURCE.json")), initial_rows(rows)
+    source_sha, ledger = sha(regular(source_root / "BLIND_SOURCE.json")), initial_rows(rows)
     write(output / "STARTED.json", {"schema": SCHEMA, "provider": provider, "run": run_identity,
         "source_sha256": source_sha, "denominator": 12, "maximum_calls": 12, **FLAGS})
     failure = None
@@ -323,7 +323,7 @@ def readback(*, provider, source_root, observer_root, plan, run_identity):
     import english_voxcpm_v7_generate as generate
     source, successful = generate.validate_source(source_root, run_identity)
     need(len(successful) == 12, "SOURCE_COMPLETE_FOR_OBSERVATION_JOIN")
-    source_sha = sha(regular(Path(source_root) / "SOURCE.json"))
+    source_sha = sha(regular(Path(source_root) / "BLIND_SOURCE.json"))
     root = None if observer_root is None else Path(observer_root)
     terminal = bool(root and (root / "RESULT.json").is_file() and (root / "FILES.json").is_file())
     result = None
