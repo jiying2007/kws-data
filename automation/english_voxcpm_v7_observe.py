@@ -119,7 +119,7 @@ def source_check(plan=None):
         need(plan.get("training_allowed") is False and plan.get("retry_count") == 0,
              "DIAGNOSTIC_NO_RETRY")
         need(plan.get("maximum_calls_per_observer") == 12
-             and plan.get("maximum_total_model_calls") == 60, "FIXED_MODEL_CALL_BUDGET")
+             and plan.get("maximum_total_model_calls") == 52, "FIXED_MODEL_CALL_BUDGET")
     return {"source_check": "PASS", "helper_sha256": measured, "providers": list(PROVIDERS),
             "planned_calls_per_provider": 12, "new_model_calls": 0, "new_network_calls": 0}
 
