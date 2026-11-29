@@ -99,6 +99,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/voxcpm-preflight"
           python3 -I -S -B - <<'PY'
           import json, os, platform, shutil
           from pathlib import Path
