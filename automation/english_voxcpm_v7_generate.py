@@ -165,7 +165,7 @@ def row_id(donor,phrase,speed):
     identity=f"{donor['id']}|{phrase['candidate']}|{speed}"
     return "clip-"+sha(identity.encode("utf-8"))[:20]
 
-def generate(model, binary, donor_archive, historical_dir, output, blind_output, run_identity):
+def generate(model, binary, donor_archive, historical_dir, model_preparation, output, blind_output, run_identity):
     p=plan(); facts=resource_snapshot()
     import english_voxcpm_v7_history as history
     history_index=history.collect(historical_dir,donor_archive)
@@ -178,6 +178,19 @@ def generate(model, binary, donor_archive, historical_dir, output, blind_output,
     model=Path(model).resolve(); binary=Path(binary).resolve()
     need(model.is_file() and binary.is_file() and os.access(binary,os.X_OK),"PINNED_MODEL_AND_RUNTIME")
     model_sha=file_sha(model)
+    model_prep_raw=regular(model_preparation,1024*1024)
+    model_prep=json.loads(model_prep_raw)
+    need(model_prep.get("model_repository")==MODEL_REPO and model_prep.get("model_revision")==MODEL_REV
+      and model_prep.get("model_files_sha256")==MODEL_FILES
+      and model_prep.get("runtime_repository")==RUNTIME_REPO
+      and model_prep.get("runtime_commit")==RUNTIME_COMMIT
+      and model_prep.get("converter_repository")==CONVERTER_REPO
+      and model_prep.get("converter_commit")==CONVERTER_COMMIT
+      and model_prep.get("model_gguf_sha256")==model_sha
+      and model_prep.get("quantization")=="Q8_0+AudioVAE-F16"
+      and model_prep.get("model_license")=="Apache-2.0"
+      and model_prep.get("training_allowed") is False,"EXACT_MODEL_PREPARATION_IDENTITY")
+    with (root/"MODEL_PREPARATION.json").open("xb") as handle: handle.write(model_prep_raw)
     base_root=root/"bases"; base_root.mkdir()
     rows=[]; base_receipts=[]; base_index=0
     started=time.monotonic()
@@ -287,7 +300,7 @@ def generate(model, binary, donor_archive, historical_dir, output, blind_output,
         blind_source_info={"sha256":sha(blind_raw),"file_count":len(blind_files),
             "rows":12,"target_text_included":False,"candidate_labels_included":False}
     source={"schema":SCHEMA,"run":run_identity,"pipeline_commit":PIPELINE_SHA,
-      "plan_sha256":sha(regular(PLAN)),"donor_artifact":{"run_id":DONOR_RUN,
+      "plan_sha256":sha(regular(PLAN)),"model_preparation_sha256":sha(model_prep_raw),"donor_artifact":{"run_id":DONOR_RUN,
       "artifact_id":DONOR_ARTIFACT,"sha256":DONOR_SHA256},"donors":donor_receipts,
       "donor_model":{"repository":"hexgrad/Kokoro-82M","revision":"f3ff3571791e39611d31c381e3a41a3af07b4987",
       "license":"Apache-2.0","voice_preset_derivative_rights":"NOT_ASSERTED"},
@@ -383,6 +396,11 @@ def validate_source(root,expected_run=None):
                  and len(pcm)==2*n==2*row["pcm_samples"] and quality["rail_fraction"]<=0.001
                  and 0.005<=quality["rms"]<=0.5,"ROW_AUDIO_HASH_GEOMETRY_AND_QUALITY")
             successful.append(row)
+    model_prep_raw=regular(root/"MODEL_PREPARATION.json",1024*1024)
+    model_prep=json.loads(model_prep_raw)
+    need(sha(model_prep_raw)==source.get("model_preparation_sha256")
+         and model_prep.get("model_gguf_sha256")==source.get("tts",{}).get("model_gguf_sha256"),
+         "MODEL_PREPARATION_HASH_BINDING")
     duplicate_check=source.get("historical_duplicate_check",{})
     need(duplicate_check.get("status")=="PASS_NO_DUPLICATES" and duplicate_check.get("duplicate_count")==0,
          "NO_HISTORICAL_OR_WITHIN_PILOT_PCM_DUPLICATES")
@@ -405,13 +423,13 @@ def main():
     ap.add_argument("--source-check",action="store_true")
     ap.add_argument("--run",action="store_true")
     ap.add_argument("--model",type=Path); ap.add_argument("--binary",type=Path)
-    ap.add_argument("--donor-archive",type=Path); ap.add_argument("--historical-dir",type=Path); ap.add_argument("--output",type=Path); ap.add_argument("--blind-output",type=Path)
+    ap.add_argument("--donor-archive",type=Path); ap.add_argument("--historical-dir",type=Path); ap.add_argument("--model-preparation",type=Path); ap.add_argument("--output",type=Path); ap.add_argument("--blind-output",type=Path)
     args=ap.parse_args()
     need(sum((args.source_check,args.run))==1,"EXACT_ONE_MODE")
     if args.source_check: print(json.dumps(source_check(),sort_keys=True)); return
-    need(args.model and args.binary and args.donor_archive and args.historical_dir and args.output and args.blind_output,"RUN_ARGUMENTS")
+    need(args.model and args.binary and args.donor_archive and args.historical_dir and args.model_preparation and args.output and args.blind_output,"RUN_ARGUMENTS")
     identity={"repository":os.environ["GITHUB_REPOSITORY"],"commit":os.environ["GITHUB_SHA"],
       "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
       "event":os.environ["GITHUB_EVENT_NAME"]}
-    print(json.dumps({"status":"SOURCE_WRITTEN","successful_rows":len(generate(args.model,args.binary,args.donor_archive,args.historical_dir,args.output,args.blind_output,identity)[1])},sort_keys=True))
+    print(json.dumps({"status":"SOURCE_WRITTEN","successful_rows":len(generate(args.model,args.binary,args.donor_archive,args.historical_dir,args.model_preparation,args.output,args.blind_output,identity)[1])},sort_keys=True))
 if __name__=="__main__": main()
