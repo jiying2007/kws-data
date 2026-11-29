@@ -195,6 +195,12 @@ jobs:
               actual[name]=h.hexdigest(); assert actual[name]==want
           Path(os.environ['RUNNER_TEMP'],'model-identity.json').write_text(json.dumps({'repository':repo,'revision':rev,'license':'Apache-2.0','files_sha256':actual},sort_keys=True,indent=2)+'\n')
           PY
+          python3 -I -S -B - <<'PY'
+          import os,shutil
+          free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free
+          print({"free_disk_before_gguf_conversion":free})
+          assert free >= 5*1024**3
+          PY
           "$P" "$RUNNER_TEMP/VoxCPM.cpp/scripts/convert_voxcpm_to_gguf.py" "$RUNNER_TEMP/model" --output "$RUNNER_TEMP/model-f32.gguf"
           "$RUNNER_TEMP/VoxCPM.cpp/build/examples/voxcpm_quantize" --input "$RUNNER_TEMP/model-f32.gguf" --output "$RUNNER_TEMP/model-q8-audiovae-f16.gguf" --type Q8_0 --audio-vae-mode f16 --threads 4
           test -s "$RUNNER_TEMP/model-q8-audiovae-f16.gguf"
@@ -223,6 +229,11 @@ jobs:
              'ffmpeg_version':subprocess.check_output(['ffmpeg','-version'],text=True).splitlines()[0],'cpu_count':os.cpu_count(),'training_allowed':False}
           print(json.dumps(x,sort_keys=True,indent=2))
           PY
+      - name: Remove temporary F32 GGUF after hashing its provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/model-f32.gguf"
       - name: Run exactly four native VoxCPM calls and create twelve fixed variants
         id: pilot
         shell: bash
