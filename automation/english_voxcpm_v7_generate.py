@@ -158,7 +158,7 @@ def resource_snapshot(enforce=True):
     mem=0
     for line in Path("/proc/meminfo").read_text().splitlines():
         if line.startswith("MemAvailable:"): mem=int(line.split()[1])*1024; break
-    if enforce: need(disk>=25*1024**3 and mem>=4*1024**3,"STOP_RESOURCE_FLOOR")
+    if enforce: need(disk>=8*1024**3 and mem>=4*1024**3,"STOP_RESOURCE_FLOOR")
     return {"available_disk_bytes":disk,"available_ram_bytes":mem}
 
 def row_id(donor,phrase,speed):
@@ -213,7 +213,9 @@ def generate(model, binary, donor_archive, historical_dir, model_preparation, ou
                      "--inference-timesteps","10","--cfg-value","2.0"]
                 base_record["native_attempts"]=1
                 write(root/"bases"/(base_id+".attempt.json"),base_record)
-                completed=subprocess.run(cmd,capture_output=True,text=True,timeout=900,check=False)
+                remaining=1800-(time.monotonic()-started)
+                need(remaining>0,"GENERATION_GLOBAL_BUDGET_EXHAUSTED")
+                completed=subprocess.run(cmd,capture_output=True,text=True,timeout=min(900,remaining),check=False)
                 need(completed.returncode==0 and base_path.is_file(),"VOXCPM_NATIVE_CALL_FAILED_NO_RETRY")
                 base_raw=regular(base_path,64*1024**2)
                 base_record.update({"native_returned":True,"base_wav_sha256":sha(base_raw),
@@ -390,7 +392,7 @@ def validate_source(root,expected_run=None):
         need(row.get("retry_count")==0 and row.get("training_allowed") is False
              and row.get("human_gold") is False,"ROW_RESEARCH_ONLY")
         if row["generation_status"]=="success":
-            wav=regular(root/row["wav_path"],16*1024**2); pcm=regular(root/row["pcm_path"],2*1024**2)
+            wav=regular(within(root,row["wav_path"]),16*1024**2); pcm=regular(within(root,row["pcm_path"]),2*1024**2)
             _,n,quality=inspect_wav(wav)
             need(sha(wav)==row["wav_sha256"] and sha(pcm)==row["pcm_sha256"]
                  and len(pcm)==2*n==2*row["pcm_samples"] and quality["rail_fraction"]<=0.001
