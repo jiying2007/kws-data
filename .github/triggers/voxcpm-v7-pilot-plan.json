@@ -1,0 +1,65 @@
+{
+  "schema": "english-voxcpm-v7-pilot-plan-v1",
+  "repository": "jiying2007/kws-data",
+  "enabled": true,
+  "main_before": "5902f1f8d4fdc8096a864eb5d814c253d6f58ff2",
+  "pipeline_commit": "eb0c82309ef96214559d127216a5d053206334ac",
+  "donor_run_id": 44256271861,
+  "donor_artifact_id": 14406282094,
+  "donor_artifact_sha256": "8b86b46759f6f2bd084cd37e1c804c72058fe52ec57f6c221c912eeca96092e5",
+  "model_repository": "openbmb/VoxCPM1.5",
+  "model_revision": "09c7a389438c27100dfa4e6cda1f8f0dd0d2fbfa",
+  "model_files": {
+    "model.safetensors": "7e97ee2cd2ca891662f7da368921df08368a616410afe67461253e4dcd3823cc",
+    "audiovae.pth": "8160987a7f10acd4c49b72a9a3e974c0b5c1c786538cd4bcaac5f2df388c0f14"
+  },
+  "runtime_repository": "bluryar/VoxCPM.cpp",
+  "runtime_commit": "e5b89534e379c79b923c9969b79c3858d140bedb",
+  "converter_repository": "OpenBMB/VoxCPM",
+  "converter_commit": "300e4260b509066151d623dc9c0aa922cf82232b",
+  "base_tts_calls": 4,
+  "final_audio_rows": 12,
+  "observer_calls_per_provider": 12,
+  "providers": [
+    "qwen",
+    "whisper",
+    "parakeet",
+    "phoneme"
+  ],
+  "retry_count": 0,
+  "speed_factors": {
+    "slow": 0.92,
+    "normal": 1,
+    "fast": 1.08
+  },
+  "training_allowed": false,
+  "calibration_locked_bytes_opened": false,
+  "automatic_expansion": false,
+  "source_generator_sha256": "86a237e16b7e4cea49ceb512c53df9b1e4e0371dd0316a29821a5dfdadf27ff2",
+  "observer_code_sha256": "58fb56d9ab2caa6e7c145edf800ceb18b74cd2a475a8ee5750f42cdf3614a54b",
+  "helper_sha256": {
+    "automation/english_context64_policy_v2_reference.py": "fde516d9f1f2457cdb0047e8d8aee6a667c68fa6ea21f83d22f135e4bc9069da",
+    "automation/english_final_ipa_xlsr_once.py": "716928f7707fc662f62e59a988c0c264123be301abac4c23fe835bc09c052b3a",
+    "automation/english_ipa_qwen17_final_ipa_probe_once.py": "15207db7182e4cb6d85349059b4aff91e721c70e8782fe901d4893f55224be76",
+    "automation/english_kokoro_context32_mask_observe.py": "3f184bdeb7536f260b2d4e3ee77476d95590d05007ae251bcb93c51ce2be01af",
+    "automation/english_parakeet_real_once.py": "366cd278f570a37ce68dd20e47e2bee1422daaa109c693ac42ab4bd4c2418881",
+    "automation/english_qwen_asr_real_once.py": "14e8150ee76bf356fad0927e93d20981ccfaf32696beacf871810e26e8ff7990",
+    "automation/english_qwen_asr_sourcefix_once.py": "9a000ed25440980333f11c21eec879b1945d87fa9f3d5e1794fc7090fdc96417",
+    "automation/english_qwen_capture.py": "be99d27dcff84107feca42d648afa863863cd5c9a3ffffaa505d287c29b2104f",
+    "automation/english_qwen_real_once.py": "60e995b4cc39818b8795d8730f1eba81bc57a8bd7c778fc2df040b92f0bca95e",
+    "automation/english_seven_voice_asr_once.py": "17771ca272204771982dbdc8e959f7fd75838b6598e84f09ac5819d8e3c79184",
+    "automation/english_seven_voice_tts_once.py": "e9dcf10dd94909edc13bf65ebcc31b2f3df6bdc81ab1876c94cbe28ec936ad0e",
+    "automation/english_synthetic192_training_core.py": "0896d375f47318adbc42f63835cb85fc77441ae2472d9df8212dfca4dd7e62c0",
+    "automation/english_whisper_real_once.py": "0f455c46061c6e3e4da2eec781234875fe2f59f257f11bacea8105e951593b6d",
+    "automation/multilingual_campaign.py": "3cda7b79d1cf4e00f7b2a4aeff6c254f8b49d2adcf527a5ca51093ef60d1ef4f",
+    "kws_data_contract/__init__.py": "3b3c0ef178e7115b2206e895c19128603272c0d3ad8a22eade280d372f884608",
+    "kws_data_contract/identity.py": "7cb39db2c8fe07e6fada96735bae526c2f442775fc8e4786940add80abbba3e8",
+    "research/auto-tts-voice-clone-20261102/campaign.py": "55f07e3604ac72a6ff912f25dc86f706678c6bb7661714b3dec3c1646e8d766f"
+  },
+  "time_budget_seconds": {
+    "generation": 1800,
+    "observation": 2040,
+    "combine": 480
+  },
+  "maximum_total_model_calls": 52
+}
