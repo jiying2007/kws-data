@@ -157,7 +157,7 @@ jobs:
 
   evaluate:
     needs: [observers]
-    if: always()
+    if: always() && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
