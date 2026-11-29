@@ -61,6 +61,16 @@ def write(path,value):
     return {"path":path.relative_to(path.parents[len(path.parts)-1]).as_posix() if False else path.name,
             "bytes":path.stat().st_size,"sha256":sha(path.read_bytes())}
 
+def within(root,name):
+    from pathlib import PurePosixPath
+    need(type(name) is str and "\\" not in name,"SAFE_RELATIVE_PATH")
+    rel=PurePosixPath(name)
+    need(name==rel.as_posix() and rel.parts and not rel.is_absolute()
+         and all(part not in ("",".","..") for part in rel.parts),"SAFE_RELATIVE_PATH")
+    path=Path(root).joinpath(*rel.parts)
+    need(not any(parent.is_symlink() for parent in (path,*path.parents)),"NO_SYMLINK_PATH")
+    return path
+
 def regular(path,limit=128*1024**2):
     path=Path(path)
     need(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=limit,"REGULAR_BOUNDED_FILE")
@@ -281,7 +291,7 @@ def validate_source(root,expected_run=None):
     listed={x["path"] for x in inv["files"]}
     need(actual==listed|{"FILES.json"} and len(listed)==len(inv["files"]),"CLOSED_SOURCE_FILES")
     for item in inv["files"]:
-        raw=regular(root/item["path"],64*1024**2)
+        raw=regular(within(root,item["path"]),64*1024**2)
         need(len(raw)==item["bytes"] and sha(raw)==item["sha256"],"SOURCE_FILE_HASH")
     source=json.loads(regular(root/"SOURCE.json"))
     need(source.get("schema")==SCHEMA and source.get("training_allowed") is False
