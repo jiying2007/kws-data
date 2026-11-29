@@ -99,7 +99,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I -S -B - <<'PY'
+          mkdir -p "$RUNNER_TEMP/voxcpm-preflight"
+          python3 -I -S -B - <<'PY' > "$RUNNER_TEMP/voxcpm-preflight/runner.json"
           import json, os, platform, shutil
           from pathlib import Path
           ram=next(int(x.split()[1])*1024 for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:'))
@@ -204,6 +205,7 @@ jobs:
               actual[name]=h.hexdigest(); assert actual[name]==want
           Path(os.environ['RUNNER_TEMP'],'model-identity.json').write_text(json.dumps({'repository':repo,'revision':rev,'license':'Apache-2.0','files_sha256':actual},sort_keys=True,indent=2)+'\n')
           PY
+          mkdir -p "$RUNNER_TEMP/voxcpm-preflight"
           python3 -I -S -B - <<'PY'
           import json,os,shutil
           from pathlib import Path

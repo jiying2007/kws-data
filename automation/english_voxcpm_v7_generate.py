@@ -83,7 +83,7 @@ def regular(path,limit=128*1024**2):
 def plan():
     value=json.loads(regular(PLAN,1024*1024))
     expected={"schema":"english-voxcpm-v7-pilot-plan-v1","repository":REPO,
-      "enabled":True,"main_before":"5902f1f8d4fdc8096a864eb5d814c253d6f58ff2",
+      "enabled":True,"main_before":"dd05fb67016d1c33c270052d13b0ab9a85aac74e",
       "pipeline_commit":PIPELINE_SHA,"donor_run_id":DONOR_RUN,"donor_artifact_id":DONOR_ARTIFACT,
       "donor_artifact_sha256":DONOR_SHA256,"model_repository":MODEL_REPO,"model_revision":MODEL_REV,
       "model_files":MODEL_FILES,"runtime_repository":RUNTIME_REPO,"runtime_commit":RUNTIME_COMMIT,
