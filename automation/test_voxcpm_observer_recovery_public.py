@@ -94,7 +94,7 @@ def make_report(plan):
     }
     return {
         "schema": public.EVALUATION_SCHEMA,
-        "run": IDENTITY,
+        "run": cls.plan["source_run"],
         "diagnostic_only": True,
         "training_allowed": False,
         "product_promotion_allowed": False,
