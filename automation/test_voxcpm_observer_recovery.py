@@ -40,7 +40,7 @@ class RecoveryContractTests(unittest.TestCase):
         source=Path(recovery.__file__).read_text()
         self.assertNotIn("generate.run(",source)
         self.assertIn("generate.validate_blind_source",source)
-        self.assertIn("observer._execute_rows",source)
-        self.assertIn("recovery[\"retry_count\"]==0",source)
+        self.assertIn("observe._execute_rows",source)
+        self.assertIn('recovery["retry_count"]==0',source)
 
 if __name__=="__main__": unittest.main()
