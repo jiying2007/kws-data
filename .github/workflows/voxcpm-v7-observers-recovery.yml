@@ -156,7 +156,6 @@ jobs:
           value={'stage':sys.argv[1],'run':p['source_run'],'command_step_outcome':'failure',
                  'has_terminal_result':False,'diagnostic_only':True,'training_allowed':False,'retry_count':0,
                  'missing_terminal_is_zero':False,'actual_model_calls':None}
-          Path('$RUNNER_TEMP')
           out=Path(__import__('os').environ['RUNNER_TEMP'])/'observers'/sys.argv[1]/'UNOBSERVED.json'
           out.write_text(json.dumps(value,sort_keys=True,indent=2)+'\n')
           PY
@@ -203,7 +202,6 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/logs"
-          mkdir -p "$RUNNER_TEMP/evaluation-private"
           python3 -I -S -B automation/voxcpm_observer_recovery_evaluate.py \
             --source "$RUNNER_TEMP/source" --blind-source "$RUNNER_TEMP/blind-source" \
             --observers "$RUNNER_TEMP/observers" --output "$RUNNER_TEMP/evaluation-private" \
