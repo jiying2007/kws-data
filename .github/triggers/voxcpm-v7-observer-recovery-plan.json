@@ -1,0 +1,65 @@
+{
+  "schema": "english-voxcpm-v7-observer-recovery-v1",
+  "enabled": true,
+  "repository": "jiying2007/kws-data",
+  "main_before": "665db462623ef877dd62e98ae2f96734d4fb6c08",
+  "source_run": {
+    "repository": "jiying2007/kws-data",
+    "commit": "665db462623ef877dd62e98ae2f96734d4fb6c08",
+    "run_id": "46224271719",
+    "run_attempt": "1",
+    "event": "push"
+  },
+  "source_artifacts": {
+    "full": {
+      "id": 15295008777,
+      "name": "voxcpm-v7-source-46224271719",
+      "bytes": 1049302,
+      "sha256": "1e3b5832c357215fe6571809fb90cf34d38b2c8ea21b2f13448689809afc0d17"
+    },
+    "blind": {
+      "id": 15294824534,
+      "name": "voxcpm-v7-blind-source-46224271719",
+      "bytes": 642058,
+      "sha256": "5386418d2a15aeff215d89e14bfe462aa70d2e36baf8057f2f7ab8ca68bc5df5"
+    }
+  },
+  "superseded_observer_attempts": {
+    "whisper": {
+      "artifact_id": 15295396287,
+      "actual_forward_attempts": 0,
+      "reason": "PackageNotFoundError: no package metadata for torch because -S disabled venv site packages"
+    },
+    "phoneme": {
+      "artifact_id": 15294854617,
+      "actual_forward_attempts": 0,
+      "reason": "PackageNotFoundError: no package metadata for torch because -S disabled venv site packages"
+    },
+    "parakeet": {
+      "artifact_id": 15294874510,
+      "actual_forward_attempts": 0,
+      "reason": "PackageNotFoundError: no package metadata for huggingface-hub because -S disabled venv site packages"
+    },
+    "qwen": {
+      "artifact_id": 15295930057,
+      "actual_forward_attempts": 0,
+      "reason": "PackageNotFoundError: no package metadata for torch because -S disabled venv site packages"
+    }
+  },
+  "providers": [
+    "qwen",
+    "whisper",
+    "parakeet",
+    "phoneme"
+  ],
+  "rows": 12,
+  "maximum_calls_per_observer": 12,
+  "maximum_total_model_calls": 48,
+  "retry_count": 0,
+  "reuse_existing_voxcpm_audio": true,
+  "regenerate_tts": false,
+  "training_allowed": false,
+  "calibration_locked_bytes_opened": false,
+  "automatic_expansion": false,
+  "product_promotion_allowed": false
+}
