@@ -175,6 +175,23 @@ class PublicProjectionTests(unittest.TestCase):
         self.assertEqual(aggregate["source_evidence"]["evaluation_consistency"], "UNKNOWN_OR_FAIL")
         self.assertFalse(aggregate["gates"]["scale_up_allowed"])
 
+    def test_workflow_runs_blind_first_and_uploads_only_two_aggregate_files(self):
+        workflow_path = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "voxcpm-v7-observers-recovery.yml"
+        workflow = workflow_path.read_text()
+        blind = workflow.index("Download and authenticate the immutable blind VoxCPM packet only")
+        observers = workflow.index("Run the four pinned observers once on the same blind audio")
+        full = workflow.index("Download and authenticate the full source only after all blind observers finish")
+        self.assertLess(blind, observers)
+        self.assertLess(observers, full)
+        self.assertIn("public-evidence/aggregate-status.json", workflow)
+        self.assertIn("public-evidence/artifact-index.json", workflow)
+        self.assertNotIn("path: ${{ runner.temp }}/observers", workflow)
+        self.assertNotIn("path: ${{ runner.temp }}/evaluation-private", workflow)
+        self.assertNotIn("voxcpm-v7-observer-recovery-qwen-", workflow)
+        self.assertNotIn("voxcpm-v7-observer-recovery-whisper-", workflow)
+        self.assertNotIn("voxcpm-v7-observer-recovery-parakeet-", workflow)
+        self.assertNotIn("voxcpm-v7-observer-recovery-phoneme-", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
