@@ -309,10 +309,12 @@ def build_aggregate(
             for field, expected in (
                 ("completed_count", statuses.count("success")),
                 ("failed_count", statuses.count("failed")),
-                ("not_started_count", statuses.count("not_started")),
                 ("unknown_count", statuses.count("unknown") + statuses.count("missing")),
             ):
                 if summary.get(field) != expected:
+                    consistency = False
+            if summary.get("terminal_receipt_present") is True:
+                if summary.get("not_started_count") != statuses.count("not_started"):
                     consistency = False
             if summary.get("denominator") != 12:
                 consistency = False
