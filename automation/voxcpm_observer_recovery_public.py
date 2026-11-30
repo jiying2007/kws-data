@@ -235,7 +235,7 @@ def build_aggregate(
     report_valid = (
         type(report) is dict
         and report.get("schema") == EVALUATION_SCHEMA
-        and report.get("run") == recovery_identity
+        and report.get("run") == plan.get("source_run")
         and report.get("diagnostic_only") is True
         and report.get("training_allowed") is False
         and report.get("product_promotion_allowed") is False
