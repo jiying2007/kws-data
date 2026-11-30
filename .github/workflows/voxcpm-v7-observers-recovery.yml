@@ -1,22 +1,15 @@
 name: VoxCPM V7 four-observer recovery on frozen generated audio
 
-on:
+"on":
   pull_request:
-    branches: [main]
   push:
-    branches: [main]
 
 permissions:
   contents: read
   actions: read
 
-concurrency:
-  group: voxcpm-v7-observer-recovery-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   source-contract:
-    if: ${{ github.repository == 'jiying2007/kws-data' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
