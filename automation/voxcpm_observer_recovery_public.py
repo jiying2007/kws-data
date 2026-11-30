@@ -318,6 +318,11 @@ def build_aggregate(
                     consistency = False
             if summary.get("denominator") != 12:
                 consistency = False
+            if (summary.get("terminal_receipt_present") is not True
+                    or summary.get("actual_forward_attempts") != 12
+                    or summary.get("native_forward_returns") != 12
+                    or summary.get("completed_count") != 12):
+                consistency = False
         if not consistency:
             all_complete = all_asr = all_phone = False
             observation_collection = "INCOMPLETE_OR_UNKNOWN"
