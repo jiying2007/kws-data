@@ -1,27 +1,10 @@
 name: VoxCPM V7 four-observer recovery on frozen generated audio
-run-name: VoxCPM V7 recovery / ${{ github.ref_name }}
 
 on:
   pull_request:
     branches: [main]
-    paths:
-      - .github/workflows/voxcpm-v7-observers-recovery.yml
-      - .github/triggers/voxcpm-v7-observer-recovery-plan.json
-      - automation/voxcpm_observer_recovery.py
-      - automation/voxcpm_observer_recovery_evaluate.py
-      - automation/voxcpm_observer_recovery_public.py
-      - automation/test_voxcpm_observer_recovery.py
-      - automation/test_voxcpm_observer_recovery_public.py
   push:
     branches: [main]
-    paths:
-      - .github/workflows/voxcpm-v7-observers-recovery.yml
-      - .github/triggers/voxcpm-v7-observer-recovery-plan.json
-      - automation/voxcpm_observer_recovery.py
-      - automation/voxcpm_observer_recovery_evaluate.py
-      - automation/voxcpm_observer_recovery_public.py
-      - automation/test_voxcpm_observer_recovery.py
-      - automation/test_voxcpm_observer_recovery_public.py
 
 permissions:
   contents: read
