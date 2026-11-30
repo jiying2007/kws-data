@@ -297,37 +297,3 @@ jobs:
           print(json.dumps({'status':x['status'],'machine_pronunciation_gate':x['gates']['machine_pronunciation_gate'],
                             'scale_up_allowed':x['gates']['scale_up_allowed']},sort_keys=True))
           PY
-
-  purge-voxcpm-public-artifact-leak:
-    needs: [verify]
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0f322a2e37417799924a937bb1f439d931208baa' && github.run_attempt == 1 }}
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: write
-    steps:
-      - name: Delete only the five verified leaked VoxCPM artifacts
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          ids=(15295706237 15295930057 15295396287 15294874510 15294854617)
-          for id in "${ids[@]}"; do
-            code="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
-              --request DELETE \
-              --header "Accept: application/vnd.github+json" \
-              --header "Authorization: Bearer ${GH_TOKEN}" \
-              --header "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/repos/jiying2007/kws-data/actions/artifacts/${id}")"
-            case "${code}" in
-              204) echo "deleted:${id}" ;;
-              404) echo "already-absent:${id}" ;;
-              *) echo "delete-failed:${id}:HTTP-${code}" >&2; exit 1 ;;
-            esac
-            verify="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
-              --header "Accept: application/vnd.github+json" \
-              --header "Authorization: Bearer ${GH_TOKEN}" \
-              --header "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/repos/jiying2007/kws-data/actions/artifacts/${id}")"
-            test "${verify}" = "404"
-          done
