@@ -3,24 +3,8 @@ name: VoxCPM V7 four-observer recovery on frozen generated audio
 on:
   pull_request:
     branches: [main]
-    paths:
-      - .github/workflows/voxcpm-v7-observers-recovery.yml
-      - .github/triggers/voxcpm-v7-observer-recovery-plan.json
-      - automation/voxcpm_observer_recovery.py
-      - automation/voxcpm_observer_recovery_evaluate.py
-      - automation/voxcpm_observer_recovery_public.py
-      - automation/test_voxcpm_observer_recovery.py
-      - automation/test_voxcpm_observer_recovery_public.py
   push:
     branches: [main]
-    paths:
-      - .github/workflows/voxcpm-v7-observers-recovery.yml
-      - .github/triggers/voxcpm-v7-observer-recovery-plan.json
-      - automation/voxcpm_observer_recovery.py
-      - automation/voxcpm_observer_recovery_evaluate.py
-      - automation/voxcpm_observer_recovery_public.py
-      - automation/test_voxcpm_observer_recovery.py
-      - automation/test_voxcpm_observer_recovery_public.py
 
 permissions:
   contents: read
@@ -32,7 +16,7 @@ concurrency:
 
 jobs:
   source-contract:
-    if: github.repository == 'jiying2007/kws-data' && github.event.repository.private == false
+    if: ${{ github.repository == 'jiying2007/kws-data' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -54,7 +38,7 @@ jobs:
 
   observers-and-evaluate:
     needs: [source-contract]
-    if: github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    if: ${{ github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
