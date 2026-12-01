@@ -1,0 +1,170 @@
+"""Behavioral fixtures for the acquisition ABI. No model returns or gate evidence."""
+from contextlib import ExitStack
+import io
+import json
+from pathlib import Path
+import struct
+import tempfile
+import unittest
+from unittest.mock import patch
+import wave
+
+import voxcpm_native_journal as j
+
+
+def wavefile(value, rate=44100):
+    b = io.BytesIO()
+    with wave.open(b, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(struct.pack("<h", value) * 4800)
+    return b.getvalue()
+
+
+def save(path, obj):
+    data = json.dumps(obj, sort_keys=True).encode()
+    path.write_bytes(data)
+    return j.sha(data)
+
+
+def tokens(text):
+    return list(text.encode())
+
+
+def mock_mother(root, name, family, label, arm, runtime, seed, donor, value):
+    spelling, phones = j.NAMES[label]
+    txt = f"Hey {spelling}." if arm == "spelling" else f"{{HH EY1}} {{{phones}}}."
+    m = {"input_text": txt, "prompt_text": "P", "seed": seed, "voice_family": family,
+         "reference_wav_sha256": j.sha(donor), "prompt_pcm_sha256": j.sha(j.pcm16(donor)[1]),
+         "target_ids": tokens(txt), "conditioning_ids": tokens("P" + txt) + [101]}
+    wav = wavefile(value)
+    pcm = j.pcm16(wav)[1]
+    d = {"generated_frames": 3, "max_frames": 6 * len(tokens(txt)) + 10, "reached_frame_limit": False,
+         "seed": seed, "stop_ignored": False, "stop_step": 2, "target_tokens": len(tokens(txt))}
+    record = {k: runtime[k] for k in ("binary_sha256", "gguf_sha256", "backend", "cfg_value",
+                                      "threads", "inference_timesteps")}
+    record.update({"schema": "voxcpm-native-acquisition-v1", "decode": d, "target_ids": m["target_ids"],
+                   "conditioning_ids": m["conditioning_ids"], "effective_text_sha256": j.sha(txt.encode()),
+                   "prompt_text_sha256": j.sha(b"P"), "prompt_pcm_sha256": m["prompt_pcm_sha256"],
+                   "mother_wav_sha256": j.sha(wav), "mother_pcm_sha256": j.sha(pcm),
+                   "samples": len(pcm) // 2, "rate": 44100, "channels": 1})
+    stderr = ("V7_DECODE " + json.dumps(d) + "\nV7_NATIVE " + json.dumps(record) + "\n").encode()
+    folder = root / "mothers" / name
+    folder.mkdir(parents=True)
+    (folder / "mother.wav").write_bytes(wav)
+    (folder / "stderr").write_bytes(stderr)
+    return m, j.verify_mother(m, runtime, tokens, donor, stderr, wav), record
+
+
+class AcquisitionTests(unittest.TestCase):
+    def setUp(self):
+        self.stack = ExitStack()
+        self.addCleanup(self.stack.close)
+        self.root = Path(self.stack.enter_context(tempfile.TemporaryDirectory()))
+        runtime = {"binary_sha256": "1"*64, "gguf_sha256": "2"*64, "backend": "cpu", "cfg_value": 2.0,
+                   "threads": 4, "inference_timesteps": 10, "ffmpeg_sha256": "3"*64,
+                   "input_patch_sha256": j.sha(j.regular(j.PROBE / "research-input.patch")),
+                   "acquisition_patch_sha256": j.sha(j.regular(j.PROBE / "native-acquisition.patch"))}
+        (self.root / "references").mkdir()
+        self.plan = {"schema": "voxcpm-native-plan-v1", "role": "voxcpm_targets", "batch_id": "fixture",
+                     "design_sha256": "0"*64, "runtime": runtime, "mothers": {}, "rows": {}, "sources": {}}
+        self.seal = {"schema": "voxcpm-native-seal-v1", "mothers": {}, "rows": {}}
+        self.design = {"batch_id": "fixture", "role": "voxcpm_targets", "rows": []}
+        self.observed = {}
+        self.registration = {"preregistered": {"voxcpm_targets": {"batch_id": "fixture", "design_sha256": "0"*64}},
+                             "native_acquisitions": {"voxcpm_targets": {}}}
+        for f in range(2):
+            family = str(f)
+            donor = wavefile(600 + f)
+            (self.root / "references" / (j.sha(donor) + ".wav")).write_bytes(donor)
+            self.plan["sources"][family] = {"origin": "synthetic", "rights_ref": "fixture", "wav_sha256": j.sha(donor),
+                                            "pcm_sha256": j.sha(j.pcm16(donor)[1]), "engine_package_sha256": "f"*64}
+            for label in ("MERO", "VOSEN"):
+                for arm in ("spelling", "explicit"):
+                    count = len(self.observed) + 1
+                    parent, row = f"{count:032x}", f"{count + 100:032x}"
+                    m, witness, _ = mock_mother(self.root, parent, family, label, arm, runtime, 7, donor, 900 + count)
+                    self.plan["mothers"][parent] = m
+                    self.seal["mothers"][parent] = witness
+                    self.plan["rows"][row] = {"parent_id": parent, "speed": "normal"}
+                    self.design["rows"].append({**m, "id": row, "parent_id": parent, "arm": arm,
+                                                "speed": "normal", "condition_id": label})
+                    digest = witness["mother_pcm_sha256"]
+                    self.seal["rows"][row] = {"samples": 4800, "pcm_sha256": digest, "active_samples": [0, 4800]}
+                    self.observed[row] = digest
+        self.stack.enter_context(patch.object(j, "original_encoder", return_value=tokens))
+        self.stack.enter_context(patch.object(j, "postprocess", side_effect=lambda wav, *args: j.pcm16(wav)[1]))
+        self.stack.enter_context(patch.object(j.shutil, "which", return_value="/fixture"))
+        self.anchor()
+
+    def anchor(self):
+        pin = save(self.root / "PLAN.json", self.plan)
+        self.registration["preregistered"]["voxcpm_targets"]["native_plan_sha256"] = pin
+        self.seal["plan_sha256"] = pin
+        self.registration["native_acquisitions"]["voxcpm_targets"]["seal_sha256"] = save(self.root / "SEALED.json", self.seal)
+
+    def verify(self):
+        return j.verify_batch(self.root, self.design, self.observed, self.registration)
+
+    def test_exact_role_and_count(self):
+        self.assertEqual(self.verify()["mothers"], 8)
+        self.assertEqual(self.verify()["rows"], 8)
+        self.design["role"] = "technical-neutral"
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_actual_native_operands(self):
+        log = next((self.root / "mothers").glob("*/stderr"))
+        saved = log.read_bytes()
+        record = j.native_record(saved)
+        for key, invalid in (("target_ids", list(reversed(record["target_ids"]))),
+                             ("conditioning_ids", list(reversed(record["conditioning_ids"]))),
+                             ("prompt_pcm_sha256", "0"*64), ("gguf_sha256", "4"*64),
+                             ("mother_pcm_sha256", "5"*64), ("threads", 100)):
+            with self.subTest(key=key):
+                bad = {**record, key: invalid}
+                data = saved.split(b"V7_NATIVE ")[0] + b"V7_NATIVE " + json.dumps(bad).encode()
+                log.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    self.verify()
+        log.write_bytes(saved + saved)
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            self.verify()
+        log.write_bytes(saved.split(b"V7_NATIVE ")[0])
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            self.verify()
+
+    def test_digest_replay_seed_mother_and_intent(self):
+        self.plan["mothers"][next(iter(self.plan["mothers"]))]["seed"] += 1
+        save(self.root / "PLAN.json", self.plan)
+        with self.assertRaisesRegex(ValueError, "custody"):
+            self.verify()
+        self.anchor()
+        with self.assertRaisesRegex(ValueError, "seed"):
+            self.verify()
+        self.plan["mothers"][next(iter(self.plan["mothers"]))]["seed"] -= 1
+        self.anchor()
+        a, b = self.design["rows"][:2]
+        a["parent_id"] = b["parent_id"]
+        with self.assertRaisesRegex(ValueError, "mother changed"):
+            self.verify()
+
+    def test_swapped_pcm_different_donor_stale_seal(self):
+        a, b = list(self.observed)[:2]
+        self.observed[a], self.observed[b] = self.observed[b], self.observed[a]
+        with self.assertRaisesRegex(ValueError, "observed capture"):
+            self.verify()
+        self.observed[a], self.observed[b] = self.observed[b], self.observed[a]
+        refs = list((self.root / "references").iterdir())
+        refs[0].write_bytes(refs[1].read_bytes())
+        with self.assertRaisesRegex(ValueError, "clone operands"):
+            self.verify()
+        self.seal["mothers"].clear()
+        save(self.root / "SEALED.json", self.seal)
+        with self.assertRaisesRegex(ValueError, "custody"):
+            self.verify()
+
+
+if __name__ == "__main__":
+    unittest.main()
