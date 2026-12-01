@@ -1,0 +1,39 @@
+{
+  "changed_pairs": [
+    "ice/icing",
+    "vat/bat"
+  ],
+  "collision_ledger_sha256": "45755921dc47ff4e77549e9a9a03016ab0cb169e68bbae03f6fbd4ae67dc4616",
+  "first_collisions_by_engine": {
+    "espeak-ng-formant": 2,
+    "flite-clustergen": 0,
+    "kokoro-82m-v1-quantized": 4
+  },
+  "first_native_count": 792,
+  "first_overlap_with_7158": 0,
+  "first_unique_pcm_count": 786,
+  "input_parameters": "All model, lexicon, style rows, speaking rate and native-event validation parameters remain bound to the original enrollment. Both sides share the recomputed pair seed. New row and pair IDs derive from SHA256(UTF8(ordinary-english-C-first-return-carrier-repair-v1 | row/pair | original-id)) without whitespace around pipe; pair seed is integer first 7 hex digits of new pair ID.",
+  "missing_or_colliding_new_draw": "Retain it as an actual failure. No automatic redraw.",
+  "no_retries": true,
+  "old_source_never_rerun": true,
+  "original_all_792_receipts_index_sha256": "a0f036e43dcb2ab3e3243070326dbfed1a48784fd7a71b0da518aa44451bc581",
+  "original_design_sha256": "d7dcc7394d077bebc2c2b175f1ad920e0b048290e79d48230b14a6419e706aca",
+  "original_registration_sha256": "d9c30274540738985d07a260799cdb7a8f9a2b709ac47b3946635ebf5d6275fa",
+  "plan_script_sha256": "6bfcc0a7b1467a8dc1ad161b8b0c2cb62b838db19da75066f3fbbc838f22a498",
+  "previous_public_method": "91c0998641bcabd4983fe09867108824af6d98bc",
+  "previous_public_source": "7d71012b2ed06446dc1a9246d6d2f22e66cb44bd",
+  "retained_rows": 704,
+  "retained_rows_unique_pcm": 704,
+  "revised_design_sha256": "55b0ef677fa87cee07718cdf3cc68a5c87bf606425995a33a4c3accc5fc01799",
+  "revised_utterance_slots": 792,
+  "role_rule": "Swap carriers for ice/icing at 0-based original pair index 17 and the first oppositely indexed pair sharing no word, index 0 vat/bat. Change both members for every one of the 22 sources. A 44-draw one-pair flip would leave 8 versus 10 carrier pairs in each source. This 88-draw fixed correction preserves nine versus nine pairs per source and eleven versus eleven parent voices per carrier per pair.",
+  "schema": "ordinary-English-supplement-after-synthesis-v1",
+  "scope": "Ordinary development source repair only. All 792 original draws are permanently retained; all 786 distinct original inputs join the full historical exclusion ledger. No wake-word or formal trial eligibility.",
+  "slot_map_before_sha256": "d6aecce0f6a36fc73ce38c075859ca103ec985ca2857e0e716cf29ddf00f1c36",
+  "source_parents": 22,
+  "supplement_freshness_history_count": 7944,
+  "supplement_freshness_history_sha256": "141d9beef8fafedb8e12ac31db3dc6e584b1ff5d4cb8fb2b7b38102268546fd0",
+  "supplemental_88_design_sha256": "b4ffe31c8df95b5a1e25ca499f85e57c3b3a2b696521ba38352d1aadcc1e135e",
+  "supplemental_new_rows": 88,
+  "timing": "Registered after full original synthesis and per-row PCM identity/registered phone verification, before any supplemental synthesis or new XLSR results; six first-population duplicate groups observed."
+}
