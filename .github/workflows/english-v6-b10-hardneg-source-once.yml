@@ -6,7 +6,6 @@ on:
       - automation/english_v6_b10_hardneg_train_dev_source_once.py
       - automation/test_english_v6_b10_hardneg_train_dev_source_once.py
       - .github/workflows/english-v6-b10-hardneg-source-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v6-b10-hardneg-source-once.yml]
@@ -49,10 +48,7 @@ jobs:
   exact-source-identity:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd61c6f23bdc8c99fd6306cb2e3311e8910196442') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

@@ -5,7 +5,6 @@ on:
       - automation/english_v6_b3_c11_arm_parity_once.py
       - automation/test_english_v6_b3_c11_arm_parity_once.py
       - .github/workflows/english-v6-b3-c11-arm-parity-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v6-b3-c11-arm-parity-once.yml]
@@ -66,10 +65,7 @@ jobs:
   original-b3-archive-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '0ff1255055277b82c523addd3411b6152ace9da6') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 17
     steps:

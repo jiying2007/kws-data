@@ -1,0 +1,1851 @@
+{
+  "source_ref": "27715405bb8bbf14bad911f4e9ecd5a257c9fedd",
+  "changed_files": 97,
+  "retention_filter_files": 96,
+  "guard_jobs": 51,
+  "protected_files_unchanged": [
+    ".github/workflows/assets.yml",
+    ".github/workflows/english-kws-dual-track-v7-contracts.yml",
+    ".github/workflows/english-kws-dual-track-v7-g2.yml",
+    ".github/workflows/host-research-publication.yml",
+    ".github/workflows/research-retention.yml",
+    ".github/workflows/voxcpm-public-artifact-cleanup.yml"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/english-canonical-dev-only-v2-once.yml",
+      "original_sha256": "74229e2faee143df0477dd9dfb35c7066521f2209badac2c07b1d3609afc3448",
+      "modified_sha256": "21b35b9d1e29763d45d616695ec782ae6e7cd4c130eeb8a5f2954d9ad8eaff46",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-six-artifact-audit",
+          "before": [
+            "edf154f3b7d2e977fe78b567d023a289e7054ba3"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'edf154f3b7d2e977fe78b567d023a289e7054ba3') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 10,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-canonical-dropout-challenger-once.yml",
+      "original_sha256": "7e76e1063c8328eebacdef3a9f56012aa421b086e62eddc36d5a218d6eb33c06",
+      "modified_sha256": "a029d1dbb14d044cbacf429f04d73d7fd56ad7c918109e6512a033128f8a5887",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-six-artifact-audit",
+          "before": [
+            "b79da058913c0f8e34667cc49b28670aa220c605"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'b79da058913c0f8e34667cc49b28670aa220c605') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 9,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-canonical-multisource-fit-once.yml",
+      "original_sha256": "2d657303248c64b442b19aa56ee01b75ea07800aa87794bd8a2c797750261cd3",
+      "modified_sha256": "c6856bdf6d699a4d510104ca8c3eb1dd53f39f2de30c0c38795c7c5ac8c5d5cf",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-six-artifact-audit",
+          "before": [
+            "4992666d4356d76301ad8ccbd71fad12db3d7caa"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '4992666d4356d76301ad8ccbd71fad12db3d7caa') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 9,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-fresh18-direct-once.yml",
+      "original_sha256": "06edf15e9dcc51d5ba5e0206ee248a589062228c5620d270d55e8a37c22eb979",
+      "modified_sha256": "6ff7c7184a6a454a1a0d6f1fdd2051f998acb9f86d5d379ff4b58db4aebd6035",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 4,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-fresh18-five-native-once.yml",
+      "original_sha256": "1652c122e000cf64343eb4e23c070b4dcc512455836904d7ad1d00090baab4a3",
+      "modified_sha256": "251e8a15daf71ee3f1d172464e83591c5c63a6b2adce4bc9107f271677adc340",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-fresh24-five-native-once.yml",
+      "original_sha256": "e670b23c155f1d0131e474f0a7534c5549fcc8bb50ba3543944832c40f1b4812",
+      "modified_sha256": "dacdb0bec7a58fced2bef347f10dec5fc83fcaad5ad29b4540b6534326532e7c",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-fresh24-native-source-once.yml",
+      "original_sha256": "a6e2013c19c1c9d32a071c697df460728b7b06f302a90100de8222ab5d8820b0",
+      "modified_sha256": "417e0d040fec5490588e5f4c8a8e636e150f8624178f3eb65b51d78e155ce7b3",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 10,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-ipa-probe-compact-readback.yml",
+      "original_sha256": "37b830a6ab327646ccb5b28ea6681997a77e2bef80a0909fd516f3e9c20e9ea1",
+      "modified_sha256": "c2177e04f91958c990b0b0141bed0cae295586af2b40ab4b1084dea0dcc8de45",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "compact-and-delete-source",
+          "before": [
+            "f314aac1dfde3db4d550670f8af78afcc1be1727"
+          ],
+          "evidence": "original_trigger_commit_parent",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'f314aac1dfde3db4d550670f8af78afcc1be1727') && (github.repository == 'jiying2007/kws-data' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1)"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-melo-cmu-review-once.yml",
+      "original_sha256": "05a7c17cc459eeb031a1f9a0aef6d3754af7e634358cb990bb150de607456ae2",
+      "modified_sha256": "ff239dc3d719f5c42d6700eb6817098b648ce386d1f785e97bca1dbc6a71087b",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 8,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-newtrain24-evidence-readback.yml",
+      "original_sha256": "49a2cbd26a49b3815aa1c58f08e543eeaf23525b0f11157bf09b9af91b137d41",
+      "modified_sha256": "4e472eaf0c824440c707e306ca365480ce2575fb7c01e7bfaeaddc8747b7e7ed",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-newtrain24-five-native-once.yml",
+      "original_sha256": "520adc8b428b60c80cbfa9aab3538e4a4e1b6e859c48f31b5501d6844cf9cbf9",
+      "modified_sha256": "9cf7743f38f20c52bc6b43221066ff5e91508a50c5979f327a10c196d5fe3d53",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "9113713ad4fcb87e111f373db35922f61775de1e"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '9113713ad4fcb87e111f373db35922f61775de1e') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-newtrain24-real-fit-once.yml",
+      "original_sha256": "3314f6e4fdf6db755faa59ca97622cbe5f81f5e047dfde8a1f1f2b9c748dc1a8",
+      "modified_sha256": "e10c51e6c0df0fb3054f7c76dc96116733fd527e96c486be7ecd81753cfd7126",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-eight-saved-archive-audit",
+          "before": [
+            "cc746197ce470209ae9dadfae47c7f8c7c01e38f"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'cc746197ce470209ae9dadfae47c7f8c7c01e38f') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 8,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-parakeet-real-once.yml",
+      "original_sha256": "a2e9913c37bd33b217d5a4a64df36cace32ae2e7c7efd58b05e7c654443d1ffe",
+      "modified_sha256": "7c82f67914788aa926e00b999feb6af9aedb86edafd2ca17d886be52e9c759d4",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-parakeet-runtimefix-once.yml",
+      "original_sha256": "6deb9ce9c519079d495c93d22d134c905cb0161ea76b927f6013cac1ba14c2f6",
+      "modified_sha256": "f51b19ff488dc58c63c2a47c85bd75967e08fdd732affe44d82988169e2d9b91",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-piper-fresh24-five-native-once.yml",
+      "original_sha256": "66c050784c93b5ff23425589ffde2672514921481683ed939b936709b7b32e92",
+      "modified_sha256": "6a9b2c79c8b10d5fe60c92a397392f29d1ae9a64631bf9a7a18f4471756609c9",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 8,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-piper-fresh24-once.yml",
+      "original_sha256": "8988090ec3fa883995f42181d8ed39996c8c4fa87e2fd9c74a321e9323000897",
+      "modified_sha256": "4d06a0c0f712eaecee9e1aa7ba71da3853944d46fdef238d713456ab78ccc51c",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 4,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-piper-newtrain24-once.yml",
+      "original_sha256": "c865cd2c4e44ea538e953248eb5185246b33c709e21ff40f0ed17e3e335d0f41",
+      "modified_sha256": "137e8526921c349fb2a3a4b7ccfac122cce57355070311e660a804ed3d3fe7b0",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 4,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-qwen-asr-cli-recovery-once.yml",
+      "original_sha256": "410130dc3e2cef1abf780211b3f6a5ea22334cbf3168d898b88c262dcb12ae2f",
+      "modified_sha256": "9104a58e891ab52cfbf516814ef57bafd85ce074d4c854bf0f2642059e1d0fb0",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-qwen-asr-real-once.yml",
+      "original_sha256": "5b6a2b8e8c9e58a2f369fc4b26470e8dce43bb821ac5d0f9125375ebbcc81021",
+      "modified_sha256": "3f8a2c5e61256649c257a89ac8950f1fa13c48a612bb4d1b68b126f46599113e",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 4,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-qwen-asr-sourcefix-once.yml",
+      "original_sha256": "74df2ab8b476827aa9f0b71851db11d1918c8df71b69f4bd902b6916d032a46a",
+      "modified_sha256": "8ead792342cfd01c35a8f2cc1c7e9c228a9471597c117b416a2f57498df2c96d",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-qwen-real-once.yml",
+      "original_sha256": "ac11dbaf94932ee91f4514a9004324aa22c0f1fefa7b9f52d9a0aa2bb5eab4f6",
+      "modified_sha256": "4248d69a8156b60530562b375dc2bc0486eb5f33678d685c4ad227dc51624d37",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-seven-voice-three-asr-event.yml",
+      "original_sha256": "aa15ac5c45142885a18f19578365aa7d9bf89cfdb70f96001cb9b0db0e283e16",
+      "modified_sha256": "67731ed957d6b01a1936f54a66ff0d42c2cd0d3a5e61e4bdf11ad7826f72839b",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-seven-voice-three-asr-postsuccess-once.yml",
+      "original_sha256": "b48530f6c958ea8c06715c6312215bfb32d33dbb4cc97cb98d78fed01c30ab57",
+      "modified_sha256": "8955a371d2ad43886f2f36bb0bccc66faef08e18a3be78ada15f17656cf7d2d1",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-seven-voice-tts-once.yml",
+      "original_sha256": "00f685794a662c45ad502db988e1e3335d8ad503823c7069edacada87e232786",
+      "modified_sha256": "a49aa77610b6a073884df889c1519c2cf8750342681a031be80ec646b8da8dbf",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-ctc-marginal-once.yml",
+      "original_sha256": "5727f57406187729c6fbdb2015726c9b5f50368e11d2fb2aef529ddac7ed59cc",
+      "modified_sha256": "7047bab8f341411f3b130e6f2aa1bde15e53203a7c55bc4c194ba20d73f794dc",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-model-audit",
+          "before": [
+            "29cc99a44231b1842ed42833689958abfc8be11e"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '29cc99a44231b1842ed42833689958abfc8be11e') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-fresh24-five-native-once.yml",
+      "original_sha256": "e0c3239a17f4f2ad938f527564896c60a8bca2de4293887836e24773d55099f7",
+      "modified_sha256": "1724f6c5664c97aeec2c69a64e28fbadd6d461e7f97f2c40c6238209abef7f45",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "e3f79406f469061dc9ac7438ed6658ad66375e55"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'e3f79406f469061dc9ac7438ed6658ad66375e55') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-fresh24-full-source-gate-once.yml",
+      "original_sha256": "759c119a5c282d3b2bb007d1d2176c6c17ad53cbb29b150cb60adfc2a593eff8",
+      "modified_sha256": "063cbf3bd339bfbf12db1a916d027cc53788dd7cf08071e5461bec92061cbefe",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-fresh24-plus70-fit-once.yml",
+      "original_sha256": "1523354dc5a73a321782f9d3dfcfeb4b2eb573a39d208cc508b635c69aa48826",
+      "modified_sha256": "1a8b32a3e9c1bea6f4f91906305dda808cf061f4f48e14fc226d36c80f9f17bd",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-original-source-audit",
+          "before": [
+            "b90c9b2533899b7b1bd3cbed2cf7ad23a7189c5c"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'b90c9b2533899b7b1bd3cbed2cf7ad23a7189c5c') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-fresh24-saved-screen-once.yml",
+      "original_sha256": "4c4378681b0d065743eaada404880cad277d47427a19cf1eeec47d37fa9918a3",
+      "modified_sha256": "1c20968f53293230cc35432cae7eed0aeadbd75c463757fa9d06b4b0f8b4090f",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-fresh24-sealed-source-five-native-once.yml",
+      "original_sha256": "7a1656cd387ce01e6fa022edc89a82d8f4ce0141a82d0c54813329881b409b8e",
+      "modified_sha256": "aa8cee427aa7bb7bead29bacfbcc777d57eeac6e75b9c2e1aed7a64bb5079e7b",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "2dbf3dcc20b7d0e6291e1c523862ac21d8d0bd9e"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '2dbf3dcc20b7d0e6291e1c523862ac21d8d0bd9e') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-fresh24-source-once.yml",
+      "original_sha256": "6540335dcb9eb6be3c7a04861d5daab0c2cd438f61ab37b18e9da402934092a4",
+      "modified_sha256": "8c26ffa2a0d65789c15927367b94355849dbaa197333bb626ea16214245abf8c",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-fsmn-ctc-once.yml",
+      "original_sha256": "675a0aeb598436444a275fee6cf8c86bb352302d9b5783e250114e2626b1525b",
+      "modified_sha256": "bd8597dc8fc5ead54cb0cca05dc64fc81338dc62ea7b1208861642f25d2ff5e1",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "authenticated-mono-snapshot",
+          "before": [
+            "61b2cbe28cb018ebd5a0e359a33e149bd8cb5c07"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '61b2cbe28cb018ebd5a0e359a33e149bd8cb5c07') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 25,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-locked8-five-native-once.yml",
+      "original_sha256": "961d8215da2f1473e6c2bd17b80ee2a637639a2ca1166d7cbd2a16bc92ece821",
+      "modified_sha256": "2cb870e9bb2b3bdacaa5b5cf225239203a091d1bd446e1888fb7c113595c3491",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "57fbebdb57d925a6dd984e564611c1bfda4c94bf"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '57fbebdb57d925a6dd984e564611c1bfda4c94bf') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-locked8-saved-machine-gate-once.yml",
+      "original_sha256": "f6d1793aec5e005163d8f54527cf8c9736515ab4c643fbe1748663caf4ce04f9",
+      "modified_sha256": "822da2188726a669aa722d6aa6cdfcff0ecc759941a30c53c33d02c852eb13a1",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-locked8-source-once.yml",
+      "original_sha256": "4fe55204f557152a949b22348bdd71f43d43c3815547feda20f04f5f147c79df",
+      "modified_sha256": "2d27ab73ae3c94316bc4815a077a5c881f189aca49e5c64dd3e1119cae4865f6",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-newdev-phone-reference-once.yml",
+      "original_sha256": "38e338b1c4375af840612451f726e149cc13918bba28d86df2fa8f8f33b96c30",
+      "modified_sha256": "1a1f46a669afea6fa7671f15e8dc32deffce11b0e0cbd70c868d0a6a90b4d518",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-four-audit",
+          "before": [
+            "d0b567fe37147aae6ab5d7bdec3721b879a0b22d"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd0b567fe37147aae6ab5d7bdec3721b879a0b22d') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-prospective-dev8-five-native-once.yml",
+      "original_sha256": "d5a211d76d8ad0a0eb9df42e47e4d3f212c692ac157d5d2e4cf71cb27f536404",
+      "modified_sha256": "458ccaa158d625cd07e515f29bdea0b7684ad0d8126f1056c2fa8a5f1d1a9911",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "e0ac2a1be348d1d86e53e7a4fb28e2655d9b4e23"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'e0ac2a1be348d1d86e53e7a4fb28e2655d9b4e23') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-prospective-dev8-saved-screen-once.yml",
+      "original_sha256": "1b6bd1ec0834c1fa6082e429c74234c896382ee8d732235b10410ea871ea283f",
+      "modified_sha256": "24c68c15306bf0e514a8784ea3b824942775edaefdb971885082ffe611a8727f",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-prospective-dev8-source-once.yml",
+      "original_sha256": "45efa39cbb57d022453a1872d04876649358d5a257ff196e63c5590451170315",
+      "modified_sha256": "e33a284264823299f097df5bd6e6423dcf6a8f199ff7b01d051225bed85e8ad2",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-prospective-three-frozen-once.yml",
+      "original_sha256": "86c42db01f431bf850babb4824e74ae8f7431be963e6a3ff2b4772736fc41319",
+      "modified_sha256": "144fd6b61f05a637e62f6c343f65b379f58b932d6dd04ad5204940e6ac60dc3e",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-audit",
+          "before": [
+            "980c2c44cd55a70a68266364b76ade947c62096f"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '980c2c44cd55a70a68266364b76ade947c62096f') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-saved-diagnostic-once.yml",
+      "original_sha256": "a590493cade6da224017017a77a96417c0b6cd4ce057911a7fff4486e11b6265",
+      "modified_sha256": "43040f3d1a815a6a93795cdd0ae5ac67f2cc83763535aa248244bb14dfac29a0",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-model-audit",
+          "before": [
+            "0ea22c50024df7ab8797a4fb9517a01a261832db"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '0ea22c50024df7ab8797a4fb9517a01a261832db') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero-strong-fsmn128-once.yml",
+      "original_sha256": "86ac74c45ac1b3cbd58de863583de9d8a0a2d147339eb077cc0d50c6f5c8b6df",
+      "modified_sha256": "27406ee92e9df38a2f54ad6c9cebf252800a84434776b87b28e979e9405a1133",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-original-source-audit",
+          "before": [
+            "1633bf3b161497f10aa86ff2b3e3b2bbd4f69e55"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '1633bf3b161497f10aa86ff2b3e3b2bbd4f69e55') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero43-c-native-real-parity-once.yml",
+      "original_sha256": "0c8a8c447a8c2bcb3f015534a938e8ac80a827e23af3b50047530fef019e49c6",
+      "modified_sha256": "c7e1f25b140c398a3455e5cd5e0725676fba9defff3d01926b4da07683fba15c",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "actual-original-source-audit",
+          "before": [
+            "57b8d6419e88e95f600a84eac4d0f2b25d1c4165",
+            "e65986618d77dbd9053bafd27b95d2a8c85dce43"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '57b8d6419e88e95f600a84eac4d0f2b25d1c4165' || github.event.before == 'e65986618d77dbd9053bafd27b95d2a8c85dce43') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 15,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero43-onnx-parity-once.yml",
+      "original_sha256": "82e1983d3e34aea17f6305cdc15e113874401d12a0c6416863224cb5bc517640",
+      "modified_sha256": "b0a2889100b1da1db0ca93387a0747551d9735446b86ece6c1ce98ee1ae0e676",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-audit",
+          "before": [
+            "1c8b8c616ad912e5c615fae957e89f7d4b0234fd"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '1c8b8c616ad912e5c615fae957e89f7d4b0234fd') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v5-mero43-trainonly-robust-challenger-once.yml",
+      "original_sha256": "f9528ad78aa093bb4c23d1c34452c34edd2d4f3a21f312772c19016bbf4c36de",
+      "modified_sha256": "d8ecb595d9019cc2b460f2c6751f3502e5c5a5a6a7b897b4d34d557e91bea730",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-original-source-audit",
+          "before": [
+            "f2f60076b5524c2c68ac0d279916303559a5f7bf"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'f2f60076b5524c2c68ac0d279916303559a5f7bf') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 10,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b10-frozen-dev540-once.yml",
+      "original_sha256": "2dcae6acf41cb5d1438014768738d6e1ba7f35f61e067170006bb3cbd47b0bee",
+      "modified_sha256": "b3f746f5bbfdc8ea55584a4fe74ef61b052bbc89c3054af529f61317a60ed8e0",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-audit",
+          "before": [
+            "cf908773f996ac3395b3841c7f219ef728abcc64"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'cf908773f996ac3395b3841c7f219ef728abcc64') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b10-hardneg-five-native-once.yml",
+      "original_sha256": "91685b89d5c587b8045d3af530f668e2949aa7e95589d156b28e63d27dcd48b4",
+      "modified_sha256": "205f2c8dbbb777445b7ad1b7b9070975dc795d22ff3c092b252acf320444492c",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "115738743e6c2cfa0cc55df9df772bb00e4c673c"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '115738743e6c2cfa0cc55df9df772bb00e4c673c') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b10-hardneg-paired-trainonce.yml",
+      "original_sha256": "7eb5c15c48fb956b335175f8158585d63e1c6ff4433c3433efaa2984ea4a4bb4",
+      "modified_sha256": "65fc317233f4813fca20cd6f416fcb68181e1cb68bfa77c575d87bffa312a8ef",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b10-hardneg-saved-screen-once.yml",
+      "original_sha256": "c31dbb16a35a822cf53ea693dcb6a115185a92f72bb59449385244c8a1638067",
+      "modified_sha256": "640c7d7abb3a72a3c88fdd2165dca44cd8c53131cec74d4e6793f2193126d530",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-audit",
+          "before": [
+            "0c82174349bef08c9a819651211703ac25914bcb"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '0c82174349bef08c9a819651211703ac25914bcb') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 4,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b10-hardneg-source-once.yml",
+      "original_sha256": "c80e2c02ba3f7c89a2e69ca5edb313a5d158210d0b4ab34a34e9fbbd236e079b",
+      "modified_sha256": "9e65ba4044a72120af95851646022cc150b28b890687869640d8c727328ad639",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-identity",
+          "before": [
+            "d61c6f23bdc8c99fd6306cb2e3311e8910196442"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd61c6f23bdc8c99fd6306cb2e3311e8910196442') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b15-protocol-contract.yml",
+      "original_sha256": "608cd18ddf27314d02bd799a38bea86c4e5f3cfa076eeb02109f452cb619db31",
+      "modified_sha256": "55e0ee10c1ee8bce1b4a92d83071996ad0b20be5f1cd20241c31cdf9748b417f",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b3-c11-arm-parity-once.yml",
+      "original_sha256": "b32ff173db1346aa17d4e261ccdd95e0308f1c7e756c2660e11db10d9b4e99af",
+      "modified_sha256": "ed36df72a96ae1fb1951c256749ac76a661c9402f7161456d2cc66debbf8e346",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-b3-archive-audit",
+          "before": [
+            "0ff1255055277b82c523addd3411b6152ace9da6"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '0ff1255055277b82c523addd3411b6152ace9da6') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 9,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b3-continuous-c11-once.yml",
+      "original_sha256": "fdd487793f4bcfa0e79eab00e5c5c44b169923b842fbd0efb59d1785fa9967c1",
+      "modified_sha256": "cb6d3d0934e750f4ed308fdd653c9f5848f74d826d46f56cc266ed33f56e6998",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b3-ctc-gap-origin-once.yml",
+      "original_sha256": "991e0b0abf77874169ff9c3c671e2d023ffe065c8cbcdbc6c9ea443b93152ab8",
+      "modified_sha256": "4eaf652fc106893cb4566ee22d55aac2f55e05a0f31561dc65084ced490ded52",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b3-lowgain-context-c11-once.yml",
+      "original_sha256": "95c54c4bd008c2dfe698e6bd81ff33bad188e30d47c0117a1202d43fadcbb93e",
+      "modified_sha256": "6ac5ad071236ef65ea3a0e244a3c549d1b92717b5099d21ec4000f0e5d7ff1b0",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b4-dev496-five-native-once.yml",
+      "original_sha256": "5552d4683155c4564293f38952a68127b761533b4f037482f030e7d57053f684",
+      "modified_sha256": "7bb452fd67b9ce6349c5b5773b256fa202d1bd8d10d4714077678b41e26ca2b7",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "b53f8564efc60f4d8a072a0325c5a114a7f73d2a"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'b53f8564efc60f4d8a072a0325c5a114a7f73d2a') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b4-dev496-saved-screen-once.yml",
+      "original_sha256": "42e7c3ba51969a25dd28b1b882eebc7e54229097e7a4b77bccf7699651081f9b",
+      "modified_sha256": "d9a0a3dcfc10afce9c93534fbd97a3c718645a23f1efa18eeb6422d1fdb38096",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b4-dev496-three-frozen-paired-once.yml",
+      "original_sha256": "7f937fd468eba979c45c62f59e94fc965d1de981b1d0d0859bd4c77d81ca39f7",
+      "modified_sha256": "fcdbc4571781680a37f8258d83e59103eb3f08aed451b45f7885b8df92fc1d3d",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-screen-audit",
+          "before": [
+            "b6524b0cb5dcb384236cadfcd2d3c9ac164b59a5"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'b6524b0cb5dcb384236cadfcd2d3c9ac164b59a5') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b4-fresh-dev496-source-once.yml",
+      "original_sha256": "808216b0dc7cbfc7210e58a5424922e96c59ecdabf8333ed2be53a113e12e3a2",
+      "modified_sha256": "b6e643a2e9dc6b4ae658d162292a8e0df49531a2d6d105d8eca3326f0b799eb1",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b4-paired05-trainonly-once.yml",
+      "original_sha256": "1cfe0184cb181c2a7ccc4c433b98f221304c9c81d9f5d97d9c480f3a891bfadd",
+      "modified_sha256": "3c2cedcb6b5588f6863d27c2eda06d0ba6f289b5ced979db4f06f1cc32ef734c",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-b3-trainonly",
+          "before": [
+            "5443f4e6b3526bdd0aaef6b00a28594b044dbf50"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '5443f4e6b3526bdd0aaef6b00a28594b044dbf50') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b5-dev504-five-native-once.yml",
+      "original_sha256": "e38b4bf4852c5deeedc6d2bda2550c8af7efb7faa8310157d272f4ba26c4eed1",
+      "modified_sha256": "eb452707037db8b770bf902249aca28eb3cb76e5dd66868d9c0f26b993cdf134",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "ed22816a60d7046a705be40341865dedba50c811"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'ed22816a60d7046a705be40341865dedba50c811') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b5-dev504-frozen-paired-once.yml",
+      "original_sha256": "ecd3f262655de5cadece0d6a94d18a34179d01dd4b6bc8b00d98bdda15384167",
+      "modified_sha256": "463fa23147eb6c1247669d539173e8f555aa2c2db82f6794d93dc481ae142087",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-screen-audit",
+          "before": [
+            "72a8309188ab95ac3c35e32ea347d0240bcd2881"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '72a8309188ab95ac3c35e32ea347d0240bcd2881') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b5-dev504-saved-screen-once.yml",
+      "original_sha256": "2494b34626f20ed602d7100cd44c239dc8772ac1abfb2f7a6cc86c4361c6fd72",
+      "modified_sha256": "32ed402f7f1b67e618f00a854e8226fc2f2f6a101f739f19b70e019542d6394e",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b5-fresh-dev504-source-once.yml",
+      "original_sha256": "2b157739cf68cc80d938f538c68f1c055d4f45b5a47a96733ce36ad70ff5620d",
+      "modified_sha256": "25a5dd80d82c082a142ef032307d0c3c1ad76288446007564d2104a304c0c5b5",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b5-hey-margin-trainonly-once.yml",
+      "original_sha256": "780b513d2712a3a84e5fdf09a14403b05870a02e4964ca900603da9aff2504d5",
+      "modified_sha256": "38397dfa52b8d422d41e6fcc891b17451124b2d25925e3481c8673d150470403",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-b3-trainonly",
+          "before": [
+            "1cf55598f76aa739da93d5b39578f118f73f96ea"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '1cf55598f76aa739da93d5b39578f118f73f96ea') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b5-saved-gain-failure-once.yml",
+      "original_sha256": "772ae2097a0b6b5d58da4a1f46de6de2b7b48731ac631e8daec6f7d18f1a8230",
+      "modified_sha256": "1b5a04d5a2992ba39f2157978e02453c04e82a2e3502a01c9c4288dd43ea8068",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b6-dev512-five-native-once.yml",
+      "original_sha256": "de943e4c5354ffd1f920bd7cf972f43ca00fcbf65e9b0054959c567d3db5ec93",
+      "modified_sha256": "c43f827885b2306bd60f2f577890278c432b0f7db9940ca8ca12870af4840b1e",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "a83064ffec911fc15f823def79bd6cd32f62143f"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'a83064ffec911fc15f823def79bd6cd32f62143f') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b6-dev512-frozen-paired-once.yml",
+      "original_sha256": "94cf4331e44a3883281302c7bc088976c11da6def96ca2235b98a9ab186c65b7",
+      "modified_sha256": "4a3a17491d067f9fe9b1c6048e7072d1371575e7719db8f7263437eb66599d89",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-screen-audit",
+          "before": [
+            "7b902b5ce7c86e5a4b250282e62a4c649ec47dc9"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '7b902b5ce7c86e5a4b250282e62a4c649ec47dc9') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b6-dev512-saved-ctc-forensics-once.yml",
+      "original_sha256": "115ec14ec56dc290169d17960b947016f647a20b0018df18a000882c4e65f6bf",
+      "modified_sha256": "e404488093edce4043b9f29d7a63d6e12e74bd127ab9d3cd3834cd212b4be4ff",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b6-dev512-saved-screen-once.yml",
+      "original_sha256": "91c9a0e5971c55e93d02cc01d373ebc6097c4f189ed8a3b09804230b8467fbba",
+      "modified_sha256": "6a14529683153dbfc397a94185135f3f1e26599f89a408183f2cb1b8e8873190",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b6-fresh-dev512-source-once.yml",
+      "original_sha256": "b29ec71a33b5934f547ae585c104d33e8a20b704a869fe72aa451289408f22c6",
+      "modified_sha256": "f6259441bec67c192eda38c9df76fcb8080037159820625a970bef22f53b8ec1",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b6-gain-posterior-consistency-trainonly-once.yml",
+      "original_sha256": "c9c92e12888ee7055bad5f126fd71d62428e4360e303784f754e8860b2e972e0",
+      "modified_sha256": "94fa0b5efeeba4e379564d8dce4339191b01771eea5fef128dd49c796eaf74b9",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-b3-trainonly",
+          "before": [
+            "a682594431fd6d181edb7e5b6922755aa3917bc4"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'a682594431fd6d181edb7e5b6922755aa3917bc4') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b7-control-replay-saved-diff-once.yml",
+      "original_sha256": "f2228a89d466f3950e8a3062a5b850793f6f3457a06958bb89a4007c7a5c8172",
+      "modified_sha256": "dc3d1be3c5a5cf22268697d42384b3a283b0d955f134d956e3c0d4909d582c87",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 4,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b7-ordinary-ctc-weight-trainonly-once.yml",
+      "original_sha256": "b437c8581c187c265644a78620ab2655385f8cf2d803b0c1348c1ec9af558475",
+      "modified_sha256": "6fa97d29e9908e3b22f0c4d0aa4c0e07d2fde5c839bbf45efa9765db2396f59d",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-b3-trainonly",
+          "before": [
+            "04001cd9c293ddcea0ffe10652cfa464885b3b17"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '04001cd9c293ddcea0ffe10652cfa464885b3b17') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b8-dev520-five-native-once.yml",
+      "original_sha256": "b44485b69c928f72bc1880163e45c57824b5089df7d7f0851687c640f29e568a",
+      "modified_sha256": "678dcb15b55ee67b318618f0581809d38cf52e84a13c940a91fd3c5fec4047c6",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "f606f35a4b3232cbfcec3bd2a14e8939551169fd"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'f606f35a4b3232cbfcec3bd2a14e8939551169fd') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b8-dev520-frozen-paired-once.yml",
+      "original_sha256": "5afcb2106ed35be07662fffcacc6f01a1bda232e50f2a0bdbf70abe2eb7f5598",
+      "modified_sha256": "56d43f2c313ca56d5aa8171cca5251512212d55f88dfd4042b94e66289afb6b6",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-screen-audit",
+          "before": [
+            "858e7550362bd92b51642934569071670fb6c5df"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '858e7550362bd92b51642934569071670fb6c5df') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b8-dev520-frozen-receipt-v2-once.yml",
+      "original_sha256": "07590d119cd8229f1eed407d9e56a40f3d5c55ab11e089c963d17c9af82b2aba",
+      "modified_sha256": "63a0da76ca91bc5fe878624f5add9f9a865e76c2375b3c1749a3e1faa10a81e2",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-screen-audit",
+          "before": [
+            "6749c028de03f6554058acc43d60fda7120dff9f"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '6749c028de03f6554058acc43d60fda7120dff9f') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b8-dev520-saved-screen-once.yml",
+      "original_sha256": "de865955de8fb0ba2280a918332f6e716d1833d8114ee238df6ac360b742a50e",
+      "modified_sha256": "e738d3d932d5caaac9055016209efc5ec3db3c2bf0bad449fa201dc08281f529",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b8-fresh-dev520-source-once.yml",
+      "original_sha256": "5b9203efdb423822b73bd4d9778436b8eef5c7dd60eeb3393039564c9e31978e",
+      "modified_sha256": "3cc07ba9875245011eaacd3aa9b037d1bffca087c4d9618587cdc049b00d97ab",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b8-frozen-b6-paired-ctc-trainonce.yml",
+      "original_sha256": "64fc9a74f1491ffa9551b90a0d2079b3f1870e8df71d5139da56aa1d29e52e00",
+      "modified_sha256": "8239745034c883b6b64e07b33310b453a90455f7099d67024034189e5ce46aa2",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-b3-trainonly",
+          "before": [
+            "73b7003c58fd8ec1f01a25c8a30c1d46efc93bea"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '73b7003c58fd8ec1f01a25c8a30c1d46efc93bea') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b9-dev528-five-native-once.yml",
+      "original_sha256": "9ee8172828df07434006e0396c74cfef63bf667805fff8acb4f1a87f15d6fc82",
+      "modified_sha256": "6d1068d505ddf872189344153d234789bae9b756bb374ba49a9a19e923c30650",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "2bd78ea27b2439e92c82ee5672712eba2e86405a"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '2bd78ea27b2439e92c82ee5672712eba2e86405a') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b9-dev528-four-frozen-once.yml",
+      "original_sha256": "2dbaca90895e13a20266f498e5791fdfd6b860affcacc78996ff46dd78771911",
+      "modified_sha256": "7cbb12824e077a8c9353c57c21b9c75c9018bc654b551c8d22c7862f10608ac7",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-screen-audit",
+          "before": [
+            "820e3db36806991faf368b5197dfa6c5f97c4157"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '820e3db36806991faf368b5197dfa6c5f97c4157') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b9-dev528-saved-screen-once.yml",
+      "original_sha256": "22ac8585f19f84ceb94bd82e36f8cff929c00266b1867b862c5c72acdba7c006",
+      "modified_sha256": "60004ebb1dc8a479a389878a109c930ece8abed76cad631af0c7938155a52647",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b9-fresh-dev528-source-once.yml",
+      "original_sha256": "3f89661f98d3622231b2dd730a5a38db9e22fd872ce05e7809393c161663e8c7",
+      "modified_sha256": "be8404990030378eaf6b20d1150bfb4bfe48a3149a0140d86248f6ffd578a770",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-b9-half-gain-hey-presence-trainonce.yml",
+      "original_sha256": "0b15264692cded93a2507a3e9840b1160239c84a107f8afc4418cc1163a79eb2",
+      "modified_sha256": "545626cf0e3cbd3ddf50d8d7eabd4d988896fdaa84cf33d07a157cb4876e7a57",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "b9-matched-trainonly",
+          "before": [
+            "0ac4c653a7ae6b3cf90812ce6bd0402b4ba0d04f"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '0ac4c653a7ae6b3cf90812ce6bd0402b4ba0d04f') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 8,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-mero-frozen-b0-b1-paired-once.yml",
+      "original_sha256": "c4577c03c01ddaadfc3e21ccbd71128b77cf8e6bea5f508115b6111eee8bc7ca",
+      "modified_sha256": "5b44d4ae1984d7a5d86b0732c539253e173fc6455c4eec9a76753336d12a1504",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "original-source-audit",
+          "before": [
+            "e7f3e56819b4156cec4fd965e5f0529adcc99a73"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'e7f3e56819b4156cec4fd965e5f0529adcc99a73') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-mero-prospective-dev8-five-native-once.yml",
+      "original_sha256": "5a86e780512095a061f09c07ba3e85689d52c174c29b14dac090f8f3d2347851",
+      "modified_sha256": "c622735ae47a55156340229cd2b39f918893df76567636c78fc95a21808198e3",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-source-audit",
+          "before": [
+            "3af2027d2ca9d195e18b1cf8da8e07663d841bc6"
+          ],
+          "evidence": "existing_workflow_executor_guard",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '3af2027d2ca9d195e18b1cf8da8e07663d841bc6') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": {
+        "old": "english-v5-mero-prospective-dev8-five-native-${{ github.event_name }}",
+        "new": "english-v6-mero-prospective-dev8-five-native-${{ github.event_name }}"
+      },
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-mero-prospective-dev8-saved-screen-once.yml",
+      "original_sha256": "ab5df8f4d50760638634934610f866300a22f7af169f81970067643505828703",
+      "modified_sha256": "9c91a6e6405876c8d68a9c59955c75dca99fcbb3b73f6c3050b0addc1bbf9500",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 3,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-mero-prospective-dev8-source-once.yml",
+      "original_sha256": "bc94d64ff65041db56ee8dcb1e4a544a9701a82b2c46d3509170ccc073424e91",
+      "modified_sha256": "90d330eb35a298b9e2fafa10dd0ece687d88718d7db896b84f63cf4ee9a14dc7",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-mero43-trainonly-onset256-once.yml",
+      "original_sha256": "4621ed687a7a707c4cd03d098c97ddd90a6edfa5fe95117198977da620ab330a",
+      "modified_sha256": "d7fdaabbebaa9dee5bdec5f7a8df2a1bedbb90e40a95e3771ecb246b8f6cfab5",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-train-only-onset",
+          "before": [
+            "c3cf9807a1aa1b7bedb2dbe01918e51af45af63b"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'c3cf9807a1aa1b7bedb2dbe01918e51af45af63b') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 6,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-v6-mero43-trainonly-suffix-ctc256-once.yml",
+      "original_sha256": "f98446736ce4b10b09591b8aecd4abf77d501466ebd00056b1863787c96c20a6",
+      "modified_sha256": "2670fecd70d3f79e5adf082cdb694978f7471928e9917b4fb6161133d501b2d2",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "exact-train-only-onset",
+          "before": [
+            "7bccc7b0e9006082e79cadde443b202772397db0"
+          ],
+          "evidence": "existing_python_guard_constant",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' ||\n github.event.pull_request.head.repo.full_name == github.repository)",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '7bccc7b0e9006082e79cadde443b202772397db0') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 7,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english-whisper-real-once.yml",
+      "original_sha256": "286cead322710cb6dcf9840ed66972df0e31874fc62af950e1bfeafd0e3ccd07",
+      "modified_sha256": "94960eaa2d7a77e6c4cc7a1254d9aaa1b388f8b98b313a4b11b9e9910ce5a2a3",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english63-gigaspeech-vendor-canary.yml",
+      "original_sha256": "caf34c611d2181296bd8b351df62eb53760240f1cb29ca8a7455c137f25241c5",
+      "modified_sha256": "f92171f1ead4fa4a1492385402aa25f6759f7b3c6eb6db701e8d4ca8a76779fc",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 4,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english63-three-evidence-queue-once.yml",
+      "original_sha256": "72257b15e2c3bb7aa32e3f9a876a6b3135f0426701b187fdff3bd134ceafa848",
+      "modified_sha256": "44c0b28dcafb9045c79d5400207a594ae0abebfee7b037fc3b93ecec9823d8de",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 5,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english63-zh-en-mero-only.yml",
+      "original_sha256": "01893e4ba124046a518de5c3fa8cf58f5676795bd164fab4ac9dc47de30caf3f",
+      "modified_sha256": "95cf5d74c531c3746ff522d54a44a316b7c2a683d80419c63919a2d11fbe68d8",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [
+        {
+          "job": "source-model-preflight",
+          "before": [
+            "d5ef33d7da8202db434b5d1508616e028e3071b7"
+          ],
+          "evidence": "original_trigger_commit_parent",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd5ef33d7da8202db434b5d1508616e028e3071b7') && (github.repository == 'jiying2007/kws-data' && github.event_name == 'push')"
+        },
+        {
+          "job": "actual-mero-events",
+          "before": [
+            "d5ef33d7da8202db434b5d1508616e028e3071b7"
+          ],
+          "evidence": "original_trigger_commit_parent",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd5ef33d7da8202db434b5d1508616e028e3071b7') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1)"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 8,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english63-zh-en-mero-readback.yml",
+      "original_sha256": "dbe00d3adf9445ba5f08eae2b78fcd46a4f18a86b289abaffef338d30909a4b3",
+      "modified_sha256": "9caf97e3db0fc5a208a98db148554e40492f18a8013473ee1890c795406d7da2",
+      "retention_trigger_removed": [
+        "pull_request"
+      ],
+      "guard_changes": [],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 1,
+      "only_trigger_guard_concurrency_changes": true
+    },
+    {
+      "path": ".github/workflows/english63-zipformer-events-once.yml",
+      "original_sha256": "34fe16de2967c3eb593a1a30bad920abeeed79d4bb15da9698a910c42a8b8dea",
+      "modified_sha256": "1856de729f4aa8f0d9b25984ca58efd0401fc0e8790887afe1b4f96239896c10",
+      "retention_trigger_removed": [],
+      "guard_changes": [
+        {
+          "job": "model-keyword-preflight",
+          "before": [
+            "4481ea583c01ec59c5b855b504f560b41fed1258",
+            "510eaa7d17810cdd7beef499fa31108d32237725",
+            "fb2b4deeb87dd24ce2796df7716bbb365445d58d"
+          ],
+          "evidence": "original_trigger_commit_parents",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '4481ea583c01ec59c5b855b504f560b41fed1258' || github.event.before == '510eaa7d17810cdd7beef499fa31108d32237725' || github.event.before == 'fb2b4deeb87dd24ce2796df7716bbb365445d58d') && (github.repository == 'jiying2007/kws-data' && github.event_name == 'push')"
+        },
+        {
+          "job": "source-audio-readback-preflight",
+          "before": [
+            "4481ea583c01ec59c5b855b504f560b41fed1258",
+            "510eaa7d17810cdd7beef499fa31108d32237725",
+            "fb2b4deeb87dd24ce2796df7716bbb365445d58d"
+          ],
+          "evidence": "original_trigger_commit_parents",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '4481ea583c01ec59c5b855b504f560b41fed1258' || github.event.before == '510eaa7d17810cdd7beef499fa31108d32237725' || github.event.before == 'fb2b4deeb87dd24ce2796df7716bbb365445d58d') && (github.repository == 'jiying2007/kws-data' && github.event_name == 'push')"
+        },
+        {
+          "job": "real-event-probe",
+          "before": [
+            "4481ea583c01ec59c5b855b504f560b41fed1258",
+            "510eaa7d17810cdd7beef499fa31108d32237725",
+            "fb2b4deeb87dd24ce2796df7716bbb365445d58d"
+          ],
+          "evidence": "original_trigger_commit_parents",
+          "old_if": "github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1",
+          "new_if": "github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '4481ea583c01ec59c5b855b504f560b41fed1258' || github.event.before == '510eaa7d17810cdd7beef499fa31108d32237725' || github.event.before == 'fb2b4deeb87dd24ce2796df7716bbb365445d58d') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1)"
+        }
+      ],
+      "concurrency_change": null,
+      "yaml_valid": true,
+      "bash_parse_steps": 10,
+      "only_trigger_guard_concurrency_changes": true
+    }
+  ],
+  "unmodified_dedicated_trigger_jobs": [
+    {
+      "path": ".github/workflows/english-parakeet-real-once.yml",
+      "job": "real-native-parakeet",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-parakeet-runtimefix-once.yml",
+      "job": "actual-parakeet-native-runtimefix",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-qwen-asr-cli-recovery-once.yml",
+      "job": "actual-asr-third-distinct-claim",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-qwen-asr-real-once.yml",
+      "job": "actual-asr",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-qwen-asr-sourcefix-once.yml",
+      "job": "corrected-actual-asr",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-qwen-real-once.yml",
+      "job": "actual-tts",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-seven-voice-three-asr-postsuccess-once.yml",
+      "job": "three-independent-asr",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-seven-voice-tts-once.yml",
+      "job": "generate-new-english-audio",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english-whisper-real-once.yml",
+      "job": "whisper-real-asr",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english63-three-evidence-queue-once.yml",
+      "job": "actual-immutable-evidence-join",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    },
+    {
+      "path": ".github/workflows/english63-zh-en-mero-readback.yml",
+      "job": "measured-receipt",
+      "reason": "No historical exact-parent guard; unchanged dedicated trigger only"
+    }
+  ],
+  "model_calls": 0,
+  "artifact_downloads": 0
+}

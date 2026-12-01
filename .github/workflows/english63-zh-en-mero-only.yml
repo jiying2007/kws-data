@@ -7,7 +7,6 @@ on:
       - 'automation/test_english63_zh_en_mero_only.py'
       - '.github/triggers/english63-zh-en-mero-only-20261113.json'
       - '.github/workflows/english63-zh-en-mero-only.yml'
-      - 'docs/BRANCH_RETENTION_20261007.json'
   push:
     branches: [main]
     paths:
@@ -47,9 +46,7 @@ jobs:
   source-model-preflight:
     needs: source-only
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd5ef33d7da8202db434b5d1508616e028e3071b7') && (github.repository == 'jiying2007/kws-data' && github.event_name == 'push')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
@@ -121,11 +118,7 @@ jobs:
   actual-mero-events:
     needs: source-only
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/main' &&
-      github.run_attempt == 1
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd5ef33d7da8202db434b5d1508616e028e3071b7') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1)
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     permissions:

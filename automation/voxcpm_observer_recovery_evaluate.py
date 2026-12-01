@@ -18,9 +18,10 @@ def main():
     plan=json.loads(observe.regular(PLAN))
     identity=plan["source_run"]
     roots={p:(a.observers/p) if (a.observers/p).is_dir() else None for p in evaluate.PROVIDERS}
-    result=evaluate.evaluate(a.source,a.blind_source,roots,a.output,identity)
+    result=evaluate.evaluate(a.source,a.blind_source,roots,a.output,identity,
+                             seal_path=a.observers/"BLIND_SEAL.json")
     print(json.dumps({"status":result["status"],"observation_collection":result.get("observation_collection"),
       "machine_pronunciation_gate":result.get("machine_pronunciation_gate"),
-      "naturalness_gate":result.get("naturalness_gate"),"scale_up_allowed":result.get("scale_up_allowed"),
-      "observer_summaries":result.get("observer_summaries")},ensure_ascii=False,sort_keys=True))
+      "naturalness_gate":result.get("naturalness_gate"),"scale_up_allowed":result.get("scale_up_allowed")},
+      ensure_ascii=False,sort_keys=True))
 if __name__=="__main__": main()

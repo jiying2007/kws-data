@@ -51,9 +51,7 @@ jobs:
   model-keyword-preflight:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '4481ea583c01ec59c5b855b504f560b41fed1258' || github.event.before == '510eaa7d17810cdd7beef499fa31108d32237725' || github.event.before == 'fb2b4deeb87dd24ce2796df7716bbb365445d58d') && (github.repository == 'jiying2007/kws-data' && github.event_name == 'push')
     strategy:
       fail-fast: false
       matrix:
@@ -115,9 +113,7 @@ jobs:
   source-audio-readback-preflight:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '4481ea583c01ec59c5b855b504f560b41fed1258' || github.event.before == '510eaa7d17810cdd7beef499fa31108d32237725' || github.event.before == 'fb2b4deeb87dd24ce2796df7716bbb365445d58d') && (github.repository == 'jiying2007/kws-data' && github.event_name == 'push')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -165,11 +161,7 @@ jobs:
   real-event-probe:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/main' &&
-      github.run_attempt == 1
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '4481ea583c01ec59c5b855b504f560b41fed1258' || github.event.before == '510eaa7d17810cdd7beef499fa31108d32237725' || github.event.before == 'fb2b4deeb87dd24ce2796df7716bbb365445d58d') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1)
     strategy:
       fail-fast: false
       matrix:

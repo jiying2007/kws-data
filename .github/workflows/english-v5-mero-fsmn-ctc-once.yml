@@ -17,7 +17,6 @@ on:
       - automation/test_english_v5_mero_gain_invariant_refit_once.py
       - .github/workflows/english-v5-mero-fsmn-ctc-once.yml
       - research/english_v5_mero_only_20261119/PLAN.md
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v5-mero-fsmn-ctc-once.yml]
@@ -65,10 +64,7 @@ jobs:
   authenticated-mono-snapshot:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '61b2cbe28cb018ebd5a0e359a33e149bd8cb5c07') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:

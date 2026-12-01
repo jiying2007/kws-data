@@ -5,7 +5,6 @@ on:
       - automation/english_canonical_dev_only_v2_once.py
       - automation/test_english_canonical_dev_only_v2_once.py
       - .github/workflows/english-canonical-dev-only-v2-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-canonical-dev-only-v2-once.yml]
@@ -45,10 +44,7 @@ jobs:
   exact-six-artifact-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'edf154f3b7d2e977fe78b567d023a289e7054ba3') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 17
     steps:

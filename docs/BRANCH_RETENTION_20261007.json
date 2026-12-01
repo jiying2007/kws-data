@@ -1,13 +1,14 @@
 {
   "base_commit": "d9a1f3171bceae45908bc8ac84045d3bca23f43f",
   "baseline_change_reasons": {
+    ".github/workflows/assets.yml": "VoxCPM V7 one-shot observer recovery: repair YAML, fixed runtime, blind seal and public-only evidence gates; exact bytes bound by integration commit.",
     "README.md": "Insert current scientific navigation; retain the entire previous body after its first heading.",
     "tests/test_dataset_integrity.py": "Identical existing PR19/PR20 deterministic required-catalog-WAV fixture; no production export change."
   },
   "baseline_changes": [
+    ".github/workflows/assets.yml",
     "README.md",
-    "tests/test_dataset_integrity.py",
-    ".github/workflows/assets.yml"
+    "tests/test_dataset_integrity.py"
   ],
   "baseline_files": [
     {
@@ -3466,8 +3467,8 @@
       "status": "included"
     }
   ],
-  "expected_retained_files": 2027,
-  "expected_tracked_files": 4495,
+  "expected_retained_files": 2011,
+  "expected_tracked_files": 4506,
   "integration_files": [
     ".github/research-v4/background-continuation-request.template.json",
     ".github/research-v4/native-c-librispeech-request.template.json",
@@ -3502,6 +3503,7 @@
     ".github/triggers/english-ipa-qwen17-probe-20261115.json",
     ".github/triggers/voxcpm-v7-observer-recovery-plan.json",
     ".github/triggers/voxcpm-v7-pilot-plan.json",
+    ".github/workflows/assets.yml",
     ".github/workflows/b27-primary-continuation.yml",
     ".github/workflows/b27-primary-rooted-no-promotion-continuation.yml",
     ".github/workflows/b27-replication-binding.yml",
@@ -3557,6 +3559,8 @@
     ".github/workflows/english-newtrain24-evidence-readback.yml",
     ".github/workflows/english-newtrain24-five-native-once.yml",
     ".github/workflows/english-newtrain24-real-fit-once.yml",
+    ".github/workflows/english-parakeet-real-once.yml",
+    ".github/workflows/english-parakeet-runtimefix-once.yml",
     ".github/workflows/english-phonetic192-once.yml",
     ".github/workflows/english-piper-fresh24-five-native-once.yml",
     ".github/workflows/english-piper-fresh24-once.yml",
@@ -3564,7 +3568,14 @@
     ".github/workflows/english-pocket12-once.yml",
     ".github/workflows/english-quality-snr10-continue-once.yml",
     ".github/workflows/english-quality-snr10-once.yml",
+    ".github/workflows/english-qwen-asr-cli-recovery-once.yml",
+    ".github/workflows/english-qwen-asr-real-once.yml",
+    ".github/workflows/english-qwen-asr-sourcefix-once.yml",
+    ".github/workflows/english-qwen-real-once.yml",
     ".github/workflows/english-qwen17-clone-phone-once.yml",
+    ".github/workflows/english-seven-voice-three-asr-event.yml",
+    ".github/workflows/english-seven-voice-three-asr-postsuccess-once.yml",
+    ".github/workflows/english-seven-voice-tts-once.yml",
     ".github/workflows/english-snapshot160-frontend-once.yml",
     ".github/workflows/english-snapshot160-train-once.yml",
     ".github/workflows/english-spelling-micro-once.yml",
@@ -3773,12 +3784,17 @@
     ".github/workflows/english-v6-train360-metadata-contracts.yml",
     ".github/workflows/english-v6-train360-metadata-once.yml",
     ".github/workflows/english-vosen-schwa16-once.yml",
+    ".github/workflows/english-whisper-real-once.yml",
+    ".github/workflows/english63-gigaspeech-vendor-canary.yml",
+    ".github/workflows/english63-three-evidence-queue-once.yml",
+    ".github/workflows/english63-zh-en-mero-only.yml",
+    ".github/workflows/english63-zh-en-mero-readback.yml",
+    ".github/workflows/english63-zipformer-events-once.yml",
     ".github/workflows/research-retention.yml",
     ".github/workflows/research-v4-executor.yml",
     ".github/workflows/terminal144-observations-once.yml",
     ".github/workflows/terminal144-training-once.yml",
-    ".github/workflows/voxcpm-v7-observers-recovery-v2.yml",
-    ".github/workflows/voxcpm-v7-pilot-once.yml",
+    ".github/workflows/voxcpm-public-artifact-cleanup.yml",
     "EXCLUSION_EVIDENCE.json",
     "README.md",
     "automation/audit_english_v6_b22_training.py",
@@ -4677,6 +4693,10 @@
     "automation/research_v4_native_c_pool.py",
     "automation/research_v4_native_c_state.py",
     "automation/research_v4_projection_continuation.py",
+    "automation/runtime-locks/voxcpm-parakeet.txt",
+    "automation/runtime-locks/voxcpm-phoneme.txt",
+    "automation/runtime-locks/voxcpm-qwen.txt",
+    "automation/runtime-locks/voxcpm-whisper.txt",
     "automation/snapshot160_frontend_pins.json",
     "automation/terminal144_observation_pins.json",
     "automation/terminal144_observe_once.py",
@@ -5006,7 +5026,10 @@
     "automation/test_verify_terminal_frontend_once.py",
     "automation/test_vosen_schwa16.py",
     "automation/test_voxcpm_observer_recovery.py",
+    "automation/test_voxcpm_observer_recovery_environment.py",
+    "automation/test_voxcpm_observer_recovery_evaluate.py",
     "automation/test_voxcpm_observer_recovery_public.py",
+    "automation/test_voxcpm_observer_runtime.py",
     "automation/v4_keyword_evidence.py",
     "automation/verify_english_research_delivery.py",
     "automation/verify_english_synthetic192_sdk.py",
@@ -5922,6 +5945,11 @@
     "research/librispeech_train360_metadata_20261125/README.md",
     "research/librispeech_train360_metadata_20261125/SOURCE_EVIDENCE.json",
     "research/librispeech_train360_metadata_20261125/TORCHAUDIO_LIBRISPEECH.py.txt",
+    "research/voxcpm-v7-acceptance-20261201/legacy-ci-data-boundary-incident.json",
+    "research/voxcpm-v7-acceptance-20261201/prior-forward-ledger-audit.json",
+    "research/voxcpm-v7-acceptance-20261201/source-integrity.json",
+    "research/voxcpm-v7-acceptance-20261201/workflow-boundary-change-report.json",
+    "research/voxcpm-v7-acceptance-20261201/workflow-boundary-validation.json",
     "tests/test_b27_primary_continuation.py",
     "tests/test_b27_primary_rooted_no_promotion_continuation.py",
     "tests/test_b27_replication_binding.py",
@@ -6023,13 +6051,6 @@
       "source_commit": "6c64ca097b9fb83b96f3c43cb579ce4a8ab14767"
     },
     {
-      "bytes": 4170,
-      "git_blob_sha1": "6398804bf8ea817e6f85c22d0f90269f1b3fb91e",
-      "mode": "100644",
-      "path": ".github/workflows/assets.yml",
-      "source_commit": "0b101338fe1580f79c77ae3dbdd27863118d75da"
-    },
-    {
       "bytes": 2410,
       "git_blob_sha1": "1fdcad4a082a7c5664891d40c3aad08b3fedb26e",
       "mode": "100644",
@@ -6091,76 +6112,6 @@
       "mode": "100644",
       "path": ".github/workflows/context-weak-view.yml",
       "source_commit": "ca32d13aeb6e130eefeb2ae808eb65db46aa4462"
-    },
-    {
-      "bytes": 6052,
-      "git_blob_sha1": "291f130ce444848bab16dd9e0f3e9239f26961d0",
-      "mode": "100644",
-      "path": ".github/workflows/english-parakeet-real-once.yml",
-      "source_commit": "8b86e26d379f62a313941d1f193136337abf60f6"
-    },
-    {
-      "bytes": 7564,
-      "git_blob_sha1": "18b70507fe4284137af75b8e48c9b8e82e73d6c6",
-      "mode": "100644",
-      "path": ".github/workflows/english-parakeet-runtimefix-once.yml",
-      "source_commit": "bbade56665a48a79b3e48bbb0f90dd291ba3b1cd"
-    },
-    {
-      "bytes": 6829,
-      "git_blob_sha1": "c3503b4f4f26040fa4ed8d0ef8cc9f5f6fadf09d",
-      "mode": "100644",
-      "path": ".github/workflows/english-qwen-asr-cli-recovery-once.yml",
-      "source_commit": "bd947eebd7279a3cc95247fc3544cd7a94f6d47a"
-    },
-    {
-      "bytes": 4868,
-      "git_blob_sha1": "7218ae117a83667c3b98194144037ba4326a584d",
-      "mode": "100644",
-      "path": ".github/workflows/english-qwen-asr-real-once.yml",
-      "source_commit": "53eaebda80f3e2a847536ba969589e3d9b6e1f9e"
-    },
-    {
-      "bytes": 5696,
-      "git_blob_sha1": "e6628c4cb0650cda90e7536413cf86f185173db8",
-      "mode": "100644",
-      "path": ".github/workflows/english-qwen-asr-sourcefix-once.yml",
-      "source_commit": "7894712f42640bc8a27929c3d736124f836abc73"
-    },
-    {
-      "bytes": 3964,
-      "git_blob_sha1": "5858075d823ef256edfa8b4f5aa4ae2153fcb86c",
-      "mode": "100644",
-      "path": ".github/workflows/english-qwen-real-once.yml",
-      "source_commit": "78cecf87fa19ae9f49f9e575d2b08edbcc38add8"
-    },
-    {
-      "bytes": 6610,
-      "git_blob_sha1": "a9828c9259ca77e562524a7295a20b0133c58dc0",
-      "mode": "100644",
-      "path": ".github/workflows/english-seven-voice-three-asr-event.yml",
-      "source_commit": "0c115286ca70a0d27546b200a258bbd5c32c94f6"
-    },
-    {
-      "bytes": 6314,
-      "git_blob_sha1": "800b9591419ba473b41dec79598061f335ccffe3",
-      "mode": "100644",
-      "path": ".github/workflows/english-seven-voice-three-asr-postsuccess-once.yml",
-      "source_commit": "61d33b96e6db28a4494a90fdf7592efc730b8f84"
-    },
-    {
-      "bytes": 4207,
-      "git_blob_sha1": "d3b1fb1690cade13296f0fe6604a1c7db94a867d",
-      "mode": "100644",
-      "path": ".github/workflows/english-seven-voice-tts-once.yml",
-      "source_commit": "5cb89ca8414bbc11c15f77cbbcb43e7f4435d964"
-    },
-    {
-      "bytes": 5150,
-      "git_blob_sha1": "df0899aec4f82db11fd7cc5521a026eff876575c",
-      "mode": "100644",
-      "path": ".github/workflows/english-whisper-real-once.yml",
-      "source_commit": "1880dc68f8b636237efd44b02f7d5d04afa72033"
     },
     {
       "bytes": 4188,
@@ -23819,13 +23770,6 @@
       "source_commit": "eec62bcfc1cb726cf598fa18a57c4d797497fe0f"
     },
     {
-      "bytes": 9371,
-      "git_blob_sha1": "caee6170e6460f7e5983b4c4de92791c02ab210f",
-      "mode": "100644",
-      "path": ".github/workflows/english63-three-evidence-queue-once.yml",
-      "source_commit": "3383e8719d78727d0415c9c1c58860310293028a"
-    },
-    {
       "bytes": 25101,
       "git_blob_sha1": "2854838de8f90b8b4619d3a94512102235f51e1d",
       "mode": "100644",
@@ -23845,13 +23789,6 @@
       "mode": "100644",
       "path": ".github/triggers/english63-zipformer-event-probe-20261113.json",
       "source_commit": "6b2237b9d88ccc6db423b0137854957da517c523"
-    },
-    {
-      "bytes": 12188,
-      "git_blob_sha1": "a626b0a335276820693ddde1af66ccbf20d1b8da",
-      "mode": "100644",
-      "path": ".github/workflows/english63-zipformer-events-once.yml",
-      "source_commit": "d72bd387266f48929ecfe09b53ce9be8d803d496"
     },
     {
       "bytes": 706,
@@ -23889,13 +23826,6 @@
       "source_commit": "3a85534a9060b99c0595626dfa8fe5abf58f8558"
     },
     {
-      "bytes": 4416,
-      "git_blob_sha1": "8b2a037fd8b3449eb8ae92347a92ca0775b02b30",
-      "mode": "100644",
-      "path": ".github/workflows/english63-gigaspeech-vendor-canary.yml",
-      "source_commit": "ff66c1e1f72b749e0ad363ee998fe7a7d1e30785"
-    },
-    {
       "bytes": 15298,
       "git_blob_sha1": "8e6b8f0ed1873c26844b1afd08040ce033841f8f",
       "mode": "100644",
@@ -23917,13 +23847,6 @@
       "source_commit": "fd3b127e90b1172a0e3cf2c76bab3fa430896b7d"
     },
     {
-      "bytes": 9138,
-      "git_blob_sha1": "ed8f989c10e3f1e2c0a01313809b5a7c27c02a0f",
-      "mode": "100644",
-      "path": ".github/workflows/english63-zh-en-mero-only.yml",
-      "source_commit": "ed10898709bd2a29a1715b53521090670c8aaa4e"
-    },
-    {
       "bytes": 5584,
       "git_blob_sha1": "677c83f132aca4badf9bf771afc5c527194aebcb",
       "mode": "100644",
@@ -23936,13 +23859,6 @@
       "mode": "100644",
       "path": "automation/test_english63_zh_en_mero_readback.py",
       "source_commit": "f542c004f33eebacab86281f41782280a9858eba"
-    },
-    {
-      "bytes": 1388,
-      "git_blob_sha1": "eacdfa291140948afd6128da6512d0c291eceb0a",
-      "mode": "100644",
-      "path": ".github/workflows/english63-zh-en-mero-readback.yml",
-      "source_commit": "31430a3aff12e9397656b4c91a9212dd0af60632"
     },
     {
       "bytes": 4400,

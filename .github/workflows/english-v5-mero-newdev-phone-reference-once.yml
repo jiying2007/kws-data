@@ -5,7 +5,6 @@ on:
       - automation/english_v5_mero_newdev_phone_reference_once.py
       - automation/test_english_v5_mero_newdev_phone_reference_once.py
       - .github/workflows/english-v5-mero-newdev-phone-reference-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v5-mero-newdev-phone-reference-once.yml]
@@ -48,10 +47,7 @@ jobs:
   original-four-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'd0b567fe37147aae6ab5d7bdec3721b879a0b22d') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

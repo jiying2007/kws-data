@@ -5,7 +5,6 @@ on:
       - automation/english_newtrain24_five_native_once.py
       - automation/test_english_newtrain24_five_native_once.py
       - .github/workflows/english-newtrain24-five-native-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-newtrain24-five-native-once.yml]
@@ -44,10 +43,7 @@ jobs:
   exact-source-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '9113713ad4fcb87e111f373db35922f61775de1e') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

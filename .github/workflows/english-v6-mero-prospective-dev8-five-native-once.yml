@@ -5,7 +5,6 @@ on:
       - automation/english_v6_mero_prospective_dev8_five_native_once.py
       - automation/test_english_v6_mero_prospective_dev8_five_native_once.py
       - .github/workflows/english-v6-mero-prospective-dev8-five-native-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v6-mero-prospective-dev8-five-native-once.yml]
@@ -13,7 +12,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: english-v5-mero-prospective-dev8-five-native-${{ github.event_name }}
+  group: english-v6-mero-prospective-dev8-five-native-${{ github.event_name }}
   cancel-in-progress: false
 env:
   HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
@@ -44,10 +43,7 @@ jobs:
   exact-source-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '3af2027d2ca9d195e18b1cf8da8e07663d841bc6') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

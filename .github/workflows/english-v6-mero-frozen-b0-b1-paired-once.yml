@@ -5,7 +5,6 @@ on:
       - automation/english_v6_mero_frozen_b0_b1_paired_once.py
       - automation/test_english_v6_mero_frozen_b0_b1_paired_once.py
       - .github/workflows/english-v6-mero-frozen-b0-b1-paired-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v6-mero-frozen-b0-b1-paired-once.yml]
@@ -43,10 +42,7 @@ jobs:
   original-source-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'e7f3e56819b4156cec4fd965e5f0529adcc99a73') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 17
     steps:
