@@ -1,0 +1,7 @@
+# Secondary prospective G1 source reserve
+
+The fixed source groups support 72 calibration controls from three new eSpeak definitions and three new Flite ClusterGen voices. The blind group supports 144 controls from six further eSpeak definitions and six held Piper speaker indices. The inventory excludes 72 earlier G1 parents, verifies earlier natural and synthetic speaker ID exclusions, and binds the four prior inventories. All four open phrases are new to the five G1 designs.
+
+Before enrollment, freeze the secondary scorer, protocol, worker and full used-PCM history. The raw 6,906-fingerprint baseline ending with the fourth-round primary blind cohort is mandatory. The frozen scorer protocol binds the 6,906-item prefix. The subsequent source registration binds the exact 6,942-item union with the 36 independently preregistered ESPnet challenge waveforms. Those 36 opaque IDs, hashes, disjointness and anonymous manifest are checked again at rendering. Enrollment commits both opaque designs, while blind synthesis requires an independently published positive secondary calibration and its canonical threshold lock. The optional SVOX technical probe has no assigned research row.
+
+Use `study.py register --help` and `study.py render --help` for the input contract. Both roles take the same private root and public registration, full history and fixed `--history-prefix` baseline and `--development-challenge-manifest`. The source-only readiness tests create zero official enrollments and call no synthesizer.
