@@ -68,7 +68,7 @@ def require_voxcpm_native_journal(journal):
     score.require(journal.is_dir(), "unsupported VoxCPM native journal: expected a private sealed directory")
 
 
-def release_acquisition(forwarded, output, design, observed_pcm, binding):
+def release_acquisition(forwarded, output, design, observed_pcm, binding, native_root=None):
     # The frozen evaluator writes its original schemas into a fresh staging tree.
     # Make only the augmented evidence and its recomputed gate visible to consumers.
     with tempfile.TemporaryDirectory(dir=output.parent) as td:
@@ -79,6 +79,19 @@ def release_acquisition(forwarded, output, design, observed_pcm, binding):
         score.require(evidence["role"] == binding["role"] and evidence["batch_id"] == binding["batch_id"] and
                       {r["id"]: r["pcm_sha256"] for r in evidence["rows"]} == observed_pcm,
                       "native acquisition and scored inputs differ")
+        if design["role"] == "formal96":
+            score.require(native_root, "missing native formal custody files")
+            custody = stage / "native/formal96"
+            custody.mkdir(parents=True, mode=0o700)
+            for name, pin in (("PLAN.json", "plan_sha256"), ("SEALED.json", "seal_sha256")):
+                raw = acquisition.regular(native_root / name)
+                score.require(acquisition.sha(raw) == binding[pin], "formal custody files changed")
+                (custody / name).write_bytes(raw)
+            formal_sources = acquisition.formal_sources(custody, binding)
+            score.require(set(formal_sources) == set(observed_pcm), "incomplete native formal lineage")
+            for r in evidence["rows"]:
+                r["native_source"] = formal_sources[r["id"]]
+            evidence["rows_sha256"] = score.object_hash(evidence["rows"])
         evidence["native_acquisition"] = binding
         path.unlink()
         evaluator.write(path, evidence)
@@ -141,5 +154,5 @@ def main(argv):
                   "sealed private role differs from registered public role")
     if role in acquisition.MOTHERS:
         binding = acquisition.verify_batch(gate.native_journal, d, pcm, registered)
-        return release_acquisition(forwarded, args.output, d, pcm, binding)
+        return release_acquisition(forwarded, args.output, d, pcm, binding, gate.native_journal)
     return evaluator.main(forwarded)

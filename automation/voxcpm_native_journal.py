@@ -226,6 +226,10 @@ def verify_batch(root, design, observed_pcm, registration):
         if role in ("voxcpm_confirmation", "formal96") and row["condition_id"] in NAMES:
             need(row["arm"] == "explicit", "confirmed and formal named cells use the explicit arm")
         if role == "formal96":
+            source = sources[row["voice_family"]]
+            need(row["source_group_id"] == source["source_group_id"] and row["role"] == source["role"]
+                 and isinstance(source["source_group_id"], str) and bool(source["source_group_id"])
+                 and (row["condition_id"] in ("MERO", "VOSEN") or speed == "normal"), "formal source group, split or speed")
             if speed != "normal":
                 if parent not in normal_samples:
                     normal_samples[parent] = len(postprocess(buffers[parent], "normal", None, ffmpeg,
@@ -235,8 +239,9 @@ def verify_batch(root, design, observed_pcm, registration):
             need(6400 <= samples <= 28672, "formal length")
             family_cells[row["voice_family"]][row["condition_id"]].append((parent, speed, samples))
     if role == "formal96":
-        need(len(family_cells) == 8 and Counter(sources[v]["role"] for v in family_cells) == {"train": 6, "dev": 2},
+        need(len(family_cells) == 8 and Counter(sources[v]["role"] for v in family_cells) == {"train": 6, "development": 2},
              "formal family count or split")
+        need(len({s["source_group_id"] for s in sources.values()}) == 8, "distinct formal source groups")
         for family in family_cells:
             plain = [r["input_text"] for r in design["rows"]
                      if r["voice_family"] == family and r["condition_id"] == "OPEN_PLAIN"]
@@ -253,6 +258,28 @@ def verify_batch(root, design, observed_pcm, registration):
     return {"schema": "voxcpm-native-binding-v1", "role": role, "batch_id": plan["batch_id"],
             "plan_sha256": registered["native_plan_sha256"], "seal_sha256": acquired["seal_sha256"],
             "gguf_sha256": runtime["gguf_sha256"], "mothers": len(mothers), "rows": len(rows)}
+
+
+def formal_sources(root, binding):
+    """Project the exact verified mother/source lineage into private formal acoustic rows."""
+    need(binding["role"] == "formal96", "formal lineage applies only to the 96-row batch")
+    plan = pinned(root / "PLAN.json", binding["plan_sha256"])
+    seal = pinned(root / "SEALED.json", binding["seal_sha256"])
+    need(plan["role"] == binding["role"] and plan["batch_id"] == binding["batch_id"]
+         and seal["plan_sha256"] == binding["plan_sha256"], "formal lineage role, batch or plan mismatch")
+    result = {}
+    for i, row in plan["rows"].items():
+        parent = row["parent_id"]
+        mother = plan["mothers"][parent]
+        family = mother["voice_family"]
+        source = plan["sources"][family]
+        result[i] = {
+            "voice_family": family, "role": source["role"], "source_group_id": source["source_group_id"],
+            "parent_id": parent, "mother_wav_sha256": seal["mothers"][parent]["mother_wav_sha256"],
+            "reference_pcm_sha256": mother["prompt_pcm_sha256"], "engine_package_sha256": source["engine_package_sha256"],
+            "speed": row["speed"], "input_text_sha256": sha(mother["input_text"].encode()),
+        }
+    return result
 
 
 def seal_returned(root, plan_sha256, source_pin, destination):

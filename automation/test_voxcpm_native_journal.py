@@ -33,8 +33,11 @@ def tokens(text):
 
 
 def mock_mother(root, name, family, label, arm, runtime, seed, donor, value):
-    spelling, phones = j.NAMES[label]
-    txt = f"Hey {spelling}." if arm == "spelling" else f"{{HH EY1}} {{{phones}}}."
+    if label in j.NAMES:
+        spelling, phones = j.NAMES[label]
+        txt = f"Hey {spelling}." if arm == "spelling" else f"{{HH EY1}} {{{phones}}}."
+    else:
+        txt = label
     m = {"input_text": txt, "prompt_text": "P", "seed": seed, "voice_family": family,
          "reference_wav_sha256": j.sha(donor), "prompt_pcm_sha256": j.sha(j.pcm16(donor)[1]),
          "target_ids": tokens(txt), "conditioning_ids": tokens("P" + txt) + [101]}
@@ -94,7 +97,7 @@ class AcquisitionTests(unittest.TestCase):
                     self.seal["rows"][row] = {"samples": 4800, "pcm_sha256": digest, "active_samples": [0, 4800]}
                     self.observed[row] = digest
         self.stack.enter_context(patch.object(j, "original_encoder", return_value=tokens))
-        self.stack.enter_context(patch.object(j, "postprocess", side_effect=lambda wav, *args: j.pcm16(wav)[1]))
+        self.process = self.stack.enter_context(patch.object(j, "postprocess", side_effect=lambda wav, *args: j.pcm16(wav)[1]))
         self.stack.enter_context(patch.object(j.shutil, "which", return_value="/fixture"))
         self.anchor()
 
@@ -126,6 +129,63 @@ class AcquisitionTests(unittest.TestCase):
         self.registration["native_acquisitions"]["voxcpm_targets"]["seal_sha256"] = result["seal_sha256"]
         (self.root / "SEALED.json").write_bytes((dest / "SEALED.json").read_bytes())
         self.assertEqual(self.verify()["rows"], 8)
+
+    def test_complete_formal_provenance(self):
+        def convert(wav, speed, *args):
+            n = {"slow": 8200, "normal": 8000, "fast": 7800}[speed]
+            return j.pcm16(wav)[1][:2] * n
+        self.process.side_effect = convert
+        self.observed.clear()
+        self.plan.update({"role": "formal96", "mothers": {}, "rows": {}, "sources": {}})
+        self.design.update({"role": "formal96", "rows": []})
+        self.seal.update({"rows": {}, "mothers": {}})
+        for family in range(8):
+            name = str(family)
+            donor = wavefile(700 + family)
+            (self.root / "references" / (j.sha(donor) + ".wav")).write_bytes(donor)
+            split = "train" if family < 6 else "development"
+            group = "test-group-" + name
+            self.plan["sources"][name] = {"role": split, "source_group_id": group, "origin": "synthetic", "rights_ref": "fixture",
+                                         "wav_sha256": j.sha(donor), "pcm_sha256": j.sha(j.pcm16(donor)[1]),
+                                         "engine_package_sha256": "a" * 64}
+            roster = [("MERO", ("slow","fast")), ("MERO", ("normal",)), ("VOSEN", ("slow","fast")),
+                      ("VOSEN", ("normal",)), *((n, ("normal",)) for n in
+                      ("BOSEN_S", "BOSEN_Z", "NERO", "MEMO", "Hello there.", "Good morning."))]
+            for label, speeds in roster:
+                n = len(self.plan["mothers"]) + 1000
+                parent = f"{n:032x}"
+                arm = "explicit" if label in j.NAMES else "plain"
+                mother, witness, _ = mock_mother(self.root, parent, name, label, arm, self.plan["runtime"], n, donor, 950 + n)
+                self.plan["mothers"][parent] = mother
+                self.seal["mothers"][parent] = witness
+                wav = (self.root / "mothers" / parent / "mother.wav").read_bytes()
+                for speed in speeds:
+                    i = f"{len(self.observed) + 3000:032x}"
+                    self.plan["rows"][i] = {"parent_id": parent, "speed": speed}
+                    self.design["rows"].append({**mother, "source_group_id": group, "role": split, "arm": arm,
+                                                "parent_id": parent, "id": i, "speed": speed,
+                                                "condition_id": label if label in j.NAMES else "OPEN_PLAIN"})
+                    pcm = convert(wav, speed)
+                    self.observed[i] = j.sha(pcm)
+                    self.seal["rows"][i] = {"pcm_sha256": j.sha(pcm), "samples": len(pcm)//2, "active_samples": j.active_span(pcm)}
+        self.anchor()
+        for field in ("preregistered", "native_acquisitions"):
+            self.registration[field]["formal96"] = self.registration[field].pop("voxcpm_targets")
+        binding = self.verify()
+        self.assertEqual((binding["mothers"], binding["rows"]), (80, 96))
+        projected = j.formal_sources(self.root, binding)
+        for row in self.design["rows"]:
+            item = projected[row["id"]]
+            for field in ("role","speed","voice_family","source_group_id","parent_id"):
+                self.assertEqual(item[field], row[field])
+            w = self.seal["mothers"][row["parent_id"]]
+            self.assertEqual(item["mother_wav_sha256"], w["mother_wav_sha256"])
+            self.assertEqual(item["reference_pcm_sha256"], row["prompt_pcm_sha256"])
+            self.assertEqual(item["engine_package_sha256"], "a"*64)
+            self.assertEqual(item["input_text_sha256"], j.sha(row["input_text"].encode()))
+        self.design["rows"][-1]["role"] = "train"
+        with self.assertRaisesRegex(ValueError, "formal source group"):
+            self.verify()
 
     def test_actual_native_operands(self):
         log = next((self.root / "mothers").glob("*/stderr"))
@@ -199,10 +259,20 @@ class ReleaseBindingTests(unittest.TestCase):
                         release.evaluator.write(stage / "GATE.json", {"passed": False, "evidence_sha256": "old"})
                     return 2 if role != "formal96" else 0
                 with patch.object(release.evaluator, "main", side_effect=emit):
-                    status = release.release_acquisition([], out, {"role": role}, observed, binding)
+                    root = Path(td) / "intake"
+                    root.mkdir()
+                    binding["plan_sha256"] = save(root / "PLAN.json", {"fixture": 1})
+                    binding["seal_sha256"] = save(root / "SEALED.json", {"fixture": 2})
+                    projection = {i: {"parent_id": "f" * 32} for i in observed}
+                    with patch.object(j, "formal_sources", return_value=projection):
+                        status = release.release_acquisition([], out, {"role": role}, observed, binding, root)
                 evidence = release.evaluator.read(out / "FINAL_IPA_EVIDENCE.json")
                 self.assertEqual(evidence["native_acquisition"], binding)
                 if role == "formal96":
+                    for name in ("PLAN.json","SEALED.json"):
+                        self.assertEqual((out / "native/formal96" / name).read_bytes(), (root / name).read_bytes())
+                    self.assertEqual(evidence["rows"][0]["native_source"], projection["a" * 32])
+                    self.assertEqual(evidence["rows_sha256"], release.score.object_hash(evidence["rows"]))
                     self.assertEqual(status, 0)
                     self.assertFalse((out / "GATE.json").exists())
                 else:
