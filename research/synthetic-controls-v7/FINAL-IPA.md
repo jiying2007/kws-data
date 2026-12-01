@@ -31,3 +31,9 @@ python automation/english_voxcpm_v7_evaluate.py final-ipa \
 在八类整句 CTC 排序中，两个引擎的指定音型均有 15/24 独占第一。对 24 条命名样本自由解码时，完整匹配规定前缀的数量分别为 eSpeak 0 条、Flite 3 条。当前协议从该前缀定位名称并检查关键音段。通过这次校准无法取得训练用发音评分器或判断两候选优劣。
 
 [来源登记](https://github.com/jiying2007/kws-data/blob/11901e9d69af301889f3ff91b75b6dca95a2be1b/research/final-ipa-sources/registration.json) · [聚合回执](public/final-calibration-20261201.json) · [私有档案的独立计算入口](read_final_calibration.py)
+
+## 跨批放行
+
+生产命令的 `final-ipa` 子命令使用已登记声源、评分器和盲观察 worker 的摘要。新研究可指定 `--source-registration` 和独立冻结的原始文件 `--source-registration-sha256`。将已封存的校准批目录传给 `--calibration-run`，验证器从其中的四路回执、音素 logits 和设计文件复算工作点并核对阈值锁。当前校准失败的保留盲批继续封存。重新核查该校准批的原始回执不会消耗模型调用。
+
+后续 VoxCPM 采集需要先验证独立登记的 G1 盲测通过回执，再核对生成器的原生证据。当前真实解码只记录目标 token 数；完整 token ID 出自另一次 inspect-input 调用。现有格式未将实际输入 token、合成参考、母音和输出 PCM 绑定到同一次生成。生产入口对这一格式以及仅由包装程序拼出的 journal 返回停止，不签发 G2 或正式 96 格的证据。批准新的原生日志格式前，需用新版本真实生成器验证上述关联并登记其二进制、权重、分词器和后处理身份。历史冻结求值器继续用于封存复算。
