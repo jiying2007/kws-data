@@ -23,3 +23,11 @@ python automation/english_voxcpm_v7_evaluate.py final-ipa \
 `FINAL_IPA_EVIDENCE.json`、声型分组混淆、`PRIVATE_ACOUSTICS.json`、注册文件、阈值锁、原生逐条转写与 logits 均保存在受限目录。原生封存含每条 PCM、四份回执及原生运行时身份的校验信息。每行声学证据记录唯一的分类、OTHER 的具体开放语音或 UNKNOWN。UNKNOWN 不能赋负例。正式两条普通语句使用各自登记的音段支持身份。
 
 允许发布的投影为 `CALIBRATION.json` 或 `GATE.json` 的明确计数及摘要。完整计数代码从计划行读回，无法校验原始输入或回执时返回错误。功能夹具从主入口走完整回读，运行 `python -m unittest discover -s automation -p test_final_ipa_evaluate.py -v`。夹具结果不计入神经模型调用或研究样本。
+
+## 2026-12-01 实际校准
+
+72 条不同的合成 PCM 全部生成并由四个冻结观察器完成 288 次原生推理。48 个登记阈值组合中 24 个做到零误收，两个引擎各自在这 24 个组合上的有效命名样本最高均为 0/24。程序停止，未签发阈值锁。计划的 144 条保留盲批未生成。
+
+在八类整句 CTC 排序中，两个引擎的指定音型均有 15/24 独占第一。对 24 条命名样本自由解码时，完整匹配规定前缀的数量分别为 eSpeak 0 条、Flite 3 条。当前协议从该前缀定位名称并检查关键音段。通过这次校准无法取得训练用发音评分器或判断两候选优劣。
+
+[来源登记](https://github.com/jiying2007/kws-data/blob/11901e9d69af301889f3ff91b75b6dca95a2be1b/research/final-ipa-sources/registration.json) · [聚合回执](public/final-calibration-20261201.json) · [私有档案的独立计算入口](read_final_calibration.py)
