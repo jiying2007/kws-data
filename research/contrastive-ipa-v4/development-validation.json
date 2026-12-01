@@ -1,0 +1,237 @@
+{
+  "class_order": [
+    "MERO",
+    "MIRO",
+    "NERO",
+    "MEMO",
+    "VOSEN",
+    "BOSEN_S",
+    "VOZEN",
+    "BOSEN_Z"
+  ],
+  "scope": "Development-only comparison. All neural and local coefficients excluded the entire outer held-out engine/cohort and its speakers. Historical training-row calibration local heads refit without each calibration voice. Cross-fold exploratory changes use these 216 waveforms. The prospectively withheld challenge must determine transfer.",
+  "v2_v3": {
+    "batch": {
+      "v2": {
+        "accepted_correct_named": 12,
+        "accepted_wrong_named": 2,
+        "folds": 3,
+        "open_as_named": 0,
+        "planned_named": 144,
+        "planned_open": 72,
+        "positive_folds": 3,
+        "strict_top1": 109
+      },
+      "v3": {
+        "accepted_correct_named": 27,
+        "accepted_wrong_named": 2,
+        "folds": 3,
+        "open_as_named": 0,
+        "planned_named": 144,
+        "planned_open": 72,
+        "positive_folds": 3,
+        "strict_top1": 122
+      }
+    },
+    "engine": {
+      "v2": {
+        "accepted_correct_named": 15,
+        "accepted_wrong_named": 5,
+        "folds": 2,
+        "open_as_named": 0,
+        "planned_named": 144,
+        "planned_open": 72,
+        "positive_folds": 2,
+        "strict_top1": 109
+      },
+      "v3": {
+        "accepted_correct_named": 49,
+        "accepted_wrong_named": 8,
+        "folds": 2,
+        "open_as_named": 0,
+        "planned_named": 144,
+        "planned_open": 72,
+        "positive_folds": 2,
+        "strict_top1": 116
+      }
+    },
+    "voice_family": {
+      "v2": {
+        "accepted_correct_named": 15,
+        "accepted_wrong_named": 2,
+        "folds": 18,
+        "open_as_named": 0,
+        "planned_named": 144,
+        "planned_open": 72,
+        "positive_folds": 18,
+        "strict_top1": 109
+      },
+      "v3": {
+        "accepted_correct_named": 26,
+        "accepted_wrong_named": 3,
+        "folds": 18,
+        "open_as_named": 0,
+        "planned_named": 144,
+        "planned_open": 72,
+        "positive_folds": 18,
+        "strict_top1": 122
+      }
+    }
+  },
+  "v4": {
+    "leave_calibration_cohort_out": {
+      "by_engine": {
+        "espeak-ng-formant": {
+          "correct_by_class": {
+            "BOSEN_S": 8,
+            "BOSEN_Z": 8,
+            "MEMO": 7,
+            "MERO": 8,
+            "MIRO": 9,
+            "NERO": 3,
+            "VOSEN": 7,
+            "VOZEN": 6
+          },
+          "false_by_target": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "incorrect_named": 0,
+          "named_planned": 72,
+          "open_planned": 36
+        },
+        "flite-clustergen": {
+          "correct_by_class": {
+            "BOSEN_S": 5,
+            "BOSEN_Z": 5,
+            "MEMO": 8,
+            "MERO": 6,
+            "MIRO": 8,
+            "NERO": 1,
+            "VOSEN": 4,
+            "VOZEN": 6
+          },
+          "false_by_target": {
+            "MERO": 1,
+            "VOSEN": 1
+          },
+          "incorrect_named": 6,
+          "named_planned": 72,
+          "open_planned": 36
+        }
+      },
+      "correct_named": 99,
+      "correct_top_rank": {
+        "BOSEN_S": 17,
+        "BOSEN_Z": 16,
+        "MEMO": 18,
+        "MERO": 16,
+        "MIRO": 18,
+        "NERO": 17,
+        "VOSEN": 16,
+        "VOZEN": 17
+      },
+      "correct_with_locked_cuts": {
+        "BOSEN_S": 13,
+        "BOSEN_Z": 13,
+        "MEMO": 15,
+        "MERO": 14,
+        "MIRO": 17,
+        "NERO": 4,
+        "VOSEN": 11,
+        "VOZEN": 12
+      },
+      "evaluated_named": 144,
+      "evaluated_open": 72,
+      "false_by_target": {
+        "MERO": 1,
+        "VOSEN": 1
+      },
+      "incorrect_named": 6,
+      "named_errors": {
+        "BOSEN_S -> BOSEN_Z": 1,
+        "BOSEN_Z -> BOSEN_S": 2,
+        "MERO -> NERO": 1,
+        "NERO -> MERO": 1,
+        "VOZEN -> VOSEN": 1
+      },
+      "open_as_named": 0
+    },
+    "leave_engine_out": {
+      "by_engine": {
+        "espeak-ng-formant": {
+          "correct_by_class": {
+            "BOSEN_S": 5,
+            "BOSEN_Z": 7,
+            "MEMO": 3,
+            "MERO": 5,
+            "MIRO": 8,
+            "NERO": 7,
+            "VOSEN": 0,
+            "VOZEN": 4
+          },
+          "false_by_target": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "incorrect_named": 0,
+          "named_planned": 72,
+          "open_planned": 36
+        },
+        "flite-clustergen": {
+          "correct_by_class": {
+            "BOSEN_S": 7,
+            "BOSEN_Z": 4,
+            "MEMO": 4,
+            "MERO": 5,
+            "MIRO": 9,
+            "NERO": 5,
+            "VOSEN": 7,
+            "VOZEN": 4
+          },
+          "false_by_target": {
+            "MERO": 0,
+            "VOSEN": 2
+          },
+          "incorrect_named": 6,
+          "named_planned": 72,
+          "open_planned": 36
+        }
+      },
+      "correct_named": 84,
+      "correct_top_rank": {
+        "BOSEN_S": 17,
+        "BOSEN_Z": 13,
+        "MEMO": 15,
+        "MERO": 14,
+        "MIRO": 18,
+        "NERO": 17,
+        "VOSEN": 18,
+        "VOZEN": 12
+      },
+      "correct_with_locked_cuts": {
+        "BOSEN_S": 12,
+        "BOSEN_Z": 11,
+        "MEMO": 7,
+        "MERO": 10,
+        "MIRO": 17,
+        "NERO": 12,
+        "VOSEN": 7,
+        "VOZEN": 8
+      },
+      "evaluated_named": 144,
+      "evaluated_open": 72,
+      "false_by_target": {
+        "MERO": 0,
+        "VOSEN": 2
+      },
+      "incorrect_named": 6,
+      "named_errors": {
+        "BOSEN_Z -> BOSEN_S": 3,
+        "MERO -> NERO": 1,
+        "VOZEN -> VOSEN": 2
+      },
+      "open_as_named": 0
+    }
+  }
+}
