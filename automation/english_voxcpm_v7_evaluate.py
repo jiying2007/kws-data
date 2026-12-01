@@ -308,6 +308,10 @@ def write_report(output, report):
 
 
 def main():
+    if sys.argv[1:2] == ["acoustic-ipa"]:
+        import runpy
+        entry = ROOT / "research/acoustic-ipa-v3/evaluate.py"
+        raise SystemExit(runpy.run_path(str(entry))["main"](sys.argv[2:]))
     if sys.argv[1:2] == ["aligned-ipa"]:
         import runpy
         entry = ROOT / "research/aligned-ipa-v2/evaluate.py"

@@ -1,0 +1,72 @@
+{
+  "schema": "kws-acoustic-ipa-protocol-v3",
+  "canonical_scoring": "kws-aligned-ipa-protocol-v2",
+  "calibration_rows": 72,
+  "blind_rows": 144,
+  "historical_pcm_sha256": "6a62dae796f6bb75237c899209b90a2788d85c3fc610b7d5cf0fc7d0f082e913",
+  "historical_pcm_count": 2420,
+  "excluded_designs": [
+    "8be06946eb602f546b25168a9b01d778260265289327bcf26e444b46bc894cc4",
+    "499ea9f6d7068f3fdcf7d3b46fe3b8306044439a1007bc6fe5f36cad96dcbfee",
+    "feb44c97b446caffa3400a179aa5212eb706df000e097b870b9012f188367492",
+    "b7464acc3a7413a4f87aa520868438cdb60dc3f7d62302499f253f08ad001655"
+  ],
+  "analysis_runtime": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "native_initialization_sha256": {
+    "qwen": "a3fd5056a1305b3f8d79729bbf430fe2a6b63cb7001df57ce4975ed8a9b5a274",
+    "whisper": "221b84e295071ee9aef0602c351cc093ee89b0fc4a15e685e5531302df17e7f9",
+    "parakeet": "cf0dc66a629c23183fca92fb195e158bd1b61c013fe0e8c1f85fcaf0c9a1b2b6",
+    "phoneme": "1e711cc24c109f30586d9617386e86e4bf8effa71e4cf2280c189bc8b7ad75b0"
+  },
+  "contrast": {
+    "v_b_weight": 3.0,
+    "s_z_weight": 3.0,
+    "vowel_weight": 2.0,
+    "frication_midpoint_db": -8.0,
+    "frication_scale_db": 10.0,
+    "family_medial_weight": 3.0,
+    "family_medial_center": -3.5,
+    "ctc_contrast_clip": 4.0,
+    "pcm_contrast_clip": 2.0
+  },
+  "minimum": {
+    "whole": -2.0,
+    "open_margin": 0.0,
+    "canonical_margin": -0.18,
+    "name_mean": 0.025,
+    "prefix_peak": 0.0002,
+    "terminal_peak": 0.0002,
+    "signal_rms": 0.0001
+  },
+  "margin_grid": [
+    10,
+    8,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0.5
+  ],
+  "local_profiles": [
+    {
+      "critical_peak": 0.015,
+      "prefix_gain": 0.02,
+      "tail_gain": -0.03
+    },
+    {
+      "critical_peak": 0.003,
+      "prefix_gain": -0.03,
+      "tail_gain": -0.06
+    },
+    {
+      "critical_peak": 0.0005,
+      "prefix_gain": -0.12,
+      "tail_gain": -0.15
+    }
+  ]
+}
