@@ -1,0 +1,153 @@
+{
+  "calibration_commit": "5501675624e49a5624103beaf20760588d958685",
+  "calibration_count_sha256": "428ab72c63648570ec0aff8222c9593d84ef09b4f82c77e75d4dc298f3b15452",
+  "counts": {
+    "by_engine_total": {
+      "espeak-ng-formant": {
+        "correct_named": 14,
+        "named": 48,
+        "planned": 72,
+        "unknown": 58
+      },
+      "piper-libritts-high": {
+        "correct_named": 25,
+        "named": 48,
+        "other": 3,
+        "planned": 72,
+        "unknown": 43,
+        "wrong_named": 1
+      }
+    },
+    "non_target_per_target": 132,
+    "qualified_names": 1,
+    "wrong_named": {
+      "MERO -> NERO": 1
+    }
+  },
+  "downstream": {
+    "formal_cohort_mothers": 0,
+    "g2_dispatch": "DENIED_ACTUAL_G1_FAILED",
+    "g2_target_mothers": 0,
+    "kws_training_runs": 0
+  },
+  "gate": {
+    "batch_id": "g1-20261201-scorer_blind-03",
+    "condition_denominators": {
+      "BOSEN_S": 12,
+      "BOSEN_Z": 12,
+      "HEY": 12,
+      "MEMO": 12,
+      "MERO": 12,
+      "MIRO": 12,
+      "NERO": 12,
+      "OPEN_HEY": 12,
+      "OPEN_PLAIN": 12,
+      "PARTIAL": 12,
+      "VOSEN": 12,
+      "VOZEN": 12
+    },
+    "counts": {
+      "by_engine": {
+        "espeak-ng-formant": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 4,
+          "MERO": 2,
+          "MIRO": 6,
+          "NERO": 2,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "piper-libritts-high": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 5,
+          "MERO": 5,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 3,
+          "VOZEN": 0
+        }
+      },
+      "own_supported": {
+        "BOSEN_S": 0,
+        "BOSEN_Z": 0,
+        "MEMO": 9,
+        "MERO": 7,
+        "MIRO": 12,
+        "NERO": 8,
+        "VOSEN": 3,
+        "VOZEN": 0
+      },
+      "target_false_accepts": {
+        "MERO": 0,
+        "VOSEN": 0
+      }
+    },
+    "decisions": {
+      "MEMO": 9,
+      "MERO": 7,
+      "MIRO": 12,
+      "NERO": 9,
+      "OTHER": 3,
+      "UNKNOWN": 101,
+      "VOSEN": 3
+    },
+    "design_sha256": "a3628c5c28d390cd0c333e1276ea3056c0c84888d16fe8cfdb6c0317c16071d1",
+    "evidence_sha256": "2b87128e26f65703f58a5032c527ce7378bbfb9a4fe6e74d54e5644b6bf2920f",
+    "missing": 0,
+    "passed": false,
+    "planned_rows": 144,
+    "protocol_sha256": "70a879c8f7d16c7eb2a26d387ca4d8fbba9375d7f697b7447ecfe116e955b903",
+    "receipt_count": 576,
+    "role": "scorer_blind",
+    "schema": "kws-acoustic-ipa-gate-v3",
+    "scorer_sha256": "14a497de3a3834549cbfd4bfc533ca0bae0c7dc74966eb7b55aaeed06695a894",
+    "source_registration_sha256": "6d4c6fef8f2c0288778577b2d8caab17f249a913357ae7b3e8193b24b5539463",
+    "target_non_target_denominator": {
+      "MERO": 132,
+      "VOSEN": 132
+    },
+    "thresholds_sha256": "671874e83eebf9b677afeada248db82d7ea6a59c364eb5382164a054fd05a936",
+    "worker_sha256": "e2b7ec0e5524d5e5dba21062f422f0c97140964808c30085d5f52b1611cb6382"
+  },
+  "gate_canonical_sha256": "b5bd4a1f85037fd08b1c4d05991a942349c4d18a13a7bcfefcd6e09fc947c402",
+  "gate_file_sha256": "4c831d9cff4557d5c0f1a200ba1b7d5256cd7f359a0ebb513ef9c480228be366",
+  "preblind_calibration_commitment_sha256": "75c875e2e7df2fa1e6a2f45c50321ea9824b1231b5da436912cb8d6b94eb19de",
+  "scope": "Independent synthetic controls. Piper validates its input phonemes before synthesis. Same-utterance segment trace coverage is limited to eSpeak and Flite. Perceived acoustic stress remains unmeasured.",
+  "sensitivity_and_diagnostic_file_sha256": {
+    "blind-order-check.json": "f82dd3974102f97270c11e217f5fa3be99aae653b4e287a34fcf1929d18cc216",
+    "blind-ranking.json": "c456e45b4903e475f1c70e6f7088f8e78b22b4628b935204b222084446e6fb71",
+    "paired-blind.json": "79dd4a1aa04c2a1a22dbaadb2ccaac7e9d4859b00dfbdb044295a89d823033be"
+  },
+  "source": {
+    "calibration_overlap": 0,
+    "complete_returns": 144,
+    "design_sha256": "a3628c5c28d390cd0c333e1276ea3056c0c84888d16fe8cfdb6c0317c16071d1",
+    "espeak_native_event_witnesses": 72,
+    "espeak_native_sibilant_matches": {
+      "s": 12,
+      "z": 12
+    },
+    "first_calls": 144,
+    "flite_native_segment_and_stress_matches": 0,
+    "historical_overlap": 0,
+    "historical_pcm": 2420,
+    "manifest_sha256": "c847c855a00ccf2fec012fe5c5af34ecd1202009920c955e0549c4e96cfc311f",
+    "prior_calibration_pcm": 72,
+    "rows": 144,
+    "samples": 1700462,
+    "schema": "kws-source-round3-audit",
+    "seconds": 106.27887,
+    "unique_pcm": 144
+  },
+  "source_encodings": {
+    "espeak-ng-formant_sibilant_contrast_rows": 24,
+    "espeak_same_call_all_segments_and_stress_markers": 72
+  },
+  "v2_reference_commit": "15aa1a16054a82eacca218d7de4c677d8d50a187",
+  "v2_reference_file_sha256": {
+    "v2-reference-previous.json": "5b10403a7fde24a203932f610981b8525063b0a9e37de6fee231016bd8a886cf",
+    "v2-reference-recalibrated.json": "513e3e8e423f5be6dde8b486dc67fdfa2cb303fb070f716d9cd3997e98285486"
+  }
+}
