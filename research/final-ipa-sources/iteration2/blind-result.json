@@ -1,0 +1,166 @@
+{
+  "blind_source": {
+    "batch_id": "aligned-ipa-20261201-scorer_blind-02",
+    "calibration_pcm_exclusions": 72,
+    "calibration_pcm_overlap": 0,
+    "complete_returns": 144,
+    "design_sha256": "b7464acc3a7413a4f87aa520868438cdb60dc3f7d62302499f253f08ad001655",
+    "first_calls": 144,
+    "historical_overlap": 0,
+    "historical_pcm": 2199,
+    "manifest_sha256": "a83273e6c22a0eb11532173ec401a22cf062cc1a18570eca2d2685c6a3bb24ff",
+    "rows": 144,
+    "samples": 1666441,
+    "schema": "kws-source-v2-independent-audit",
+    "seconds": 104.1526,
+    "unique_pcm": 144
+  },
+  "calibration_commit": "8105b1f2e76536b03e3f18f46da619b9048d3016",
+  "calibration_lock_file_sha256": "0fa82e5c65203aef0b9093e28edbf450ce7f6c5b38fd66fc2a4e6ff41674f160",
+  "downstream_calls": {
+    "formal_corpus": 0,
+    "g2_release": 0,
+    "kws_training": 0
+  },
+  "gate": {
+    "batch_id": "aligned-ipa-20261201-scorer_blind-02",
+    "condition_denominators": {
+      "BOSEN_S": 12,
+      "BOSEN_Z": 12,
+      "HEY": 12,
+      "MEMO": 12,
+      "MERO": 12,
+      "MIRO": 12,
+      "NERO": 12,
+      "OPEN_HEY": 12,
+      "OPEN_PLAIN": 12,
+      "PARTIAL": 12,
+      "VOSEN": 12,
+      "VOZEN": 12
+    },
+    "counts": {
+      "by_engine": {
+        "espeak-ng-formant": {
+          "BOSEN_S": 2,
+          "BOSEN_Z": 3,
+          "MEMO": 1,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "VOSEN": 1,
+          "VOZEN": 4
+        },
+        "piper-libritts-high": {
+          "BOSEN_S": 5,
+          "BOSEN_Z": 5,
+          "MEMO": 0,
+          "MERO": 2,
+          "MIRO": 5,
+          "NERO": 5,
+          "VOSEN": 6,
+          "VOZEN": 5
+        }
+      },
+      "own_supported": {
+        "BOSEN_S": 7,
+        "BOSEN_Z": 8,
+        "MEMO": 1,
+        "MERO": 2,
+        "MIRO": 5,
+        "NERO": 5,
+        "VOSEN": 7,
+        "VOZEN": 9
+      },
+      "target_false_accepts": {
+        "MERO": 0,
+        "VOSEN": 0
+      }
+    },
+    "decisions": {
+      "BOSEN_S": 7,
+      "BOSEN_Z": 8,
+      "MEMO": 1,
+      "MERO": 2,
+      "MIRO": 5,
+      "NERO": 5,
+      "OTHER": 2,
+      "UNKNOWN": 96,
+      "VOSEN": 7,
+      "VOZEN": 11
+    },
+    "design_sha256": "b7464acc3a7413a4f87aa520868438cdb60dc3f7d62302499f253f08ad001655",
+    "evidence_sha256": "0a4d8c7c8e0582388b43da1fbdccb2977460ab6f2ddbe05ba9978ee4c20466af",
+    "missing": 0,
+    "passed": false,
+    "planned_rows": 144,
+    "protocol_sha256": "af2335badef6cc17eb68e576c83fb058394e34b3e2ebd4b170eaddfe70b22b28",
+    "receipt_count": 576,
+    "role": "scorer_blind",
+    "schema": "kws-aligned-ipa-gate-v2",
+    "scorer_sha256": "bcdfda0898a57e8de28d671b6fcd0f524e777c151b03c2d65c31dcd1212e8359",
+    "source_registration_sha256": "629681fc43de67345aa4d5d126ab6d44249766c568d1df92ec92453faeb62900",
+    "target_non_target_denominator": {
+      "MERO": 132,
+      "VOSEN": 132
+    },
+    "thresholds_sha256": "aeb8c1f20ea4e35d799e74bbddf57c4419da846c66ad52dbe5e05b20a723c783",
+    "worker_sha256": "e2b7ec0e5524d5e5dba21062f422f0c97140964808c30085d5f52b1611cb6382"
+  },
+  "gate_canonical_sha256": "da97333421d52448b34cc75e4fc301d38ddd0800ed8d5539c7ae6cfd975d54e7",
+  "gate_file_sha256": "f9294dbb775a018ced4813f424d18ff812f1c1cafdef9c2a639ec0bcee09b26b",
+  "overall": {
+    "accepted_correct_named": 44,
+    "accepted_wrong_named": 2,
+    "both_checks_failed": 18,
+    "critical_check_failed": 36,
+    "other": 2,
+    "planned_classes": 8,
+    "planned_named": 96,
+    "prefix_check_failed": 29,
+    "qualified_classes": 0,
+    "strict_top1_correct": 86,
+    "unknown": 96,
+    "wrong_named_by_prediction": {
+      "VOZEN": 2
+    },
+    "wrong_named_counts": {
+      "VOSEN_to_VOZEN": 2
+    }
+  },
+  "postgate_readback": {
+    "added_model_calls": 0,
+    "by_engine": {
+      "espeak-ng-formant": {
+        "accepted_correct_named": 11,
+        "accepted_wrong_named": 2,
+        "both_checks_failed": 13,
+        "critical_check_failed": 26,
+        "other": 0,
+        "planned": 72,
+        "planned_named": 48,
+        "prefix_check_failed": 21,
+        "strict_top1_correct": 39,
+        "unknown": 59
+      },
+      "piper-libritts-high": {
+        "accepted_correct_named": 33,
+        "accepted_wrong_named": 0,
+        "both_checks_failed": 5,
+        "critical_check_failed": 10,
+        "other": 2,
+        "planned": 72,
+        "planned_named": 48,
+        "prefix_check_failed": 8,
+        "strict_top1_correct": 47,
+        "unknown": 37
+      }
+    },
+    "failure_basis": "registered prefix and critical phone checks on each planned named row's top-ranked candidate; counts overlap",
+    "schema": "kws-aligned-ipa-g1-holdout-readback-v1"
+  },
+  "readback_file_sha256": "961b5458e0ab8d6676b58200837cc9e507ba397dd16081fa881cd4476f49ad8e",
+  "registration_commit": "0868eb3ffbedc96cfb9cdd48534c51694c92ab6c",
+  "round_closed": "G1 blind gate stopped at the preregistered cutoff",
+  "schema": "kws-second-g1-blind-study-result-v1",
+  "training_authority": false
+}
