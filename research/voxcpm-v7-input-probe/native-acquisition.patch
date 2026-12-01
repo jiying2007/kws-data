@@ -1,0 +1,207 @@
+--- a/examples/CMakeLists.txt
++++ b/examples/CMakeLists.txt
+@@ -1,7 +1,8 @@
+ # Examples CMakeLists.txt
+ 
+ add_executable(voxcpm_tts voxcpm_tts.cpp)
+-target_link_libraries(voxcpm_tts PRIVATE voxcpm)
++find_package(OpenSSL REQUIRED COMPONENTS Crypto)
++target_link_libraries(voxcpm_tts PRIVATE voxcpm OpenSSL::Crypto)
+ 
+ add_executable(voxcpm_quantize voxcpm_quantize.cpp)
+ target_link_libraries(voxcpm_quantize PRIVATE voxcpm)
+--- a/examples/voxcpm_tts.cpp
++++ b/examples/voxcpm_tts.cpp
+@@ -13,6 +13,8 @@
+ 
+ #include <algorithm>
+ #include <charconv>
++#include <openssl/evp.h>
++#include <array>
+ #include <chrono>
+ #include <optional>
+ #include <nlohmann/json.hpp>
+@@ -51,6 +53,7 @@
+     int threads = 4;
+     std::optional<uint32_t> seed;
+     bool inspect_input = false;
++    bool journal = false;
+     bool normalize = false;
+     bool stream = false;
+     bool retry_badcase = false;
+@@ -59,12 +62,15 @@
+ };
+ 
+ struct WavData {
++    std::string data_sha256;
+     int sample_rate = 0;
+     int channels = 0;
+     std::vector<float> samples;
+ };
+ 
+ struct PreparedInputs {
++    std::string prompt_pcm_sha256;
++    std::vector<int32_t> conditioning_tokens;
+     std::vector<int32_t> full_text_tokens;
+     std::vector<int32_t> text_mask;
+     std::vector<int32_t> feat_mask;
+@@ -360,6 +366,8 @@
+             options.retry_badcase_ratio_threshold = std::stof(require_value("--retry-badcase-ratio-threshold"));
+         } else if (arg == "--backend") {
+             options.backend = parse_backend_type(require_value("--backend"));
++        } else if (arg == "--native-journal") {
++            options.journal = true;
+         } else if (arg == "--inspect-input") {
+             options.inspect_input = true;
+         } else if (arg == "--seed") {
+@@ -391,6 +399,11 @@
+     if (options.text.empty()) {
+         fail("--text is required");
+     }
++    if (options.journal && (!options.seed || options.inspect_input || options.stream ||
++        options.normalize || options.backend != BackendType::CPU || options.prompt_audio_path.empty() ||
++        !options.reference_audio_path.empty() || options.retry_badcase)) {
++        fail("--native-journal requires one seeded CPU prompt-conditioned decode");
++    }
+     if (options.seed && options.retry_badcase) {
+         fail("--seed is for a single research attempt; omit --retry-badcase");
+     }
+@@ -459,6 +472,40 @@
+                                  (bytes[1] << 8) |
+                                  (bytes[2] << 16) |
+                                  (bytes[3] << 24));
++}
++
++// The acquisition process hashes the actual prompt data chunk and model package.
++std::string hex_digest(const unsigned char* digest, unsigned int length) {
++    std::ostringstream out;
++    for (unsigned int i = 0; i < length; ++i)
++        out << std::hex << std::setfill('0') << std::setw(2) << static_cast<unsigned>(digest[i]);
++    return out.str();
++}
++
++std::string bytes_sha256(const void* data, size_t length) {
++    unsigned char digest[EVP_MAX_MD_SIZE];
++    unsigned int size = 0;
++    if (EVP_Digest(data, length, digest, &size, EVP_sha256(), nullptr) != 1 || size != 32)
++        fail("SHA-256 digest failed");
++    return hex_digest(digest, size);
++}
++
++std::string file_sha256(const std::string& path) {
++    std::ifstream in(path, std::ios::binary);
++    std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(), EVP_MD_CTX_free);
++    if (!in || !ctx || EVP_DigestInit_ex(ctx.get(), EVP_sha256(), nullptr) != 1)
++        fail("cannot initialize file digest");
++    std::array<char, 65536> chunk;
++    while (in) {
++        in.read(chunk.data(), chunk.size());
++        if (in.gcount() && EVP_DigestUpdate(ctx.get(), chunk.data(), in.gcount()) != 1)
++            fail("cannot update file digest");
++    }
++    unsigned char digest[EVP_MAX_MD_SIZE];
++    unsigned int size = 0;
++    if (!in.eof() || in.bad() || EVP_DigestFinal_ex(ctx.get(), digest, &size) != 1 || size != 32)
++        fail("incomplete file digest");
++    return hex_digest(digest, size);
+ }
+ 
+ WavData read_wav_file(const std::string& path) {
+@@ -558,6 +605,7 @@
+     }
+ 
+     return WavData{
++        bytes_sha256(data_chunk.data(), data_chunk.size()),
+         static_cast<int>(sample_rate),
+         static_cast<int>(num_channels),
+         std::move(samples),
+@@ -719,8 +767,10 @@
+                                        int patch_size,
+                                        int feat_dim,
+                                        int patch_len,
+-                                       const char* label) {
++                                       const char* label,
++                                       std::string* input_digest = nullptr) {
+     const WavData wav = read_wav_file(path);
++    if (input_digest) *input_digest = wav.data_sha256;
+     std::vector<float> mono = convert_to_mono(wav);
+     mono = linear_resample(mono, wav.sample_rate, audio_vae.config().sample_rate);
+     mono = trim_audio_silence_vad(mono, audio_vae.config().sample_rate);
+@@ -1192,12 +1242,13 @@
+                                                    patch_size,
+                                                    feat_dim,
+                                                    patch_len,
+-                                                   "prompt");
++                                                   "prompt", &prepared.prompt_pcm_sha256);
+         prepared.prompt_audio_length =
+             static_cast<int>(prepared.prompt_feat.size() / static_cast<size_t>(patch_size * feat_dim));
+     }
+ 
+-    const auto text_tokens = conditioning_ids(split_tokenizer, prepared.has_prompt_audio ? options.prompt_text : "", effective_text);
++    prepared.conditioning_tokens = conditioning_ids(split_tokenizer, prepared.has_prompt_audio ? options.prompt_text : "", effective_text);
++    const auto& text_tokens = prepared.conditioning_tokens;
+ 
+     const size_t frame_stride = static_cast<size_t>(patch_size) * feat_dim;
+     const size_t total_frames = static_cast<size_t>(text_tokens.size()) +
+@@ -1300,6 +1351,13 @@
+         std::cerr << ")\n";
+         std::cerr << "Loading GGUF from " << options.model_path << " with " << options.threads
+                   << " threads...\n";
++        nlohmann::json acquisition;
++        if (options.journal) {
++            acquisition = {{"schema", "voxcpm-native-acquisition-v1"},
++                           {"binary_sha256", file_sha256("/proc/self/exe")},
++                           {"gguf_sha256", file_sha256(options.model_path)},
++                           {"backend", backend_type_name(backend.type())}};
++        }
+         auto store = std::make_shared<VoxCPMWeightStore>();
+         if (!store->load_from_file(options.model_path, backend)) {
+             fail("Failed to load GGUF: " + options.model_path);
+@@ -1344,10 +1402,20 @@
+         const double vae_encode_time = std::chrono::duration<double>(encode_end - encode_start).count();
+ 
+         log_memory_breakdown(log_memory, "post_prompt_encode", *store, backend, nullptr);
+-        const int target_text_token_count =
+-            std::max<int>(1, static_cast<int>(split_tokenizer.tokenize(effective_text).size()));
++        const auto target_ids = split_tokenizer.encode(effective_text, false);
++        const int target_text_token_count = std::max<int>(1, static_cast<int>(target_ids.size()));
++        if (options.journal) {
++            acquisition.update({{"target_ids", target_ids}, {"conditioning_ids", prepared.conditioning_tokens},
++                {"prompt_pcm_sha256", prepared.prompt_pcm_sha256},
++                {"effective_text_sha256", bytes_sha256(effective_text.data(), effective_text.size())},
++                {"prompt_text_sha256", bytes_sha256(options.prompt_text.data(), options.prompt_text.size())},
++                {"cfg_value", options.cfg_value}, {"inference_timesteps", options.inference_timesteps},
++                {"threads", options.threads}});
++        }
+         const int benchmark_decode_steps = env_nonnegative_int_or_default("VOXCPM_BENCHMARK_DECODE_STEPS", 0);
+         const bool benchmark_ignore_stop = env_flag_enabled("VOXCPM_BENCHMARK_IGNORE_STOP");
++        if (options.journal && (benchmark_decode_steps || benchmark_ignore_stop || profile_front_half))
++            fail("benchmark overrides are incompatible with native acquisition");
+         const bool disable_output_pool_final_decode = env_flag_enabled("VOXCPM_DISABLE_OUTPUT_POOL_FINAL_DECODE");
+         const bool compare_output_pool_latent = env_flag_enabled("VOXCPM_COMPARE_OUTPUT_POOL_LATENT");
+         const int natural_max_len =
+@@ -1483,6 +1551,7 @@
+                     {"reached_frame_limit", generated_frames == max_len},
+                     {"stop_ignored", benchmark_decode_steps > 0 && benchmark_ignore_stop}
+                 };
++                if (options.journal) acquisition["decode"] = receipt;
+                 std::cerr << "V7_DECODE " << receipt.dump() << '\n';
+             }
+             if (options.retry_badcase &&
+@@ -1592,6 +1661,16 @@
+         }
+ 
+         write_wav_pcm16(options.output_path, waveform, audio_vae.config().output_sample_rate());
++        if (options.journal) {
++            const auto written = read_wav_file(options.output_path);
++            if (written.samples.size() != waveform.size() || written.channels != 1 ||
++                written.sample_rate != audio_vae.config().output_sample_rate())
++                fail("generated mother WAV failed readback");
++            acquisition.update({{"mother_wav_sha256", file_sha256(options.output_path)},
++                {"mother_pcm_sha256", written.data_sha256}, {"samples", waveform.size()},
++                {"rate", written.sample_rate}, {"channels", written.channels}});
++            std::cerr << "V7_NATIVE " << acquisition.dump() << '\n';
++        }
+ 
+         const double audio_seconds =
+             static_cast<double>(waveform.size()) / static_cast<double>(audio_vae.config().output_sample_rate());
