@@ -52,8 +52,12 @@ class ThirdSources(unittest.TestCase):
             root = Path(tmp)
             history = root/"history.json"
             study.save(history, ["a"*64])
+            registry = root/"protocol.json"
+            study.save(registry, dict(schema="kws-acoustic-ipa-protocol-v3",
+                                      canonical_scoring="kws-aligned-ipa-protocol-v2",
+                                      historical_pcm_count=1, historical_pcm_sha256=study.sha(history)))
             args = SimpleNamespace(private=root, history=history, scorer="1"*64, worker="2"*64,
-                                   registry=study.ROOT.parent/"aligned-ipa-v2/protocol.json",
+                                   registry=registry,
                                    registration=root/"registration.json")
             study.register(args)
             reg = study.read(args.registration)

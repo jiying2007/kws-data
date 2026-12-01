@@ -91,7 +91,14 @@ def cells(role):
 def register(args):
     inv = read(HERE / "inventory.json")
     validate(inv)
-    protocol = read(args.registry)
+    registry = read(args.registry)
+    canonical = ROOT.parent / "aligned-ipa-v2/protocol.json"
+    require(registry.get("schema") == "kws-acoustic-ipa-protocol-v3" and
+            sha(canonical) == "af2335badef6cc17eb68e576c83fb058394e34b3e2ebd4b170eaddfe70b22b28" and
+            registry["canonical_scoring"] == "kws-aligned-ipa-protocol-v2" and
+            registry["historical_pcm_sha256"] == sha(args.history) and
+            registry["historical_pcm_count"] == len(read(args.history)), "canonical protocol or history")
+    protocol = read(canonical)
     named = read(ROOT / "cells.json")["named"]
     require(protocol["phones"] == {k: v[0] for k, v in named.items()} and
             set(protocol["open"]) == {"OPEN_PLAIN", "OPEN_HEY", "HEY", "PARTIAL"}, "scorer codec")
