@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Run in an isolated CPU runner. Fetch only the two weights and four tokenizer assets.
 set -euo pipefail
+# Original conversion did not preserve its process hash seed. Freeze it for this reconstruction.
+export PYTHONHASHSEED=0
 script_dir=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -49,9 +51,20 @@ for name in ("voxcpm", "voxcpm.modules", "voxcpm.modules.audiovae"):
 sys.argv = [script, assets, "--output", result]
 runpy.run_path(script, run_name="__main__")
 PY
-echo "df0173c78f90d00417c89a914133831c4265b13d9c420da5dd54401a1838612e  $work/model-f32.gguf" | sha256sum -c -
+f32_digest=$(sha256sum "$work/model-f32.gguf" | cut -d " " -f 1)
+printf "Reconstructed F32 SHA256 %s\n" "$f32_digest"
 "$cpp/build/examples/voxcpm_quantize" --input "$work/model-f32.gguf" --output "$work/original-q8.gguf" --type Q8_0 --audio-vae-mode f16 --threads 4
 git -C "$cpp" apply "$script_dir/research-input.patch"
 cmake --build "$cpp/build" --target voxcpm_tts --parallel 4
 "$p" "$script_dir/verify.py" --binary "$cpp/build/examples/voxcpm_tts" --assets "$base" \
-    --official-utils "$model_src/src/voxcpm/model/utils.py" --gguf "$work/original-q8.gguf" --mode original-q8 --receipt "$out"
+    --official-utils "$model_src/src/voxcpm/model/utils.py" --gguf "$work/original-q8.gguf" --mode reconstructed-q8 --receipt "$out"
+"$p" - "$out" "$f32_digest" <<'PYTHON'
+import json, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+report = json.loads(path.read_text())
+report["reconstruction_python_hash_seed"] = 0
+report["reconstructed_f32_sha256"] = sys.argv[2]
+report["original_f32_file_hash_match"] = sys.argv[2] == "df0173c78f90d00417c89a914133831c4265b13d9c420da5dd54401a1838612e"
+path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+PYTHON

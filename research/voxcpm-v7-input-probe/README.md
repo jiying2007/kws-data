@@ -4,4 +4,6 @@
 
 `metadata-probe.json` 是本机实跑的无权重检查。四份资产均来自固定官方提交 09c7a389。补丁仅跳过权重读写，沿用原转换器的词表、合并规则、特殊 token 与序列化。实际调用固定 Python 函数 mask_multichar_chinese_tokens 和本机 C++ 二进制。20 个配对覆盖两词、音素、标点和前导空格、重音、字节回退，以及有无克隆提示的直接拼接；另查不同种子、两端边界和 7 种无效选项。
 
-全量复核可运行 `bash research/voxcpm-v7-input-probe/run_original_q8.sh /tmp/original-q8.json`，要求 Python ≥3.11、CMake、C++17 及 CPU 构建环境。脚本先按历史源文件、工具与选项生成 F32 和 Q8 包；F32 与冻结回执哈希不符即停止，用 Q8 回执哈希精确核验后才认可整包模式。只下载两份权重和四份 tokenizer/config 文件。固定 Q8 为 2e88e1f863fb8ca88bc47fae9ac2fa948a61161df243c91684234880b03865be。该预检不验证实际音频质量或两次完整 TTS 的字节复现性；阶段 B 生成依赖阶段 A 的独立诊断决定。
+全量复核可运行 `bash research/voxcpm-v7-input-probe/run_original_q8.sh /tmp/original-q8.json`，要求 Python ≥3.11、CMake、C++17 及 CPU 构建环境。脚本先按历史源文件、工具与选项生成 F32 和 Q8 包；分别登记两个整包哈希是否吻合。重建 Q8 必须通过全部八项 tokenizer 原始字段字节摘要、690 个张量的类型分布以及 C++/Python 实测，才可标记为 reconstructed-q8。历史 Q8 只有整个文件 SHA 完全一致才可记为原包。只下载两份权重和四份 tokenizer/config 文件。固定 Q8 为 2e88e1f863fb8ca88bc47fae9ac2fa948a61161df243c91684234880b03865be。该预检不验证实际音频质量或两次完整 TTS 的字节复现性；阶段 B 生成依赖阶段 A 的独立诊断决定。
+
+首次精确复建 [46604301060](https://github.com/jiying2007/kws-data/actions/runs/46604301060) 在 F32 文件哈希处停止。历史转换器用 Python set 迭代恢复 AudioVAE 权重并保留该顺序，生成工作流没有保存 PYTHONHASHSEED。原工作流仅归档准备回执与音频，未归档模型二进制或张量顺序。重建单独固定哈希种子为 0；不能据此恢复未知的历史排序。输入研究结论仅涵盖实际比较过的词表、分词、边界与初始噪声。

@@ -5,10 +5,12 @@ import hashlib
 import json
 import subprocess
 import sys
+from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 from typing import List
 
+from gguf import GGUFReader
 from transformers import LlamaTokenizerFast, PreTrainedTokenizer
 
 ASSETS = {
@@ -19,6 +21,8 @@ ASSETS = {
 }
 OFFICIAL_UTILS_SHA = "0fb8db0a194e5f7900208174b4aa505bfabeee1f8582dd485c625e7ddff8413f"
 ORIGINAL_Q8_SHA = "2e88e1f863fb8ca88bc47fae9ac2fa948a61161df243c91684234880b03865be"
+# Raw GGUF K/V field bytes from the authenticated official tokenizer-only conversion.
+TOKENIZER_METADATA_SHA = "5f6af40b13736b53c7d5bdde6e1c71c0a3139493d0da005283630a00327bb147"
 PROMPT = "Hello there. Good morning."
 TARGETS = (
     "Hey Mero.", "Hey Vosen.", "{HH EY1} {M EH1 R OW0}.", "{HH EY1} {V OW1 S AH0 N}.",
@@ -47,18 +51,34 @@ def official_encoder(utils_path, model_dir):
     return namespace["mask_multichar_chinese_tokens"](base)
 
 
+def inspect_gguf(path):
+    reader = GGUFReader(path)
+    names = sorted(key for key in reader.fields if key.startswith("tokenizer."))
+    digest = hashlib.sha256()
+    for name in names:
+        for part in reader.fields[name].parts:
+            digest.update(memoryview(part).cast("B"))
+    if len(names) != 8 or digest.hexdigest() != TOKENIZER_METADATA_SHA:
+        raise ValueError("GGUF tokenizer field identity mismatch")
+    return dict(Counter(tensor.tensor_type.name for tensor in reader.tensors))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--binary", required=True, type=Path)
     ap.add_argument("--gguf", required=True, type=Path)
     ap.add_argument("--assets", required=True, type=Path)
     ap.add_argument("--official-utils", required=True, type=Path)
-    ap.add_argument("--mode", required=True, choices=("metadata-only", "original-q8"))
+    ap.add_argument("--mode", required=True, choices=("metadata-only", "original-q8", "reconstructed-q8"))
     ap.add_argument("--receipt", required=True, type=Path)
     args = ap.parse_args()
     for name, expected in ASSETS.items():
         if sha256(args.assets / name) != expected:
             raise ValueError(f"wrong source asset: {name}")
+    tensor_types = inspect_gguf(args.gguf)
+    expected_types = {} if args.mode == "metadata-only" else {"F32": 264, "F16": 76, "Q8_0": 350}
+    if tensor_types != expected_types:
+        raise ValueError("GGUF tensor types/counts mismatch")
     gguf_hash = sha256(args.gguf)
     if args.mode == "original-q8" and gguf_hash != ORIGINAL_Q8_SHA:
         raise ValueError("original Q8 hash mismatch")
@@ -101,6 +121,8 @@ def main():
             rejected += 1
     ok = comparisons == 20 and not mismatches and not unknown and seed_ok and rejected == len(invalid)
     receipt = {"scope": args.mode, "gguf_sha256": gguf_hash, "cpp_binary_sha256": sha256(args.binary),
+               "original_q8_file_hash_match": gguf_hash == ORIGINAL_Q8_SHA,
+               "gguf_tokenizer_field_sha256": TOKENIZER_METADATA_SHA, "tensor_types": tensor_types,
                "tokenizer_assets_sha256": ASSETS, "official_wrapper_sha256": OFFICIAL_UTILS_SHA,
                "input_cases": comparisons, "mismatched_cases": mismatches, "unexpected_unknown_ids": unknown,
                "explicit_rng_probe_pass": seed_ok, "rejected_invalid_seed_cases": rejected,
