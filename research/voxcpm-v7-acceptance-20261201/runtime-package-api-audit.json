@@ -1,0 +1,66 @@
+{
+  "schema": "voxcpm-runtime-package-api-audit-v1",
+  "model_forwards": 0,
+  "dependency_installs": 0,
+  "packages": [
+    {
+      "filename": "qwen_asr-0.0.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/01/12/d3027a7e4dc2eea0b12a4bf8414a7109f055004e1771666e01d8859d3ca0/qwen_asr-0.0.6-py3-none-any.whl",
+      "bytes": 141603,
+      "sha256": "b9c55a38413298f3a990a4475467399daec6e8f4172363053fc42e2166c2dfd3"
+    },
+    {
+      "filename": "openai_whisper-20250625.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/35/8e/d36f8880bcf18ec026a55807d02fe4c7357da9f25aebd92f85178000c0dc/openai_whisper-20250625.tar.gz",
+      "bytes": 803191,
+      "sha256": "37a91a3921809d9f44748ffc73c0a55c9f366c85a3ef5c2ae0cc09540432eb96"
+    }
+  ],
+  "qwen": {
+    "package_version": "0.0.6",
+    "actual_wheel_api_verified": true,
+    "from_pretrained_forwards_extra_kwargs_to_AutoModel": true,
+    "transcribe_accepts_return_time_stamps": true,
+    "audio_tuple_ndarray_sample_rate_supported": true,
+    "MAX_ASR_INPUT_SECONDS": 1200,
+    "inference_transformers_try_nodes": 0,
+    "inference_generate_call_sites": 1,
+    "runtime_sources": {
+      "qwen_asr/inference/qwen3_asr.py": {
+        "bytes": 31163,
+        "sha256": "0b1770f8e907b6c5a0a1e9ebce037cb63f48555f3cd15eaf6ea2078e9df41a7b"
+      },
+      "qwen_asr/inference/utils.py": {
+        "bytes": 13915,
+        "sha256": "b37fb4140e6d9be85f2ecb1552ed16136eb98a57f44b402f8b0b213cb6df2a82"
+      }
+    }
+  },
+  "whisper": {
+    "package_version": "20250625",
+    "source_revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+    "pypi_sdist_exactly_matches_all_five_github_source_pins": true,
+    "runtime_sources": {
+      "__init__.py": {
+        "bytes": 7432,
+        "sha256": "79ecbed714783b6230931a3dba6d5da6d386e2d44f9fc27256e4fc72751e1f62"
+      },
+      "audio.py": {
+        "bytes": 4945,
+        "sha256": "36ed287b2de3eaf40207cd2a44a8d45d57ea5c212a39df07401d4fcb4d5a5a1a"
+      },
+      "decoding.py": {
+        "bytes": 32155,
+        "sha256": "94084fedc5af74cabf8e1883a85552700057081f00ea669ad49435ecb29039db"
+      },
+      "model.py": {
+        "bytes": 11749,
+        "sha256": "473491a97554ad1d0beaaef6fe91d965f12785b466b93ebb61024307b50ad683"
+      },
+      "tokenizer.py": {
+        "bytes": 12338,
+        "sha256": "3b48e361a7e95b4ec0356ca6d72bba635778aa10269153136ee7bc34cae30b85"
+      }
+    }
+  }
+}

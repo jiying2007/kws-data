@@ -1,0 +1,134 @@
+{
+  "schema": "voxcpm-v7-actual-execution-verification-v1",
+  "source_run_id": "46224271719",
+  "recovery_run": {
+    "id": 46577598642,
+    "head_sha": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "started_at_utc": "2026-12-01T04:41:54Z",
+    "updated_at_utc": "2026-12-01T04:48:40Z"
+  },
+  "jobs": [
+    {
+      "id": 142403884177,
+      "name": "verify",
+      "conclusion": "success",
+      "started_at_utc": "2026-12-01T04:41:57Z",
+      "completed_at_utc": "2026-12-01T04:43:01Z"
+    },
+    {
+      "id": 142404333308,
+      "name": "voxcpm-source-contract",
+      "conclusion": "success",
+      "started_at_utc": "2026-12-01T04:43:21Z",
+      "completed_at_utc": "2026-12-01T04:43:48Z"
+    },
+    {
+      "id": 142404657713,
+      "name": "voxcpm-observers-and-evaluate",
+      "conclusion": "success",
+      "started_at_utc": "2026-12-01T04:43:51Z",
+      "completed_at_utc": "2026-12-01T04:48:39Z"
+    }
+  ],
+  "observer_step_timeline_utc": [
+    {
+      "number": 4,
+      "name": "Download and authenticate the immutable blind VoxCPM packet only",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:44:04Z",
+      "completed_at": "2026-12-01T04:44:08Z"
+    },
+    {
+      "number": 5,
+      "name": "Run the four pinned observers once on the same blind audio",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:44:08Z",
+      "completed_at": "2026-12-01T04:48:29Z"
+    },
+    {
+      "number": 6,
+      "name": "Seal all four terminal observer directories before releasing labels",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:48:29Z",
+      "completed_at": "2026-12-01T04:48:29Z"
+    },
+    {
+      "number": 7,
+      "name": "Download and authenticate the full source after the blind seal",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:48:29Z",
+      "completed_at": "2026-12-01T04:48:32Z"
+    },
+    {
+      "number": 8,
+      "name": "Independently evaluate sealed raw observer evidence in private",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:48:32Z",
+      "completed_at": "2026-12-01T04:48:33Z"
+    },
+    {
+      "number": 9,
+      "name": "Create and verify only the public allowlist projection",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:48:33Z",
+      "completed_at": "2026-12-01T04:48:33Z"
+    },
+    {
+      "number": 10,
+      "name": "Upload only the two verified public allowlist files",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:48:33Z",
+      "completed_at": "2026-12-01T04:48:35Z"
+    },
+    {
+      "number": 11,
+      "name": "Enforce collection completeness: four real observer result sets",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:48:35Z",
+      "completed_at": "2026-12-01T04:48:35Z"
+    },
+    {
+      "number": 12,
+      "name": "Report machine pronunciation and remaining quality gates separately",
+      "conclusion": "success",
+      "started_at": "2026-12-01T04:48:35Z",
+      "completed_at": "2026-12-01T04:48:35Z"
+    }
+  ],
+  "actual_observer_job_id": 142404657713,
+  "source_integrity_marker": {
+    "utc": "2026-12-01T04:44:08.3295262Z",
+    "status": "PASS_12_OF_12"
+  },
+  "blind_seal_marker": {
+    "utc": "2026-12-01T04:48:29.5966659Z",
+    "status": "DIRECTORIES_SEALED"
+  },
+  "collection_log": {
+    "utc": "2026-12-01T04:48:35.5460194Z",
+    "actual_forward_attempts": 48,
+    "native_forward_returns": 48,
+    "completed_count": 48,
+    "observation_collection": "COMPLETE"
+  },
+  "file_label_release_gate": "FULL_SOURCE_DOWNLOAD_STEP_ONLY_AFTER_SEAL_SUCCESS",
+  "process_level_label_isolation": "NOT_ACCEPTED_SEE_BLINDNESS_SCOPE_AUDIT",
+  "public_artifacts": [
+    {
+      "id": 15454036090,
+      "name": "voxcpm-v7-observer-recovery-public-46577598642",
+      "bytes": 14494,
+      "digest": "sha256:25ce530e4e255b57b5c3717bcbc4dcb3b180bf96ba84ad1f25cf739945d09c14",
+      "head_sha": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+      "source_run": 46577598642,
+      "created_at_utc": "2026-12-01T04:48:35Z",
+      "expires_at_utc": "2027-03-01T04:41:55Z"
+    }
+  ],
+  "raw_transcripts_or_private_errors_in_this_file": false,
+  "new_model_calls_by_this_verification": 0
+}

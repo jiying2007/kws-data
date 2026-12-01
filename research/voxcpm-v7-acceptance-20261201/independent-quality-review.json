@@ -1,0 +1,433 @@
+{
+  "agreement_interpretation": {
+    "all_pairwise_agreements_have_both_target_flags_false": true,
+    "meaning": "Agreement measures equality between normalized ASR outputs. It does not establish exact agreement with the target; all observed pairwise agreements here are jointly non-target.",
+    "unanimous_non_target_row_ids": [
+      "clip-6301fafa12fd810dc45c",
+      "clip-87d1b664e4a604179b01"
+    ]
+  },
+  "candidates": {
+    "MERO": {
+      "blockers": [
+        "THREE_ASR_TARGET_EXACT_BELOW_6_OF_6",
+        "PHONEME_SUPPORT_BELOW_6_OF_6"
+      ],
+      "decision": "NOT_ACCEPTED",
+      "denominator": 6,
+      "four_observers_complete": 6,
+      "independent_phoneme_support": 0,
+      "machine_pronunciation_gate": "NOT_PASSED",
+      "pairwise": {
+        "qwen_parakeet": {
+          "agreement_count": 2,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 2,
+          "comparable_count": 6,
+          "disagreement_count": 4,
+          "unknown_count": 0
+        },
+        "qwen_whisper": {
+          "agreement_count": 3,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 3,
+          "comparable_count": 6,
+          "disagreement_count": 3,
+          "unknown_count": 0
+        },
+        "whisper_parakeet": {
+          "agreement_count": 5,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 5,
+          "comparable_count": 6,
+          "disagreement_count": 1,
+          "unknown_count": 0
+        }
+      },
+      "promotion_allowed": false,
+      "source_audio_quality_pass": 6,
+      "target_support_by_model": {
+        "parakeet": {
+          "neither_candidate_exact": 6,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 6,
+          "target_exact_true": 0,
+          "unknown": 0
+        },
+        "phoneme": {
+          "neither_candidate_exact": 6,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 6,
+          "target_exact_true": 0,
+          "unknown": 0
+        },
+        "qwen": {
+          "neither_candidate_exact": 3,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 3,
+          "target_exact_true": 3,
+          "unknown": 0
+        },
+        "whisper": {
+          "neither_candidate_exact": 6,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 6,
+          "target_exact_true": 0,
+          "unknown": 0
+        }
+      },
+      "three_asr_outputs_agree": 2,
+      "three_asr_outputs_agree_but_all_miss_target": 2,
+      "three_asr_target_exact": 0
+    },
+    "VOSEN": {
+      "blockers": [
+        "THREE_ASR_TARGET_EXACT_BELOW_6_OF_6",
+        "PHONEME_SUPPORT_BELOW_6_OF_6"
+      ],
+      "decision": "NOT_ACCEPTED",
+      "denominator": 6,
+      "four_observers_complete": 6,
+      "independent_phoneme_support": 2,
+      "machine_pronunciation_gate": "NOT_PASSED",
+      "pairwise": {
+        "qwen_parakeet": {
+          "agreement_count": 0,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 0,
+          "comparable_count": 6,
+          "disagreement_count": 6,
+          "unknown_count": 0
+        },
+        "qwen_whisper": {
+          "agreement_count": 6,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 6,
+          "comparable_count": 6,
+          "disagreement_count": 0,
+          "unknown_count": 0
+        },
+        "whisper_parakeet": {
+          "agreement_count": 0,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 0,
+          "comparable_count": 6,
+          "disagreement_count": 6,
+          "unknown_count": 0
+        }
+      },
+      "promotion_allowed": false,
+      "source_audio_quality_pass": 6,
+      "target_support_by_model": {
+        "parakeet": {
+          "neither_candidate_exact": 5,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 5,
+          "target_exact_true": 1,
+          "unknown": 0
+        },
+        "phoneme": {
+          "neither_candidate_exact": 4,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 4,
+          "target_exact_true": 2,
+          "unknown": 0
+        },
+        "qwen": {
+          "neither_candidate_exact": 6,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 6,
+          "target_exact_true": 0,
+          "unknown": 0
+        },
+        "whisper": {
+          "neither_candidate_exact": 6,
+          "other_candidate_exact_true": 0,
+          "target_exact_false": 6,
+          "target_exact_true": 0,
+          "unknown": 0
+        }
+      },
+      "three_asr_outputs_agree": 0,
+      "three_asr_outputs_agree_but_all_miss_target": 0,
+      "three_asr_target_exact": 0
+    }
+  },
+  "evidence": {
+    "aggregate_sha256": "32a886d71af53e57e447e9b9c499545ddc8ae500159bd3b11b84a972e1ebb6cf",
+    "artifact_index_sha256": "ee6e916e82fdbbccd7aacc7b881d753ca383eb79f17361989042b712c087798f",
+    "independent_public_readback_sha256": "ff12067f07e914409db6b0e2722b55be1cf7ec863c18b354fe211cbc6d791da4",
+    "original_source_run_id": "46224271719",
+    "recovery_commit": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+    "recovery_run_id": "46577598642"
+  },
+  "execution_recount": {
+    "parakeet": {
+      "captures": 12,
+      "failed_count": 0,
+      "forward_attempts": 12,
+      "inference_unknown_count": 0,
+      "initialization_failure_class": null,
+      "model_identity_verified": true,
+      "native_returns": 12,
+      "python_version": "3.12.16"
+    },
+    "phoneme": {
+      "captures": 12,
+      "failed_count": 0,
+      "forward_attempts": 12,
+      "inference_unknown_count": 0,
+      "initialization_failure_class": null,
+      "model_identity_verified": true,
+      "native_returns": 12,
+      "python_version": "3.12.16"
+    },
+    "qwen": {
+      "captures": 12,
+      "failed_count": 0,
+      "forward_attempts": 12,
+      "inference_unknown_count": 0,
+      "initialization_failure_class": null,
+      "model_identity_verified": true,
+      "native_returns": 12,
+      "python_version": "3.12.16"
+    },
+    "whisper": {
+      "captures": 12,
+      "failed_count": 0,
+      "forward_attempts": 12,
+      "inference_unknown_count": 0,
+      "initialization_failure_class": null,
+      "model_identity_verified": true,
+      "native_returns": 12,
+      "python_version": "3.12.16"
+    }
+  },
+  "limits_and_remaining_gates": {
+    "calibration_locked_history": "PRIOR_ACCESS_EVENT_REPORTED_BY_COORDINATOR_NOT_REVERIFIED_HERE",
+    "commercial_derivative_rights": "NOT_ASSERTED_LEGAL_REVIEW_REQUIRED",
+    "exact_match_failure_scope": "A false exact-match flag does not identify the phonetic error or prove a specific spoken pronunciation.",
+    "first_acceptance": "PUBLIC_READBACK_PASS_DOES_NOT_OVERRIDE_QUALITY_OR_COORDINATOR_AUDIT_FAILURES",
+    "group_scope": "Groups are identified only by public hashes; source identities and speed labels are not available here.",
+    "naturalness": "REQUIRES_BLIND_HUMAN_LISTENING",
+    "process_label_isolation": "NOT_PASSED_PHASE_A_IMPORTED_SOURCE_LABEL_CONSTANTS",
+    "sample_scope": "Six fixed source clips per candidate support this batch decision only, not population accuracy or production KWS performance.",
+    "source_audio_quality_flag_scope": "Source validity does not establish naturalness or pronunciation quality.",
+    "winner_selection": "Neither candidate qualifies for promotion; partial support differences do not establish a deployable winner."
+  },
+  "other_candidate_interpretation": {
+    "asr_neither_candidate_exact": 32,
+    "asr_observation_denominator": 36,
+    "does_not_prove": [
+      "TARGET_CORRECTNESS",
+      "GENERAL_CANDIDATE_SEPARABILITY",
+      "ZERO_KWS_CONFUSION",
+      "PRODUCT_QUALITY"
+    ],
+    "evaluated_observations": 48,
+    "meaning": "No observer output exactly matched the other candidate under the frozen normalization and exact-match rules.",
+    "other_candidate_exact_false": 48,
+    "other_candidate_exact_true": 0,
+    "other_candidate_unknown": 0,
+    "phoneme_neither_candidate_exact": 10,
+    "phoneme_observation_denominator": 12,
+    "reason": "Both exact-match flags can be false when the output matches neither candidate; these observations are not a general confusion-rate test."
+  },
+  "overall": {
+    "denominator": 12,
+    "four_observers_complete": 12,
+    "independent_phoneme_support": 2,
+    "pairwise": {
+      "qwen_parakeet": {
+        "agreement_count": 2,
+        "agreement_with_both_target_exact": 0,
+        "agreement_with_both_target_false": 2,
+        "comparable_count": 12,
+        "disagreement_count": 10,
+        "unknown_count": 0
+      },
+      "qwen_whisper": {
+        "agreement_count": 9,
+        "agreement_with_both_target_exact": 0,
+        "agreement_with_both_target_false": 9,
+        "comparable_count": 12,
+        "disagreement_count": 3,
+        "unknown_count": 0
+      },
+      "whisper_parakeet": {
+        "agreement_count": 5,
+        "agreement_with_both_target_exact": 0,
+        "agreement_with_both_target_false": 5,
+        "comparable_count": 12,
+        "disagreement_count": 7,
+        "unknown_count": 0
+      }
+    },
+    "source_audio_quality_pass": 12,
+    "target_support_by_model": {
+      "parakeet": {
+        "neither_candidate_exact": 11,
+        "other_candidate_exact_true": 0,
+        "target_exact_false": 11,
+        "target_exact_true": 1,
+        "unknown": 0
+      },
+      "phoneme": {
+        "neither_candidate_exact": 10,
+        "other_candidate_exact_true": 0,
+        "target_exact_false": 10,
+        "target_exact_true": 2,
+        "unknown": 0
+      },
+      "qwen": {
+        "neither_candidate_exact": 9,
+        "other_candidate_exact_true": 0,
+        "target_exact_false": 9,
+        "target_exact_true": 3,
+        "unknown": 0
+      },
+      "whisper": {
+        "neither_candidate_exact": 12,
+        "other_candidate_exact_true": 0,
+        "target_exact_false": 12,
+        "target_exact_true": 0,
+        "unknown": 0
+      }
+    },
+    "three_asr_outputs_agree": 2,
+    "three_asr_outputs_agree_but_all_miss_target": 2,
+    "three_asr_target_exact": 0
+  },
+  "promotion_allowed": false,
+  "quality_decision": "NOT_ACCEPTED",
+  "review_status": "COMPLETE",
+  "runtime_and_resources": {
+    "environment_fields_unknown_for_all_successful_observers": true,
+    "environment_unknown_means_inference_unknown": false,
+    "inference_unknown_count": 0,
+    "interpretation": "The environment fields represent the absent UNOBSERVED environment receipt projection; completed native returns and captures separately establish inference completion.",
+    "public_resource_values": {
+      "cpu_count": null,
+      "disk_free_bytes": null,
+      "memory_available_bytes": null,
+      "memory_total_bytes": null
+    },
+    "resource_limitation": "Actual CPU count, available disk and memory measurements are not exposed in this public projection. Execution success and configured thresholds cannot supply those measurements.",
+    "resource_values_inferred_or_fabricated": false,
+    "successful_execution_resource_measurements_exposed": false
+  },
+  "schema": "voxcpm-v7-independent-quality-review-v1",
+  "scope": {
+    "full_source_or_labels_opened": false,
+    "new_model_calls": 0,
+    "private_receipts_or_text_opened": false,
+    "production_evaluator_imported": false,
+    "public_booleans_and_hash_commitments_only": true,
+    "quality_counts_recomputed_from_public_rows": true,
+    "text_or_phone_accuracy_recomputed_from_raw": false
+  },
+  "source_groups": [
+    {
+      "candidates": {
+        "MERO": {
+          "denominator": 3,
+          "target_exact_true_by_model": {
+            "parakeet": 0,
+            "phoneme": 0,
+            "qwen": 0,
+            "whisper": 0
+          }
+        },
+        "VOSEN": {
+          "denominator": 3,
+          "target_exact_true_by_model": {
+            "parakeet": 0,
+            "phoneme": 2,
+            "qwen": 0,
+            "whisper": 0
+          }
+        }
+      },
+      "denominator": 6,
+      "four_observers_complete": 6,
+      "pairwise": {
+        "qwen_parakeet": {
+          "agreement_count": 2,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 2,
+          "comparable_count": 6,
+          "disagreement_count": 4,
+          "unknown_count": 0
+        },
+        "qwen_whisper": {
+          "agreement_count": 6,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 6,
+          "comparable_count": 6,
+          "disagreement_count": 0,
+          "unknown_count": 0
+        },
+        "whisper_parakeet": {
+          "agreement_count": 2,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 2,
+          "comparable_count": 6,
+          "disagreement_count": 4,
+          "unknown_count": 0
+        }
+      },
+      "source_group_sha256": "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8"
+    },
+    {
+      "candidates": {
+        "MERO": {
+          "denominator": 3,
+          "target_exact_true_by_model": {
+            "parakeet": 0,
+            "phoneme": 0,
+            "qwen": 3,
+            "whisper": 0
+          }
+        },
+        "VOSEN": {
+          "denominator": 3,
+          "target_exact_true_by_model": {
+            "parakeet": 1,
+            "phoneme": 0,
+            "qwen": 0,
+            "whisper": 0
+          }
+        }
+      },
+      "denominator": 6,
+      "four_observers_complete": 6,
+      "pairwise": {
+        "qwen_parakeet": {
+          "agreement_count": 0,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 0,
+          "comparable_count": 6,
+          "disagreement_count": 6,
+          "unknown_count": 0
+        },
+        "qwen_whisper": {
+          "agreement_count": 3,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 3,
+          "comparable_count": 6,
+          "disagreement_count": 3,
+          "unknown_count": 0
+        },
+        "whisper_parakeet": {
+          "agreement_count": 3,
+          "agreement_with_both_target_exact": 0,
+          "agreement_with_both_target_false": 3,
+          "comparable_count": 6,
+          "disagreement_count": 3,
+          "unknown_count": 0
+        }
+      },
+      "source_group_sha256": "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43"
+    }
+  ]
+}

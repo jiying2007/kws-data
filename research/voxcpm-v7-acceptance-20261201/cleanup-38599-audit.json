@@ -1,0 +1,42 @@
+{
+  "schema": "voxcpm-public-leak-cleanup-audit-v1",
+  "execution_commit": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+  "run_id": 46577600768,
+  "job_id": 142403891204,
+  "conclusion": "success",
+  "deleted_artifact_ids": [
+    15295706237,
+    15295930057,
+    15295396287,
+    15294874510,
+    15294854617
+  ],
+  "http_404_basis": "The cleanup job checked HTTP404 after each DELETE and succeeded; independent artifact list confirms all five absent.",
+  "direct_connector_get_404": false,
+  "direct_get_limitation": "GitHub fetch does not support actions/artifacts/{id}; it returns endpoint-policy400.",
+  "retained_source_artifacts": [
+    {
+      "id": 15295008777,
+      "name": "voxcpm-v7-source-46224271719",
+      "size_in_bytes": 1049302,
+      "digest": "sha256:1e3b5832c357215fe6571809fb90cf34d38b2c8ea21b2f13448689809afc0d17",
+      "expired": false
+    },
+    {
+      "id": 15294829448,
+      "name": "voxcpm-v7-model-preparation-46224271719",
+      "size_in_bytes": 2192,
+      "digest": "sha256:9f28d2809f824004da8ad30104ddf8b5041199e2b705fe9042c7e9245f8e9fc3",
+      "expired": false
+    },
+    {
+      "id": 15294824534,
+      "name": "voxcpm-v7-blind-source-46224271719",
+      "size_in_bytes": 642058,
+      "digest": "sha256:5386418d2a15aeff215d89e14bfe462aa70d2e36baf8057f2f7ab8ca68bc5df5",
+      "expired": false
+    }
+  ],
+  "protected_source_artifacts_unchanged": true,
+  "new_model_forward_calls": 0
+}

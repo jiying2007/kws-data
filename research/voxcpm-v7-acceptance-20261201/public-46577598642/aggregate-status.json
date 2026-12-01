@@ -1,0 +1,1388 @@
+{
+  "calibration_locked_bytes_opened": false,
+  "candidate_summary": {
+    "MERO": {
+      "all_four_observers_complete": 6,
+      "denominator": 6,
+      "independent_phoneme_support": 0,
+      "source_audio_quality_pass": 6,
+      "three_asr_exact_agreement": 0
+    },
+    "VOSEN": {
+      "all_four_observers_complete": 6,
+      "denominator": 6,
+      "independent_phoneme_support": 2,
+      "source_audio_quality_pass": 6,
+      "three_asr_exact_agreement": 0
+    }
+  },
+  "diagnostic_only": true,
+  "gates": {
+    "commercial_derivative_clearance": "NOT_ASSERTED_LEGAL_REVIEW_REQUIRED",
+    "machine_pronunciation_gate": "NOT_PASSED",
+    "naturalness_gate": "REQUIRES_BLIND_HUMAN_LISTENING",
+    "observation_collection": "COMPLETE",
+    "scale_up_allowed": false,
+    "scale_up_blockers": [
+      "THREE_ASR_EXACT_AGREEMENT",
+      "INDEPENDENT_PHONEME_SUPPORT",
+      "BLIND_HUMAN_NATURALNESS_REVIEW",
+      "COMMERCIAL_DERIVATIVE_RIGHTS_REVIEW"
+    ]
+  },
+  "observer_agreement": {
+    "qwen_parakeet": {
+      "agreement_count": 2,
+      "comparable_count": 12,
+      "disagreement_count": 10,
+      "unknown_count": 0
+    },
+    "qwen_whisper": {
+      "agreement_count": 9,
+      "comparable_count": 12,
+      "disagreement_count": 3,
+      "unknown_count": 0
+    },
+    "whisper_parakeet": {
+      "agreement_count": 5,
+      "comparable_count": 12,
+      "disagreement_count": 7,
+      "unknown_count": 0
+    }
+  },
+  "observer_code_sha256": "5e5d380f3610af29d83004e0aa6234c468750dbbf2e201a70f989289bbdfb957",
+  "observer_summaries": {
+    "parakeet": {
+      "actual_forward_attempts": 12,
+      "attempts_lower_bound": 12,
+      "attempts_upper_bound": 12,
+      "call_accounting": {
+        "automatic_inference_retries": 0,
+        "autoregressive_decoder_steps": "INTERNAL_TO_ONE_INVOCATION_NOT_INPUT_RETRIES",
+        "individual_torch_forward_count_claimed": false,
+        "maximum_invocations_per_input": 1,
+        "unit": "ONE_COMPLETE_AUDIO_NATIVE_INFERENCE_INVOCATION",
+        "warmup_invocations": 0
+      },
+      "capture_receipts_lower_bound": 12,
+      "completed_count": 12,
+      "denominator": 12,
+      "environment": {
+        "failure_code": "UNKNOWN",
+        "receipt_sha256": null,
+        "resources": {
+          "cpu_count": null,
+          "disk_free_bytes": null,
+          "memory_available_bytes": null,
+          "memory_total_bytes": null
+        },
+        "source_binding_verified": false,
+        "stage": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "failed_count": 0,
+      "files_manifest_sha256": "be8c13d6f28e7498a42e42b0e74941b85cdb97ceb3d68dbc60d80882617d8ecb",
+      "initialization_failure_class": null,
+      "model": {
+        "decode_config": {
+          "device": "cpu",
+          "prompt": null,
+          "streaming": false,
+          "threads": 4,
+          "timeout_seconds": 180,
+          "warmup": false
+        },
+        "model_family": "parakeet-tdt",
+        "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+        "model_revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+        "model_sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+        "recognizer_id": "parakeet"
+      },
+      "model_identity_verified": true,
+      "model_lock_sha256": "14df4db8f8c25942ad5df4419732c10ea2a367d566c27612ada739f87f29519f",
+      "native_forward_returns": 12,
+      "native_returns_lower_bound": 12,
+      "not_started_count": 0,
+      "observer_code_sha256": "5e5d380f3610af29d83004e0aa6234c468750dbbf2e201a70f989289bbdfb957",
+      "private_diagnostic_sha256": null,
+      "provider": "parakeet",
+      "python_version": "3.12.16",
+      "requirements_sha256": "4a1c797b03cbe7f826107306a4883c03549a008014f8f59080174d002fbe5669",
+      "resolved_distributions_sha256": "d3c7bca391e7375173197ad88f53a06fa85ccbc32e44996ac10d084664204d6e",
+      "result_sha256": "737a0fe22087faaee583a24e4da0644d3b3f066fbc69b4d75489fd66f2b32c10",
+      "runtime_versions": {
+        "hf-xet": "1.2.0",
+        "huggingface-hub": "0.36.2"
+      },
+      "status": "COMPLETE",
+      "terminal_receipt_present": true,
+      "unknown_count": 0,
+      "verified_asset_files_sha256": "a4a671c88d422ea75696430fc26b32efab7b893217c23f3b8d6f7922a2a25362"
+    },
+    "phoneme": {
+      "actual_forward_attempts": 12,
+      "attempts_lower_bound": 12,
+      "attempts_upper_bound": 12,
+      "call_accounting": {
+        "automatic_inference_retries": 0,
+        "autoregressive_decoder_steps": "INTERNAL_TO_ONE_INVOCATION_NOT_INPUT_RETRIES",
+        "individual_torch_forward_count_claimed": false,
+        "maximum_invocations_per_input": 1,
+        "unit": "ONE_COMPLETE_AUDIO_NATIVE_INFERENCE_INVOCATION",
+        "warmup_invocations": 0
+      },
+      "capture_receipts_lower_bound": 12,
+      "completed_count": 12,
+      "denominator": 12,
+      "environment": {
+        "failure_code": "UNKNOWN",
+        "receipt_sha256": null,
+        "resources": {
+          "cpu_count": null,
+          "disk_free_bytes": null,
+          "memory_available_bytes": null,
+          "memory_total_bytes": null
+        },
+        "source_binding_verified": false,
+        "stage": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "failed_count": 0,
+      "files_manifest_sha256": "988fb227d894767b8976123b9ff65bbcaf21ea3aa79479c90bf3093aa8d08ebe",
+      "initialization_failure_class": null,
+      "model": {
+        "decode_config": {
+          "decoder": "ctc-greedy",
+          "device": "cpu",
+          "phonemizer_used": false,
+          "special_tokens_removed": true,
+          "target_input": null,
+          "weights_only": true
+        },
+        "model_family": "wav2vec2-xlsr",
+        "model_id": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+        "model_revision": "2c733782da5604684829819a5eb744c193fe9398",
+        "model_sha256": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
+        "recognizer_id": "phoneme"
+      },
+      "model_identity_verified": true,
+      "model_lock_sha256": "608bc1f48978ead40b522404320ae904beb6689bc988527913e5205d40f09a92",
+      "native_forward_returns": 12,
+      "native_returns_lower_bound": 12,
+      "not_started_count": 0,
+      "observer_code_sha256": "5e5d380f3610af29d83004e0aa6234c468750dbbf2e201a70f989289bbdfb957",
+      "private_diagnostic_sha256": null,
+      "provider": "phoneme",
+      "python_version": "3.12.16",
+      "requirements_sha256": "1950d8b17d094f674d8579db983f20729c962c1e1690d046e64b02325a162ea2",
+      "resolved_distributions_sha256": "dc508dc12020699fe6e6cac830c349741070f4e17a3ebb0e53c0efe96112ea1f",
+      "result_sha256": "ab12177f9ba48f6fbb407f8c109df92a4a0233ce1de142249a5447c0fc025eac",
+      "runtime_versions": {
+        "huggingface-hub": "0.36.2",
+        "numpy": "1.26.4",
+        "torch": "2.9.1+cpu",
+        "transformers": "4.46.3"
+      },
+      "status": "COMPLETE",
+      "terminal_receipt_present": true,
+      "unknown_count": 0,
+      "verified_asset_files_sha256": "d391952c1ee467cf1f995c077b62908a536a447cdf5f77f83dccb0866651f3ce"
+    },
+    "qwen": {
+      "actual_forward_attempts": 12,
+      "attempts_lower_bound": 12,
+      "attempts_upper_bound": 12,
+      "call_accounting": {
+        "automatic_inference_retries": 0,
+        "autoregressive_decoder_steps": "INTERNAL_TO_ONE_INVOCATION_NOT_INPUT_RETRIES",
+        "individual_torch_forward_count_claimed": false,
+        "maximum_invocations_per_input": 1,
+        "unit": "ONE_COMPLETE_AUDIO_NATIVE_INFERENCE_INVOCATION",
+        "warmup_invocations": 0
+      },
+      "capture_receipts_lower_bound": 12,
+      "completed_count": 12,
+      "denominator": 12,
+      "environment": {
+        "failure_code": "UNKNOWN",
+        "receipt_sha256": null,
+        "resources": {
+          "cpu_count": null,
+          "disk_free_bytes": null,
+          "memory_available_bytes": null,
+          "memory_total_bytes": null
+        },
+        "source_binding_verified": false,
+        "stage": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "failed_count": 0,
+      "files_manifest_sha256": "b0c52c1a5796de300657019bc13dd1a6ccea67fba0787ff211fa108044d5475e",
+      "initialization_failure_class": null,
+      "model": {
+        "decode_config": {
+          "attention": "sdpa",
+          "batch_size": 1,
+          "context": "",
+          "device": "cpu",
+          "dtype": "float32",
+          "language": "English",
+          "max_new_tokens": 128
+        },
+        "model_family": "qwen3-asr",
+        "model_id": "Qwen/Qwen3-ASR-0.6B",
+        "model_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+        "model_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea",
+        "recognizer_id": "qwen"
+      },
+      "model_identity_verified": true,
+      "model_lock_sha256": "c08970dd65ec09905f2673d0524652740db4c8a3d8dd66709201470b93a3c44d",
+      "native_forward_returns": 12,
+      "native_returns_lower_bound": 12,
+      "not_started_count": 0,
+      "observer_code_sha256": "5e5d380f3610af29d83004e0aa6234c468750dbbf2e201a70f989289bbdfb957",
+      "private_diagnostic_sha256": null,
+      "provider": "qwen",
+      "python_version": "3.12.16",
+      "requirements_sha256": "e9fe8cceaf19be114fa9cd01442e9170a9f24cdac523ccbdb1d36b1a957ad63a",
+      "resolved_distributions_sha256": "c831b2eb692d5cd1112c1228b9c49ece55dc3ce71935101b9719ec42fd6a13e8",
+      "result_sha256": "bdd4756af23af1cf6a9f9665d2ba7cbaf2fbe54f73c41de561662876d7ed6751",
+      "runtime_versions": {
+        "huggingface-hub": "0.36.2",
+        "qwen-asr": "0.0.6",
+        "torch": "2.9.1+cpu",
+        "torchaudio": "2.9.1+cpu"
+      },
+      "status": "COMPLETE",
+      "terminal_receipt_present": true,
+      "unknown_count": 0,
+      "verified_asset_files_sha256": "8b2f033c6cc0c162400c202642e8df1661c22d39acf2f7459b83a1fbb8a0e702"
+    },
+    "whisper": {
+      "actual_forward_attempts": 12,
+      "attempts_lower_bound": 12,
+      "attempts_upper_bound": 12,
+      "call_accounting": {
+        "automatic_inference_retries": 0,
+        "autoregressive_decoder_steps": "INTERNAL_TO_ONE_INVOCATION_NOT_INPUT_RETRIES",
+        "individual_torch_forward_count_claimed": false,
+        "maximum_invocations_per_input": 1,
+        "unit": "ONE_COMPLETE_AUDIO_NATIVE_INFERENCE_INVOCATION",
+        "warmup_invocations": 0
+      },
+      "capture_receipts_lower_bound": 12,
+      "completed_count": 12,
+      "denominator": 12,
+      "environment": {
+        "failure_code": "UNKNOWN",
+        "receipt_sha256": null,
+        "resources": {
+          "cpu_count": null,
+          "disk_free_bytes": null,
+          "memory_available_bytes": null,
+          "memory_total_bytes": null
+        },
+        "source_binding_verified": false,
+        "stage": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "failed_count": 0,
+      "files_manifest_sha256": "6035526df5d516af523538782c1cdac78312e49565ca7ecfa81f8f01c87e997c",
+      "initialization_failure_class": null,
+      "model": {
+        "decode_config": {
+          "beam_size": null,
+          "best_of": null,
+          "decoder": "ONE_PADDED_WINDOW_GREEDY_DECODE",
+          "device": "cpu",
+          "fp16": false,
+          "input_padding": "RIGHT_ZERO_PAD_WAVEFORM_TO_480000_BEFORE_LOG_MEL",
+          "input_sample_rate": 16000,
+          "input_trimming": false,
+          "language": "en",
+          "maximum_input_seconds": 30,
+          "prefix": null,
+          "prompt": null,
+          "task": "transcribe",
+          "temperature": 0.0,
+          "without_timestamps": true
+        },
+        "model_family": "whisper",
+        "model_id": "openai/whisper-small",
+        "model_revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+        "model_sha256": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794",
+        "recognizer_id": "whisper"
+      },
+      "model_identity_verified": true,
+      "model_lock_sha256": "21f238252d1849898320e67448f561d02adb715fd8457d3b680cbf4bad00b0c6",
+      "native_forward_returns": 12,
+      "native_returns_lower_bound": 12,
+      "not_started_count": 0,
+      "observer_code_sha256": "5e5d380f3610af29d83004e0aa6234c468750dbbf2e201a70f989289bbdfb957",
+      "private_diagnostic_sha256": null,
+      "provider": "whisper",
+      "python_version": "3.12.16",
+      "requirements_sha256": "59794d28a5a521972958340605a2fca20856deb1e900d2d1fe11c0df3ccbe55d",
+      "resolved_distributions_sha256": "5ebd4a7736f16b62cca227c62473c95b5b5f22b3d23941d6bce74560054f5059",
+      "result_sha256": "556210e585b9965d2379ebddddb6d1a217854bc6b1e5f23e0f3090c7e8c5a98e",
+      "runtime_versions": {
+        "openai-whisper": "20250625",
+        "torch": "2.9.1+cpu"
+      },
+      "status": "COMPLETE",
+      "terminal_receipt_present": true,
+      "unknown_count": 0,
+      "verified_asset_files_sha256": "28c39db9cce0510860316aa4225f48a6c010ca413b4d85f4137fd1a71b157102"
+    }
+  },
+  "original_source_run": {
+    "commit": "665db462623ef877dd62e98ae2f96734d4fb6c08",
+    "event": "push",
+    "repository": "jiying2007/kws-data",
+    "run_attempt": "1",
+    "run_id": "46224271719"
+  },
+  "product_promotion_allowed": false,
+  "public_projection_code_sha256": "3f8ae553a36b08b5d2051303d4dd930d21f2bdd201ca8a142d0f6f4dc2594e89",
+  "recovery_run": {
+    "commit": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+    "event": "push",
+    "repository": "jiying2007/kws-data",
+    "run_attempt": "1",
+    "run_id": "46577598642"
+  },
+  "recovery_runner_sha256": "65f4be177af94994bd3b361ff4178f69db54637b37ba4d944fa9f7b8cddcebb3",
+  "retry_count": 0,
+  "rows": [
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": false,
+        "whisper_parakeet": true
+      },
+      "candidate": "MERO",
+      "four_observers_complete": true,
+      "id": "clip-f820b3f5abf2abd644a1",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "ad59937a5fa9cdec848fb7b43e38c8a27c4ca129292e577e9b4ea72071c98dab",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "ad59937a5fa9cdec848fb7b43e38c8a27c4ca129292e577e9b4ea72071c98dab",
+            "FORWARD_RETURNED": "152d592202d50a62799ea76fe72f2037dafb35a06b574d23ab233fb83e237952",
+            "FORWARD_STARTED": "3717d121e434b582a01908bfbc2850510cdf682879cfec90d746ee2b9d741599",
+            "STARTED": "d25138d359564b63ed01dc215cc3219731eed66f19b4127359c153b0ca4704f6"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "d5d0f490acab393e78d9ca6f9222b4a669042065026db1384d56829845657fd0",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "d5d0f490acab393e78d9ca6f9222b4a669042065026db1384d56829845657fd0",
+            "FORWARD_RETURNED": "0af7deb7c95afbd9b3be44587803fb6f23505af29950337c6186aa64020e5192",
+            "FORWARD_STARTED": "a8fec78995a064a964862907f443953e41afbd1ee1b680542978cd7814cea572",
+            "STARTED": "0290d1c26395f8173df8f60b2038c5a46d02de4877b6eae9ef7fdf5d08afde40"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "b863ca1db593fe6a22c6b096e624947531b8cbc06553117adf419be36cbfd278",
+          "exact_text_match": true,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "b863ca1db593fe6a22c6b096e624947531b8cbc06553117adf419be36cbfd278",
+            "FORWARD_RETURNED": "c3d418546f853e05f0094afe629d233307c1958ac0d91a21bbfb1a8970372787",
+            "FORWARD_STARTED": "967cbfa0b0c27b317146f27000be88b2064adb6f471107e9f69a32290ce13929",
+            "STARTED": "9f4dd7fb0d23e79dacac0ef21d37fadb9c4645f2900bf360be002037578f74c7"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "66e8419a203721571bf81b59edd8b69b98634d82d448f3d69b7c861a6d84de14",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "66e8419a203721571bf81b59edd8b69b98634d82d448f3d69b7c861a6d84de14",
+            "FORWARD_RETURNED": "e1f36d877420fa8d1058aa4311ac09151348fd3060505ecc9fa402bbe9928c97",
+            "FORWARD_STARTED": "00a30b1ca6e7e533093afa3dbc6e90b81f9c7b430088e60465504e11b6952d7e",
+            "STARTED": "b524ad1b2857e60830b5c35e2763d6649591335bf07f27f136d291f665444cfd"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "ac4ecf5acaf8f09b496cc547efe7d19ad84fa5074be52d6a26c840586ba8cbb7",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "c857ddbcddce64f93e6dd713d789a2f531c9a9c85e66e3ff41be516b3f55d577"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": false,
+        "whisper_parakeet": true
+      },
+      "candidate": "MERO",
+      "four_observers_complete": true,
+      "id": "clip-399c038dc87fbd7d3e1d",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "e1ab4d576e84d024a867e31de3763ff98cf0312236c1737dc773853c59e1373c",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "e1ab4d576e84d024a867e31de3763ff98cf0312236c1737dc773853c59e1373c",
+            "FORWARD_RETURNED": "6a0bbc28af6e1f139bab4dc229939179955c2ce179de70aca9b4a76df6a01c88",
+            "FORWARD_STARTED": "67214b48321104cd586c504fde4db4baf86fafe006f33cfa068b5e6755854d0b",
+            "STARTED": "d60cff08b775abafb9f36414822f1255e0bef313350d596f2c15d8c01aa142d8"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "90efcac49771fb4c4a5861401479f8c94c44fed1972a2aa5fa02e1ee9bf7fa72",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "90efcac49771fb4c4a5861401479f8c94c44fed1972a2aa5fa02e1ee9bf7fa72",
+            "FORWARD_RETURNED": "812b0f7819c851437794c6af3950ff2989a5e1d0d614db61e440904939c5ee4e",
+            "FORWARD_STARTED": "c65323171fd4be03720a1330a815cb143e7fae76d661714992994d285991036c",
+            "STARTED": "6f822570fd9d198fdbdba19d0a6cb6056e80311f65e2ccb7c109abb873d0c568"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "c3823e449c60558e4357b57aa46455719f6f538e441a703615426df80c9baf4a",
+          "exact_text_match": true,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "c3823e449c60558e4357b57aa46455719f6f538e441a703615426df80c9baf4a",
+            "FORWARD_RETURNED": "edee1893dcc2aac49b85d23d3e6f6e43ab8ecadb5c328234dc82771990366f57",
+            "FORWARD_STARTED": "266c5f7b7a7d8f7f925d6a97d87db96beb3256b54d93971b158f39fbe90f009c",
+            "STARTED": "979f50484df1d5ce7fe80be5ce494f2eae514e4225fc3229c5bf767784bfb0a9"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "6ad74fa7241e37b0e6b517cc6b0f38493b806727c5240025d0077608a2f05046",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "6ad74fa7241e37b0e6b517cc6b0f38493b806727c5240025d0077608a2f05046",
+            "FORWARD_RETURNED": "d7cea779e1852e6e2d6ffbbfc0eb3aa627658035ce2e5120671ea57a57fa8a29",
+            "FORWARD_STARTED": "0673bea8e6633af33b0e2cb55e4e976bc3b0f1984841cd56746e627a614a71eb",
+            "STARTED": "0e3efd62cbce87f3fd857c6fe5393292e23573bb2dd2411e551ec6f8b8ef2f3f"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "f916689e6403422e0077c1c85cb923e2eeae090aa5ea09c5d8980a5f38af2ab2",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "b2b45dc1c252f2074b57ddfdde62b58af12043b3a376a97cb6d7d74dd05232ce"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": false,
+        "whisper_parakeet": true
+      },
+      "candidate": "MERO",
+      "four_observers_complete": true,
+      "id": "clip-6cf42fe35d6d171a2358",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "6d63582c3cfef4ec81265d7b6707294d992e9f3d40f502cd78f0451c4b5307b2",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "6d63582c3cfef4ec81265d7b6707294d992e9f3d40f502cd78f0451c4b5307b2",
+            "FORWARD_RETURNED": "0212abbecf51615bf9dfcfa8fbb34096d22e79bfd0bda95ee2d5230138269c43",
+            "FORWARD_STARTED": "21662ad999b9e3a5bf7e2b6aea7ec948d73d5c4e8c378a4caa3228b16cb89f3e",
+            "STARTED": "a0f1858a84dbe397e020d0768e9ca48964b6bca60a98b943df6191ab20a88931"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "5f2362ca202ad7e63e1d4de48d772d5e00f882be8508581dcf5e50040f496622",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "5f2362ca202ad7e63e1d4de48d772d5e00f882be8508581dcf5e50040f496622",
+            "FORWARD_RETURNED": "81b00b7acf31e8ee8d2f3ab2fef547433d1a46f20edf2b5205ad9c3fd8de8819",
+            "FORWARD_STARTED": "1e3fd9073b077bcbaa140b5448c6476980513fc7e4a2fccdfaffee7ddd31cf6b",
+            "STARTED": "e009564e57297ec4c5c26fd4cb4ffb5cc07e534f130a6578d67b2bd6293f1250"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "4b102e5b9f1599f851b23a5b557be9023560c397b79f01801f70b72a6ee105bf",
+          "exact_text_match": true,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "4b102e5b9f1599f851b23a5b557be9023560c397b79f01801f70b72a6ee105bf",
+            "FORWARD_RETURNED": "bbb95bd8bdb7f2f8f08305c649865e65422e121b34a09c7c02b9ee6d7709d2c6",
+            "FORWARD_STARTED": "51a12dba6184d1b328588af949cc7d3c9cfbb4b855073bcd558a2647412c1e67",
+            "STARTED": "93cce44f78b64c197debc776a9dc4c6ff43f9b1e12da95d25e2cde552871ff1a"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "a0cb8172b44330915e82f4caa888da0508eb53b5424ea3194fe69e5b11a76dfe",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "a0cb8172b44330915e82f4caa888da0508eb53b5424ea3194fe69e5b11a76dfe",
+            "FORWARD_RETURNED": "83d6e0e1659486fe604868a22618315123628411a36bc30447222d404257d310",
+            "FORWARD_STARTED": "1d0524639467ce6316cd752e1d2768a118dacc0c2d9bbf9cc7b2ed12be03e02f",
+            "STARTED": "4ea8ab07f4ee540f1d4cfab914f9027b31dd3aa9147f802ee3db85d146f8370f"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "83716f2d05259ce64f34ee8b63086106790f4f2ee10206ad0306b09be7f56bc1",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "1c627d47aa6c49e247cdb15cd4c49e18ef6fd3e6880466c7361da673c55a3110"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": true,
+        "whisper_parakeet": false
+      },
+      "candidate": "VOSEN",
+      "four_observers_complete": true,
+      "id": "clip-c14f713389efbd4d28cf",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "19953539d91eaaa0ea260402b009515c8a5112035766d77916d5a476a3625ace",
+          "exact_text_match": true,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "19953539d91eaaa0ea260402b009515c8a5112035766d77916d5a476a3625ace",
+            "FORWARD_RETURNED": "7bb4fab668fbed56088eb6a16adea014623a2a887ace5fe79491d365321abdbd",
+            "FORWARD_STARTED": "abac632c277ed8904ad0ac50ca8b52e01074472ece36bb289bb4c804d0824a15",
+            "STARTED": "355c34b18855fa869c1311d95682052693f3adea72fa8e9dbba20da7db5d3f88"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "65a4b5108e7cdd0dc9caca9c4315417ab6becee947aff57677bd3560e896765c",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "65a4b5108e7cdd0dc9caca9c4315417ab6becee947aff57677bd3560e896765c",
+            "FORWARD_RETURNED": "56e390d8b525bf91a769657c992e2b22cac1ca7dbfc1de4ccf4ecab3a19a6f98",
+            "FORWARD_STARTED": "cfd1e80a03c1e57dea81b0dbc9ebdc692b58f5bbd8716eec14a174da62c109b6",
+            "STARTED": "2d8b95ae1a9619acfae4fb8daa826872e5db9fd5115895a99657b9542bc6fb83"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "790c7fe725711076af0c56010cf6bfb6d8400f4d4e9d36f07012026d8af0425b",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "790c7fe725711076af0c56010cf6bfb6d8400f4d4e9d36f07012026d8af0425b",
+            "FORWARD_RETURNED": "2cdf7acf2a092f76bd7caf5feb3cc1dead3d6dc4f615fb8e2854a8d44f0ac194",
+            "FORWARD_STARTED": "5f203a63dec401cbf4336986b7169c6a02cf65f5a4de14346205c8728c4b2c31",
+            "STARTED": "4f9168d39b2c4ba9c6f0f2d6041b7a767db3bcf7ef8795c3d7003b54f5476147"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "f71a0c5e6ad7328902b6e41e32ee8f22b61115a47695a38c7d7502cc414e5faf",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "f71a0c5e6ad7328902b6e41e32ee8f22b61115a47695a38c7d7502cc414e5faf",
+            "FORWARD_RETURNED": "dc3100ff6edb55afa653e86b0f4de4f9efeb18be8b95c85470fad37691157c4e",
+            "FORWARD_STARTED": "886b81b7d679daddbec86dd17810f4e144dbf4bcfa4a68e153cb003151bb1dde",
+            "STARTED": "e4dd7817159af4732f2b65bad0552cb51833b50d595a83011b3cdf80a223d724"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "89bab5f335268b7e01bc4c3111c55ae8e754670c2574fde9309c5120ea1a545d",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "580b3097997373d4ea10d7fa5cf65b7f7965b739dfca0868dfa19ede7e2850eb"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": true,
+        "whisper_parakeet": false
+      },
+      "candidate": "VOSEN",
+      "four_observers_complete": true,
+      "id": "clip-f3f56140bc5ec5ebc1f5",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "883614d7e94fc3c937e6f54fdad3685d7039b255986d58fa2599c1cd181edb6b",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "883614d7e94fc3c937e6f54fdad3685d7039b255986d58fa2599c1cd181edb6b",
+            "FORWARD_RETURNED": "4c6cfd19af6fe4eafa0ca9bff1e8792379f902e378326aa5f53707a5e704695f",
+            "FORWARD_STARTED": "cd1febbe6fdc47ebc978bd13e30b9ce34f393996230c6aa0771199557a193b8b",
+            "STARTED": "99678fa091e4817e158aa5f29d7195c5713b26d027b607839dadd0b659215cac"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "2cb2f052c9889291cabad0225da07d1351a71539aae6cd413d9b916658bd5c91",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "2cb2f052c9889291cabad0225da07d1351a71539aae6cd413d9b916658bd5c91",
+            "FORWARD_RETURNED": "44769fb240d5dd06b48ef9c7864032e92ab54450c54711e15204abc669be39fb",
+            "FORWARD_STARTED": "d266a2b4971e4921d4d3291d20d3fde4e5a3636ce219d26461319b9b45561885",
+            "STARTED": "b8c3d6e950e7b0d24e565de16f32a056207bd0aac3e1b07f672c461669356c3b"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "09b301629bc107b1224b1b0e936d70de9b61fc42f03dea9dd182a8e9cd738185",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "09b301629bc107b1224b1b0e936d70de9b61fc42f03dea9dd182a8e9cd738185",
+            "FORWARD_RETURNED": "b5fe45f87fe9ae8153aadcaec0acfa4161cd4dbc97efedb5fc35b35302a1419a",
+            "FORWARD_STARTED": "8ccde3db8028e6fd30b822977a4bc3414f0c6d8033c11c76e2b973bdcf992e86",
+            "STARTED": "26c8e2922b68d260d6b18095702b4e781530b2ba45d6f4986fd06fcc793ddfec"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "a4347b45fed7014bec2480e6d10a700aa6dc262161dc3e3ecba1f2f6c29c5354",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "a4347b45fed7014bec2480e6d10a700aa6dc262161dc3e3ecba1f2f6c29c5354",
+            "FORWARD_RETURNED": "c121595a3dc3287b7204a1e41e311f9a74de0879be0f7f131f515e12c19615b3",
+            "FORWARD_STARTED": "0fdc861371a92eaa2d1bdb43bcfc55ba5e74fe96915b270309a21afbdf447b5d",
+            "STARTED": "6422982a7e7a19f41ce1376c25c8b1d71ea61610df9c2371f6bc20d1f7273682"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "59ba4665e141fbefec1d0fa007e0b028fd448dad28112ecfc5377a83c61512ca",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "5512200f59436907f9b06d73befd9315ce709386bd58805eea7a0aa2a450c8f9"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": true,
+        "whisper_parakeet": false
+      },
+      "candidate": "VOSEN",
+      "four_observers_complete": true,
+      "id": "clip-680a50a3f72ca893f3c1",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "a0a4fe1a14251504132107ba735a3d480601bac0ccbc2482733eedeaecfc8216",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "a0a4fe1a14251504132107ba735a3d480601bac0ccbc2482733eedeaecfc8216",
+            "FORWARD_RETURNED": "e5d3f33b8dcc52fc6570a79b0d2427d48b8db42b3bc7b86fd76f18303c4f80b0",
+            "FORWARD_STARTED": "9fd0356e6b0c518479732d83fdd1e9dd6d9a0b80d58834f8f9308e26a0f99b9c",
+            "STARTED": "7f7ece42d827497d11ef08a89c07437875ad1030531b02fc0c264d99ba132182"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "293bce901e036716f800ddcceede3cdf2f77a5e2c0869db161892aa08d4c5991",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "293bce901e036716f800ddcceede3cdf2f77a5e2c0869db161892aa08d4c5991",
+            "FORWARD_RETURNED": "ff5b8715242465dc36d5a52e17b55ff56b90c7adf30c17be0e40a6d27577230c",
+            "FORWARD_STARTED": "c6781ad10a1d288c8d88b408eb1a92ab6ff355e6ec4dbdeed7fa1274a1caad54",
+            "STARTED": "cf8328e09e23e89f4607f0b624dd64f968ad72b5da2f270c732b23ac53149456"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "7d796a492b66908fe3a0e2d175e25a9950b153f2f3c2fbfabfe678760eb8ddef",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "7d796a492b66908fe3a0e2d175e25a9950b153f2f3c2fbfabfe678760eb8ddef",
+            "FORWARD_RETURNED": "7a4a64d630ebe5791226f56f7a38c339e5ed4642fc0fb71e327158de27f389fc",
+            "FORWARD_STARTED": "7a6e3eb5ca6a34777e610512c0fbe5fd8a64828f8a89239f43b27b9718b59c4a",
+            "STARTED": "028ccf3f2914da358cbe966ab6a9358ffffc2389756010ae83f5acf4afb21766"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "143295662d6d8ee1177985862f8d3eac7df450dd122c13313acf29496b50962a",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "143295662d6d8ee1177985862f8d3eac7df450dd122c13313acf29496b50962a",
+            "FORWARD_RETURNED": "19f7a374a33f1f5f2e3e4e13c7ed0f440dec5aeaaa92c3870e0283be6fe84f4a",
+            "FORWARD_STARTED": "a6e98cbd040254dd40c3273d9697fbe9eadc7ac2db0c9e03c039e19a89d7a1d7",
+            "STARTED": "5fb6e93be27de0b728edea354dc9886d9930c260d42eec746db82e75b2d0c8dd"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "4628cd19d20b286f56081b816aa4f12f40690882f6a6e7e899a7a93acd42a5e1",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "9cc933ab2868a5d76ba124330e44127dcdb1eee26230f02fad335a2e291842a4"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": true,
+        "whisper_parakeet": false
+      },
+      "candidate": "MERO",
+      "four_observers_complete": true,
+      "id": "clip-f4d24064ae69ac72292e",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "0bab557d0633b6a57adac43f102160a714d34155f0d3070a87e2392ba39049c9",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "0bab557d0633b6a57adac43f102160a714d34155f0d3070a87e2392ba39049c9",
+            "FORWARD_RETURNED": "55e23e065e38d8d20d375aaad8118878d0dbecdfd0bc17c12968b6ea4695bde9",
+            "FORWARD_STARTED": "419144235a8746a2d0daa1c780c9120bad50395c9331769b3d3015e360ff5a31",
+            "STARTED": "79cbca06c770574a52bda12e6895205d9f86b12c5f01dfd442d52cb0ae220d65"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "b981a82748ee086897645b8ad5ce58a15f389579ee047ac2d57cb1e586557d9e",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "b981a82748ee086897645b8ad5ce58a15f389579ee047ac2d57cb1e586557d9e",
+            "FORWARD_RETURNED": "d522a5622cfa3d76fa31997cb7fdbc32a781a4596662b8f877d2482c60aba414",
+            "FORWARD_STARTED": "25259571147d8f24738724055346237b3a87e31069ef013407f3d3217a4067bc",
+            "STARTED": "1fba3ec72483c30cb7564fb62157d20604c957ae3534c7108211f2473a65adc5"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "8ccf583253d4e411d510031e10da28a72ea63f0e9acf23c7a5c7b845d15254ee",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "8ccf583253d4e411d510031e10da28a72ea63f0e9acf23c7a5c7b845d15254ee",
+            "FORWARD_RETURNED": "37e81def3cf786a235168bc06842ed262998f4d427c0cf3b814a490b5ba0e901",
+            "FORWARD_STARTED": "fd36e1f4f4db176965c0874957c4d71f16a5b7ae4a7c0ee4e4a73a7741e6b649",
+            "STARTED": "4daa0313b42b6020a93ceac07e29f21e619e18141f22df310a93247fe2514330"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "8cc3a51cbeb5d0d73055a0d24574b994e399ff618f6ac7070d0c17054fcd03f1",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "8cc3a51cbeb5d0d73055a0d24574b994e399ff618f6ac7070d0c17054fcd03f1",
+            "FORWARD_RETURNED": "6e6eeaea22df86611ff4b99717643d74723749b699471bf1a55bafe81ec8a029",
+            "FORWARD_STARTED": "70515a48f53cd5329773c7669a9a5ca1c93d5aa83cd7d3d26f31e90e72fbdc2a",
+            "STARTED": "c1b9fe8a001f9d38c1a188bb1c1710f7c76aa53e636bbad96ecb89461562251e"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "34b1a1aca24baf6bd73b7b64431a35d96605531ac218a5362a5a83d3397d74a6",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "62aa8e4928d13d097bbe75cf1b363b4bed959b3d611caa355043c4cc5c0d73cb"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": true,
+        "qwen_whisper": true,
+        "whisper_parakeet": true
+      },
+      "candidate": "MERO",
+      "four_observers_complete": true,
+      "id": "clip-6301fafa12fd810dc45c",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "6886b1dc4c3f4b09e1388f59b5a830608244f992aebf1460c9d0e7f8dccafe45",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "6886b1dc4c3f4b09e1388f59b5a830608244f992aebf1460c9d0e7f8dccafe45",
+            "FORWARD_RETURNED": "4ba347d7cd0450a71affc5e477c9a9fdd7fe26cee734f990835418e82b7b0ee7",
+            "FORWARD_STARTED": "ef9684e1a215517efd9740a97732eb2a259e935d1e28d64cad1d20778fe07cba",
+            "STARTED": "1fb750814a721aae9e662b0d641f93c14dbcab36a9c3117f30b36b638498b1f3"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "3276b61877bb819ad14c29f98ca2b42e9d630e5098fd65e1828f0e564e6db4ed",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "3276b61877bb819ad14c29f98ca2b42e9d630e5098fd65e1828f0e564e6db4ed",
+            "FORWARD_RETURNED": "d57326cd8611350a8026b2d98b61983c2f93234dc3f63213e81d20b2d8ffa7bf",
+            "FORWARD_STARTED": "cdc3998183e03f1f93538f4969bdb7f8ef13e0128052cdd2292046f7a0df0b20",
+            "STARTED": "218cd4a91275a635a965509ec8b4f90fad3739e8a188659b180408741d7cb28b"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "d92341bdcbba907557cc32afb26d3567d66e3423b5c08c8a9fa9305b6ba97219",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "d92341bdcbba907557cc32afb26d3567d66e3423b5c08c8a9fa9305b6ba97219",
+            "FORWARD_RETURNED": "21d35db02a154f0177b49b2cf269c5b80eac31b12ae3f45d2e417e85465a8e1b",
+            "FORWARD_STARTED": "f405aea7184209c262c520a575d84f14a339fbe2d1c233d869e2117d21ab64d7",
+            "STARTED": "e49e6cbac95ac442e023a908d791f90aabdcc12248077f53fdc8adb7d72b014e"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "65f614b8c1c81286133ec2c33f606bf2c31a4913b64b4da0e7d0aa234fd374f8",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "65f614b8c1c81286133ec2c33f606bf2c31a4913b64b4da0e7d0aa234fd374f8",
+            "FORWARD_RETURNED": "c65a647f5175840b48ce934ab12f55b9d39bf2c23cb3b9e014e19738549eff46",
+            "FORWARD_STARTED": "2c6ba6e0d83b11e28e8659f2a924def18bff64999a131e70d68474b761bba799",
+            "STARTED": "a5b79a125a85edd6fb36bcf49f02ff39de961fde4fd4d8c749cc026df807c9c1"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "1e081d7e3d0e904b52d84d7ebb48a3e21ef0259b7bc6b86a0d3fb378680595a3",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "f8ac96430c4c00cbfb755240ef892be70ed0f93bce4c7bb0a1336fd55ef3928b"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": true,
+        "qwen_whisper": true,
+        "whisper_parakeet": true
+      },
+      "candidate": "MERO",
+      "four_observers_complete": true,
+      "id": "clip-87d1b664e4a604179b01",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "cdb2fa9564ac427d9a2dde9a409270b64f2930fd82efda134739b05e8cc0069f",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "cdb2fa9564ac427d9a2dde9a409270b64f2930fd82efda134739b05e8cc0069f",
+            "FORWARD_RETURNED": "a6d2c4ecc00fbaa75f164d19538698a93f6ee855a30e0a1bf126b68701908e97",
+            "FORWARD_STARTED": "ac56cdffa589aad2167033fc2fc50d1b72b7db5bfe2b76bf83479529ca3d6914",
+            "STARTED": "420fc55c8c89727259bd11706ecd0683c3c2e36714bd7802ea1dc82d339d9589"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "32b8b6bd183443de0b248468bf69883aac89f198ad7a4a28ec43ad11ab224674",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "32b8b6bd183443de0b248468bf69883aac89f198ad7a4a28ec43ad11ab224674",
+            "FORWARD_RETURNED": "2d5dc12523593b57f063460ebee29a6cdb82c65029288a0aa7472b159aaf6004",
+            "FORWARD_STARTED": "9ba0af4561cdb18616be2a896ac3fe9342bb306462cbd757ec3e07b855b85116",
+            "STARTED": "a8f3de6b32e4239cbb7036b7291b82b69578673b422c9ac1094ad56aa73545ae"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "2b2823630fa30bc6900182b6eb4a7776b0e92a2e6dd2ade8e9be6b99055338d1",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "2b2823630fa30bc6900182b6eb4a7776b0e92a2e6dd2ade8e9be6b99055338d1",
+            "FORWARD_RETURNED": "ee2817e94960dfc2597c72469ae4785822f86edad31566425001864222ba0f0b",
+            "FORWARD_STARTED": "8c7f41d60305e7502a12cca3ea962e4ac9e0ab311a494eaced8057dc3bb4bef0",
+            "STARTED": "590b37b84a6394b5904eb743a944113b4f1ace42cd06bba7e296105a0c09d68e"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "fe79f34f88774b512879f39c10194b30eac60491005a0ecd98e4092849555932",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "fe79f34f88774b512879f39c10194b30eac60491005a0ecd98e4092849555932",
+            "FORWARD_RETURNED": "daf08ae455e55bf3c0e9dd6932492ba123182ad7a84bba3ffc62b83b03db4503",
+            "FORWARD_STARTED": "9e85d70d12cd1ece4dd1f6631885ee053797622e20753ad477be38733d436f67",
+            "STARTED": "2d6dedf5b9468397cc338c6958ea2cc09c4c71527d4881349c11501e4d2949bd"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "8ee86b93616265a7686ae50ed93017650107e605d6df45f69a4f9288886a42c5",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "4270a037e827dc33c835147fbe413af8eecb885a68c9516d3632d99478b4d3b9"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": true,
+        "whisper_parakeet": false
+      },
+      "candidate": "VOSEN",
+      "four_observers_complete": true,
+      "id": "clip-f81525e827c0dd35fef7",
+      "independent_phoneme_support": true,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "94669c186cc163d7114b846a48e617451767e113b372913f877596aa75ccede2",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "94669c186cc163d7114b846a48e617451767e113b372913f877596aa75ccede2",
+            "FORWARD_RETURNED": "2350730c46c3abcec02fff20d3a1ee0ab9e8332be9a87e1f3e9848381222ad67",
+            "FORWARD_STARTED": "88d76e1467499c6c8ad7cd5fbba23ea5cf845ddd9fdce6edb0bd789400a70862",
+            "STARTED": "96aa3645650f26e99c13ead0289a9a4b4a32fee50de201944a25989efd937733"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "eaae24fd58d71dda9bb9489b48da226cdebc81a333baf23e583eb944bc44d96d",
+          "exact_ipa_support": true,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "eaae24fd58d71dda9bb9489b48da226cdebc81a333baf23e583eb944bc44d96d",
+            "FORWARD_RETURNED": "0ef243452881c69d2167bd6e8a76ba58ff197e927f1dc05b1277719558903d33",
+            "FORWARD_STARTED": "1fb172c1dcd39ec70afa41fc813621b3fe7cbd3e3666ee5cf7d028ceb742b289",
+            "STARTED": "c8423c98e9ae2307aa9d1bc959e8a2b2ed6a90e200418cf2f1a92ec03583039b"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "459d2345847a5488b6c1b24cac10625b0c1a5f626ea71c65246fc276b0e881e2",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "459d2345847a5488b6c1b24cac10625b0c1a5f626ea71c65246fc276b0e881e2",
+            "FORWARD_RETURNED": "63c9e473132c8e5dd957e36fb904b67511a816e50da162ce9d974f269138991c",
+            "FORWARD_STARTED": "ba01f937205b21c1fc8a35373be2ffb1de8fcf2753eb22b8c14e20df6c809ad1",
+            "STARTED": "32cac5c2752d0e75e56e9a816c12bb693c1f840bfc27907886e745228942cf9e"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "d3f004c1add55a9151fb1631d7b6966e8b726293e4b7b5bf59691b55580d3246",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "d3f004c1add55a9151fb1631d7b6966e8b726293e4b7b5bf59691b55580d3246",
+            "FORWARD_RETURNED": "794b9afffa877c9f6ce3ceb4a9642812c57dfbe29a3394b12ee9821e0df1d3e7",
+            "FORWARD_STARTED": "1fffacda3c7801889e40f0d1f4de75df489ac14b953556d02f9085b5399a04be",
+            "STARTED": "fba558c0e95c7fea2fab6324cdb479fc355611d6df923aaf2c5eb0d6c811748c"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "2347147edb6f8e4603970c077b8c4d19e6e9fbfc4a002dda0d64e7abc28ce123",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "520eb75ec0c45a5f1581f69a31623c6e2ee5ff52c8ed526598712764d1ea8409"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": true,
+        "whisper_parakeet": false
+      },
+      "candidate": "VOSEN",
+      "four_observers_complete": true,
+      "id": "clip-058d1f426affbc3811d8",
+      "independent_phoneme_support": true,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "36cec7537b5cbb54bcc070be7fbbd68a3182fe1c3a07f43d2902130576f8bae1",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "36cec7537b5cbb54bcc070be7fbbd68a3182fe1c3a07f43d2902130576f8bae1",
+            "FORWARD_RETURNED": "e751eed2b85b9dbab162fa66fc584a260f603e3cd458e147aa3c90cb449b807a",
+            "FORWARD_STARTED": "4aa2cafe24845e98a31a89d0a5d060b65597ea253c80a74746a645bd0a586b72",
+            "STARTED": "ba163da516b89e13fdd9b3bf5ff3077297c4482bb1a5de2332e559b5941a680f"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "1fc59962e446b546ed89635d9f39053c8a47e08a695e0ab9bf5ed434e643a867",
+          "exact_ipa_support": true,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "1fc59962e446b546ed89635d9f39053c8a47e08a695e0ab9bf5ed434e643a867",
+            "FORWARD_RETURNED": "aef0bba56847a3b17464363e53b3798a5db14929f77ba11d32da5f503db6f866",
+            "FORWARD_STARTED": "ac1d6732f15e28edbcca7d1307ad85fa869cbe817580bd9cd141b2e43851e6bd",
+            "STARTED": "ac90b9a207c42e48e7745816975d16da1131bc6d03478ba0172867415554ebb4"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "3f084d6fc7ad4e89dccd631c457d052cdf6238ebc773c091a9af065e442377eb",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "3f084d6fc7ad4e89dccd631c457d052cdf6238ebc773c091a9af065e442377eb",
+            "FORWARD_RETURNED": "345a76b197c1c0261f05825232213ab7be911e275a9c4e939861c6999f6bb2e3",
+            "FORWARD_STARTED": "ce12ac2d7f0f45df120aa91d0d1c77b6eb7f0527f1dffd06893f947d9c807ff0",
+            "STARTED": "5cf6456fed5113c21f16593130e01e37db8ea5a65cc30208d34ce0a63937b026"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "dff6d9488baac5a523393200626f2b7d7aa771a123d16f51c2432325aa8e5dac",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "dff6d9488baac5a523393200626f2b7d7aa771a123d16f51c2432325aa8e5dac",
+            "FORWARD_RETURNED": "1227de246e0f75a008c94987e28fb9fdfc8587022e738187be8776ee39c99bca",
+            "FORWARD_STARTED": "a5e65daa0d1e4e9645350eba2a1330bcb0bcf0db2121d68d524088bef53fcee5",
+            "STARTED": "47b14201ff80df15b587fe3840832bdb19c8874bee31adae0cca881a8e2db741"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "8376ea272cc2e81c51c79260eaa427b2d3f726dbb9b9861abc925faa585be5fe",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "5fac960783472106f007e259037d22f2b64f359a14b0527d9887d936b61f0435"
+    },
+    {
+      "asr_pairwise_agreement": {
+        "qwen_parakeet": false,
+        "qwen_whisper": true,
+        "whisper_parakeet": false
+      },
+      "candidate": "VOSEN",
+      "four_observers_complete": true,
+      "id": "clip-6756af22ebee5877ea9f",
+      "independent_phoneme_support": false,
+      "observers": {
+        "parakeet": {
+          "capture_sha256": "79ed5a533af88a2f328cae44a0ed47aaf88e4b27ba8f645455f7d4baa0070e4c",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "79ed5a533af88a2f328cae44a0ed47aaf88e4b27ba8f645455f7d4baa0070e4c",
+            "FORWARD_RETURNED": "1d13c806aa30fc5f9499be57742d77af913040debb1b95a741d3fedbaad5291b",
+            "FORWARD_STARTED": "bc6e9f5bb7ab12174e5c04a1bb170368295a01e37ab27b7f279c508d97ca3b4e",
+            "STARTED": "60c89229db610754eb1294e7873dcb6c01325273b90a55d3c0a74e45f74d93da"
+          },
+          "status": "success"
+        },
+        "phoneme": {
+          "capture_sha256": "c2c5eb813b7f1e70f22f139de5096848851efb2149f1614cd9b095dc137da880",
+          "exact_ipa_support": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_support": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "c2c5eb813b7f1e70f22f139de5096848851efb2149f1614cd9b095dc137da880",
+            "FORWARD_RETURNED": "f7e306a01516497215c29d32cf34d70c3ed2a7b398341e23d88d89b84e41e5d0",
+            "FORWARD_STARTED": "f359d5ae2b8bd2e5df6eaa6c740066dcf48d69e0983c9b544379dde498eb8866",
+            "STARTED": "2b10a197af37e00471fbef4d95ebf52b3c2d5fdf0ba380cae553489d7159804f"
+          },
+          "status": "success"
+        },
+        "qwen": {
+          "capture_sha256": "bad829471c0f2cc52f15c7fa08571787089b3d79121bff3c6377dc433dedcb09",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "bad829471c0f2cc52f15c7fa08571787089b3d79121bff3c6377dc433dedcb09",
+            "FORWARD_RETURNED": "a729c89fdf71ffbc85bfe13ce122cdd86103de192e8d69fe30516f2e8a402313",
+            "FORWARD_STARTED": "2f07d94de64692efe8ce87ccf64f87edac146b7ca326807c7b18d2b7bea087d6",
+            "STARTED": "91266073208be811b120303172999635c4f145638c19901673aa6aaf617f79aa"
+          },
+          "status": "success"
+        },
+        "whisper": {
+          "capture_sha256": "e68b4bcd98e8ca4f8f7af2b00a6b5d030377a5f61272f26c2ed36412538e76af",
+          "exact_text_match": false,
+          "forward_attempts": 1,
+          "forward_attempts_lower_bound": 1,
+          "input_started": true,
+          "native_return_observed": true,
+          "other_candidate_match": false,
+          "stage_receipt_sha256": {
+            "CAPTURE": "e68b4bcd98e8ca4f8f7af2b00a6b5d030377a5f61272f26c2ed36412538e76af",
+            "FORWARD_RETURNED": "9c312230d10924183a2bf2e1b1728a158acb7707aba6935b661eb83d145e54ab",
+            "FORWARD_STARTED": "ff271dafc590e972b7d9bbab98de978d970aa3022336adba628f264d5dd77ad0",
+            "STARTED": "b02b4a5e902aff4ea0b47ea727faff5f63d270e872f589e5060d850dd13f0bfd"
+          },
+          "status": "success"
+        }
+      },
+      "pcm_sha256": "16d7ad8cd14fe26cabba808064065524aecfdf6125576fe5c468fc1ef22aa622",
+      "source_audio_quality_pass": true,
+      "source_group_sha256": "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8",
+      "three_asr_exact_agreement": false,
+      "wav_sha256": "d2bc71e577ebcd050c3a4aefce37d56f939c3f085095998b3731362f67a4373c"
+    }
+  ],
+  "schema": "english-voxcpm-v7-public-aggregate-v2",
+  "source_artifacts": {
+    "blind": {
+      "bytes": 642058,
+      "id": 15294824534,
+      "name": "voxcpm-v7-blind-source-46224271719",
+      "sha256": "5386418d2a15aeff215d89e14bfe462aa70d2e36baf8057f2f7ab8ca68bc5df5"
+    },
+    "full": {
+      "bytes": 1049302,
+      "id": 15295008777,
+      "name": "voxcpm-v7-source-46224271719",
+      "sha256": "1e3b5832c357215fe6571809fb90cf34d38b2c8ea21b2f13448689809afc0d17"
+    }
+  },
+  "source_evidence": {
+    "blind_manifest_sha256": "5861dafc29d56e428922a917caf3c3ed8f9872e6fde5ba06527c813d16603eb8",
+    "blind_seal_sha256": "b3943b72c08733b70e122247d505dc06420e76e7c28cf7622e86667a234a587c",
+    "blind_seal_verified": true,
+    "blind_source_status": "PASS",
+    "counters_recomputed_from_raw_receipts": true,
+    "evaluation_consistency": "PASS",
+    "evaluation_report_present": true,
+    "source_manifest_sha256": "5216ba7dd24fd7251c0babca6c94617f5ece050aeb4295fed4068eea52b86ba4",
+    "source_row_count": 12,
+    "source_status": "PASS"
+  },
+  "source_generator_sha256": "b26bdb9d0417107cb2c30533b1ae38bf4d825a8433c5b2d51edb08c3b7c74750",
+  "source_group_summary": {
+    "3ff897030bcfa001362e33128cc4a8f5bbffb954dd66e560bc1ae8d594d4d1a8": {
+      "denominator": 6,
+      "four_observers_complete": 6,
+      "independent_phoneme_support": 2,
+      "source_audio_quality_pass": 6,
+      "three_asr_exact_agreement": 0
+    },
+    "d916d764caa97166fceb93bd0b72bcd6c64a5f5bf2d9ac8a0b5db7fb5e2dcd43": {
+      "denominator": 6,
+      "four_observers_complete": 6,
+      "independent_phoneme_support": 0,
+      "source_audio_quality_pass": 6,
+      "three_asr_exact_agreement": 0
+    }
+  },
+  "status": "FOUR_OBSERVER_COLLECTION_COMPLETE",
+  "training_allowed": false
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "voxcpm-v7-privacy-verification-v1",
+  "run_id": 46577598642,
+  "contract_job_id": 142404333308,
+  "canary_categories": [
+    "RAW_TRANSCRIPT",
+    "NORMALIZED_TRANSCRIPT",
+    "TARGET_TEXT",
+    "IPA",
+    "PHONE_TOKENS",
+    "PRIVATE_ERROR_TEXT"
+  ],
+  "canary_category_count": 6,
+  "modes": [
+    "normal",
+    "-O",
+    "-OO"
+  ],
+  "test_methods_pass_count": {
+    "test_public_projection_excludes_all_text_and_error_canaries": 3,
+    "test_public_artifact_contains_exactly_two_allowlisted_files": 3,
+    "test_final_directory_verifier_rejects_extra_files_and_nested_private_fields": 3,
+    "test_initialization_diagnostic_is_only_class_and_exact_private_error_hash": 3
+  },
+  "public_test_suite": {
+    "tests_per_mode": 15,
+    "modes": 3,
+    "passed": 45
+  },
+  "full_no_model_matrix": {
+    "tests_per_mode": 50,
+    "modes": 3,
+    "passed": 150
+  },
+  "public_artifact_id": 15454036090,
+  "allowlist": [
+    "aggregate-status.json",
+    "artifact-index.json"
+  ],
+  "directory_verifier": "PASS",
+  "independent_public_reader": "PASS",
+  "public_files_count": 2,
+  "current_public_privacy_verification": "PASS",
+  "prior_artifact_exposure": "FIVE_OLD_ARTIFACTS_DELETED_SEE_CLEANUP_AUDIT",
+  "prior_data_boundary": "NOT_ACCEPTED_SEE_LEGACY_CI_INCIDENT",
+  "process_label_isolation": "NOT_ACCEPTED_SEE_BLINDNESS_SCOPE_AUDIT",
+  "private_captures_persisted_publicly": false,
+  "note": "Canary and schema pass do not erase prior exposure or data-boundary violations."
+}

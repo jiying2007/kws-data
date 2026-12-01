@@ -1,0 +1,123 @@
+{
+  "schema": "voxcpm-blindness-scope-audit-v1",
+  "review_kind": "STATIC_SOURCE_AND_WORKFLOW_REVIEW",
+  "actions_run_id": 46577598642,
+  "reviewed_head_sha": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+  "sources": [
+    {
+      "path": "automation/english_voxcpm_v7_observe.py",
+      "sha256": "5e5d380f3610af29d83004e0aa6234c468750dbbf2e201a70f989289bbdfb957"
+    },
+    {
+      "path": "automation/voxcpm_observer_recovery.py",
+      "sha256": "65f4be177af94994bd3b361ff4178f69db54637b37ba4d944fa9f7b8cddcebb3"
+    },
+    {
+      "path": "automation/english_voxcpm_v7_generate.py",
+      "sha256": "b26bdb9d0417107cb2c30533b1ae38bf4d825a8433c5b2d51edb08c3b7c74750"
+    },
+    {
+      "path": ".github/workflows/assets.yml",
+      "sha256": "46e83f6544219de5d2ac77fac564c84a22e02f860cfa21eef79da8a4b4848113"
+    },
+    {
+      "path": "automation/english_kokoro_context32_mask_observe.py",
+      "sha256": "3f184bdeb7536f260b2d4e3ee77476d95590d05007ae251bcb93c51ce2be01af"
+    }
+  ],
+  "phase_a_module_constant_presence": {
+    "generation_module_imported": true,
+    "target_text_source_constants_in_process_after_import": true,
+    "candidate_source_constants_in_process_after_import": true,
+    "pronunciation_source_constants_in_process_after_import": true,
+    "shared_source_bytes_also_read_for_integrity_hash": true,
+    "finding_basis": "PYTHON_MODULE_IMPORT_AND_SOURCE_CALL_GRAPH",
+    "process_memory_dump_performed": false
+  },
+  "model_call_interfaces": {
+    "qwen": {
+      "parameter_names": [
+        "audio",
+        "language",
+        "context",
+        "return_time_stamps"
+      ],
+      "empty_parameter_values": {
+        "context": ""
+      },
+      "reference_label_parameters_supplied": false
+    },
+    "whisper": {
+      "parameter_names": [
+        "mel",
+        "options"
+      ],
+      "decode_parameter_names": [
+        "language",
+        "task",
+        "fp16",
+        "prompt",
+        "prefix",
+        "temperature",
+        "without_timestamps",
+        "beam_size",
+        "best_of"
+      ],
+      "empty_parameter_values": {
+        "prompt": null,
+        "prefix": null,
+        "beam_size": null,
+        "best_of": null
+      },
+      "reference_label_parameters_supplied": false
+    },
+    "parakeet": {
+      "argument_names": [
+        "transcribe",
+        "wav_path",
+        "--model",
+        "--device",
+        "--no-warmup"
+      ],
+      "empty_parameter_values": {},
+      "reference_label_parameters_supplied": false
+    },
+    "phoneme": {
+      "parameter_names": [
+        "input_values",
+        "attention_mask"
+      ],
+      "empty_parameter_values": {},
+      "reference_label_parameters_supplied": false
+    }
+  },
+  "full_source_label_file_order": {
+    "phase_a_source": "IMMUTABLE_BLIND_ARTIFACT",
+    "observer_runner_full_label_file_read_path_present": false,
+    "static_workflow_stage_order": [
+      "BLIND_DOWNLOAD_AND_VALIDATE",
+      "FOUR_OBSERVER_SUPERVISOR",
+      "BLIND_SEAL",
+      "FULL_SOURCE_DOWNLOAD",
+      "INDEPENDENT_EVALUATION"
+    ],
+    "full_source_download_requires_seal_success": true,
+    "static_temporal_guard": "PASS",
+    "actual_runtime_seal_and_full_download_order_readback": "NOT_REVIEWED_IN_THIS_STATIC_AUDIT"
+  },
+  "stage_conclusions": {
+    "model_input_and_decoding_reference_label_exclusion": "PASS_STATIC_DATAFLOW",
+    "full_source_label_file_temporal_guard": "PASS_STATIC_WORKFLOW",
+    "phase_a_process_has_no_target_candidate_pronunciation_constants": "FAIL",
+    "strict_blindness_gate": "NOT_ACCEPTED"
+  },
+  "conclusion": "NOT_ACCEPTED",
+  "acceptance_reason": "PHASE_A_IMPORTS_LABEL_BEARING_SOURCE_CONSTANTS; EMPTY_PROMPTS_DO_NOT_ESTABLISH_FULL_PROCESS_LABEL_ISOLATION",
+  "review_actions": {
+    "runner_modified": false,
+    "runs_triggered": 0,
+    "model_forwards": 0,
+    "audio_files_opened": 0,
+    "full_source_label_artifacts_opened": 0
+  }
+}

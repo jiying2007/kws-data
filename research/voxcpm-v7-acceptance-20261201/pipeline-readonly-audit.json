@@ -1,0 +1,132 @@
+{
+  "schema": "kws-v7-pipeline-readonly-audit-v1",
+  "repository": "jiying2007/kws-pipeline",
+  "audit_date": "2026-12-01",
+  "main_sha": "eb0c82309ef96214559d127216a5d053206334ac",
+  "main_url": "https://github.com/jiying2007/kws-pipeline/commit/eb0c82309ef96214559d127216a5d053206334ac",
+  "pr": {
+    "number": 878,
+    "status": "merged",
+    "head": "6c2acb25e516d31867c08fb4f9604a96d4762f8f",
+    "merge": "eb0c82309ef96214559d127216a5d053206334ac",
+    "url": "https://github.com/jiying2007/kws-pipeline/pull/878"
+  },
+  "scope": {
+    "remote_mutations": 0,
+    "model_forwards": 0,
+    "training": 0,
+    "calibration_or_locked_data_opened": false
+  },
+  "current_runtime_state": {
+    "training_enabled": false,
+    "source_status": "WAITING_FOR_VOXCPM_G3_SOURCE",
+    "source_bundle_status": "NOT_BOUND",
+    "source_rows_required": 96,
+    "source_groups": {
+      "train": 6,
+      "development": 2
+    },
+    "pilot_rows": 12,
+    "pilot_is_not_training_corpus": true
+  },
+  "model_pins": [
+    {
+      "observer": "qwen",
+      "family": "qwen3-asr",
+      "weight_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea",
+      "decode_config_sha256": "6ef4ab0c3a329ac618980f42a00ebff601c08a768b8f341256b85ffaffb3bca1"
+    },
+    {
+      "observer": "whisper",
+      "family": "whisper",
+      "weight_sha256": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794",
+      "decode_config_sha256": "439b51d2e7e5f7ce4ade748a87c3d3e6d5b6b66d2acaec893bfc3bf673af04a7"
+    },
+    {
+      "observer": "parakeet",
+      "family": "parakeet-tdt",
+      "weight_sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+      "decode_config_sha256": "c83bcf97f4c3f718264df1ecac8f013a276bdf7024f3ed39b255f85ad4bb9b6d"
+    },
+    {
+      "observer": "phoneme",
+      "family": "wav2vec2-xlsr",
+      "weight_sha256": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
+      "decode_config_sha256": "2b37c89e02afc6b44b8109a9ae38303eca75411564f53b3d61d86985de5af441"
+    }
+  ],
+  "reusable": [
+    {
+      "path": "training/english_kws_dual_track_v7_silver.py",
+      "capability": "Original PCM/WAV byte identity, canonical capture hash, row/PCM/WAV/sample count binding, model weight/decode identity, target_conditioned=false and complete input/output checks, missing/failed observation yields UNKNOWN.",
+      "limits": "Designed for 96-row TRAIN/DEV admission. Allows 2-of-3 ASR weak tier; not equivalent to exact three-ASR pilot acceptance. Fixed pins lack explicit model revision/runtime/Python identity. No durable forward state-machine ledger."
+    },
+    {
+      "path": "automation/english_kws_dual_track_v7_admit.py",
+      "capability": "Immutable FILES inventory and input byte length/hash checks; candidate-specific TRAIN/DEV-only snapshots.",
+      "limits": "Writes detailed candidate manifests, which must not be uploaded as this request's public evidence; not a privacy-safe pilot projection. Expects CORPUS_MANIFEST/MACHINE_EVIDENCE/EXECUTION_PLAN training schemas."
+    },
+    {
+      "path": "configs/research/english-kws-dual-track-v7-training-plan.json",
+      "capability": "Training disabled; promotion and product claims false; calibration/locked unavailable; source unbound.",
+      "limits": "96-row future corpus requirements must not be relaxed to 12-row pilot."
+    }
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/english-kws-v7-admission.yml",
+      "event": "pull_request to main on selected paths",
+      "job": "source-only",
+      "python": "3.12",
+      "mode": "-I -S -B and -O/-OO",
+      "real_inference": false,
+      "note": "-S is appropriate for stdlib-only fixtures here; not a justification to invoke installed model runtimes with -S."
+    }
+  ],
+  "ci": {
+    "main_push_run": 46161489853,
+    "conclusion": "success",
+    "url": "https://github.com/jiying2007/kws-pipeline/actions/runs/46161489853",
+    "scheduled_unrelated_failed_runs": [
+      46204492481,
+      46331250307
+    ],
+    "note": "Source/CI success provides no pilot forward evidence."
+  },
+  "minimum_required_changes": [
+    "No kws-pipeline execution or training-enable change is required for the user's 12-row VoxCPM observer acceptance.",
+    "Implement/reuse the pilot-specific observer runner, model/runtime revision lock, durable actual-forward ledger, readback and strict public projection in kws-data recovery.",
+    "Use pipeline's existing immutable-byte and capture identity patterns as reference without duplicating the 96-row admission pipeline or weakening it.",
+    "After real acceptance, optionally attach one verified evidence reference to an existing pipeline issue or final report; do not create a cosmetic extra PR."
+  ],
+  "gaps_requiring_data_side_evidence": [
+    "Actual 48 forward lifecycle receipts",
+    "Per-model pinned revision and installed runtime/Python identity",
+    "Sealed phase-A completion before any phase-B label read",
+    "Independent ledger recount of attempted/returned/captured calls",
+    "Allowlist public artifact and canary",
+    "Machine-quality/naturalness/rights/product judgments separated"
+  ],
+  "evidence_paths": [
+    {
+      "path": "training/english_kws_dual_track_v7_silver.py",
+      "url": "https://github.com/jiying2007/kws-pipeline/blob/eb0c82309ef96214559d127216a5d053206334ac/training/english_kws_dual_track_v7_silver.py"
+    },
+    {
+      "path": "automation/english_kws_dual_track_v7_admit.py",
+      "url": "https://github.com/jiying2007/kws-pipeline/blob/eb0c82309ef96214559d127216a5d053206334ac/automation/english_kws_dual_track_v7_admit.py"
+    },
+    {
+      "path": "training/english_kws_dual_track_v7_train.py",
+      "url": "https://github.com/jiying2007/kws-pipeline/blob/eb0c82309ef96214559d127216a5d053206334ac/training/english_kws_dual_track_v7_train.py"
+    },
+    {
+      "path": "configs/research/english-kws-dual-track-v7-training-plan.json",
+      "url": "https://github.com/jiying2007/kws-pipeline/blob/eb0c82309ef96214559d127216a5d053206334ac/configs/research/english-kws-dual-track-v7-training-plan.json"
+    },
+    {
+      "path": ".github/workflows/english-kws-v7-admission.yml",
+      "url": "https://github.com/jiying2007/kws-pipeline/blob/eb0c82309ef96214559d127216a5d053206334ac/.github/workflows/english-kws-v7-admission.yml"
+    }
+  ]
+}

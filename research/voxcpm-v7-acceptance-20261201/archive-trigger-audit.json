@@ -1,0 +1,52 @@
+{
+  "schema": "voxcpm-evidence-archive-trigger-audit-v1",
+  "review_kind": "READ_ONLY_WORKFLOW_TRIGGER_REACHABILITY",
+  "repository": "jiying2007/kws-data",
+  "workflow_source_commit": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+  "proposed_action": {
+    "create_branch": "evidence/voxcpm-v7-acceptance-46577598642",
+    "new_commit_parent": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+    "create_pull_request": false,
+    "update_main": false,
+    "changed_path_allowlist": [
+      "research/voxcpm-v7-acceptance-20261201/**",
+      "docs/BRANCH_RETENTION_20261007.json"
+    ],
+    "runtime_workflow_trigger_changes": false
+  },
+  "source_inventory": {
+    "workflow_files": 323,
+    "push_workflows": 308,
+    "create_event_workflows": 0,
+    "workflow_run_subscribers": 1,
+    "workflow_path_and_blob_inventory_sha256": "94b56b7ab4114897eccfc0add17378857a517c3e1d80a67897950876b093a539"
+  },
+  "reachability": {
+    "matching_push_branch_filters": 0,
+    "matching_workflows": [],
+    "matching_create_event_workflows": 0,
+    "real_observer_jobs": 0,
+    "training_jobs": 0,
+    "historical_audio_jobs": 0,
+    "calibration_locked_audio_jobs": 0
+  },
+  "workflow_run_followup": {
+    "could_start_from_this_branch_action": false,
+    "existing_single_subscriber_restricted_to_other_workflow_name_branch_and_exact_historical_run": true
+  },
+  "conclusion": "SAFE_FOR_SPECIFIED_ARCHIVE_BRANCH_CREATION_ONLY",
+  "main_or_pull_request_archive_is_not_covered": true,
+  "assumptions": [
+    "Only the two allowlisted path scopes change",
+    "All workflow bytes remain identical to the reviewed commit",
+    "No pull request is opened and main is not updated",
+    "The new branch name is exactly the reviewed name"
+  ],
+  "review_actions": {
+    "workflow_changes": 0,
+    "runs_triggered": 0,
+    "artifact_downloads": 0,
+    "audio_reads": 0,
+    "model_calls": 0
+  }
+}
