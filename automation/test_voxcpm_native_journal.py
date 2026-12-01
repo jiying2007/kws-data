@@ -114,6 +114,19 @@ class AcquisitionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def test_offline_custody_handoff_matches_release_replay(self):
+        dest = self.root / "handoff"
+        result = j.seal_returned(self.root, self.seal["plan_sha256"], "0" * 64, dest)
+        self.assertEqual(j.parse((dest / "SEALED.json").read_bytes()), self.seal)
+        observed = j.parse((dest / "controls/blind/manifest.json").read_bytes())
+        self.assertEqual({r["id"]: r["pcm_sha256"] for r in observed["rows"]}, self.observed)
+        for row in observed["rows"]:
+            wav = (dest / "controls/blind" / (row["id"] + ".wav")).read_bytes()
+            self.assertEqual((j.sha(wav), j.sha(j.pcm16(wav)[1])), (row["wav_sha256"], row["pcm_sha256"]))
+        self.registration["native_acquisitions"]["voxcpm_targets"]["seal_sha256"] = result["seal_sha256"]
+        (self.root / "SEALED.json").write_bytes((dest / "SEALED.json").read_bytes())
+        self.assertEqual(self.verify()["rows"], 8)
+
     def test_actual_native_operands(self):
         log = next((self.root / "mothers").glob("*/stderr"))
         saved = log.read_bytes()
@@ -164,6 +177,40 @@ class AcquisitionTests(unittest.TestCase):
         save(self.root / "SEALED.json", self.seal)
         with self.assertRaisesRegex(ValueError, "custody"):
             self.verify()
+
+
+class ReleaseBindingTests(unittest.TestCase):
+    def test_authoritative_gate_hash_and_formal_evidence(self):
+        import final_ipa_release as release
+        for role in j.MOTHERS:
+            with self.subTest(role=role), tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "released"
+                observed = {"a" * 32: "b" * 64}
+                binding = {"schema": "voxcpm-native-binding-v1", "batch_id": "fixture", "role": role,
+                           "mothers": j.MOTHERS[role], "rows": j.ROWS[role], "gguf_sha256": "c" * 64,
+                           "plan_sha256": "d" * 64, "seal_sha256": "e" * 64}
+                def emit(argv):
+                    stage = Path(argv[-1])
+                    stage.mkdir()
+                    release.evaluator.write(stage / "FINAL_IPA_EVIDENCE.json", {
+                        "role": role, "batch_id": "fixture",
+                        "rows": [{"id": i, "pcm_sha256": sha} for i, sha in observed.items()]})
+                    if role != "formal96":
+                        release.evaluator.write(stage / "GATE.json", {"passed": False, "evidence_sha256": "old"})
+                    return 2 if role != "formal96" else 0
+                with patch.object(release.evaluator, "main", side_effect=emit):
+                    status = release.release_acquisition([], out, {"role": role}, observed, binding)
+                evidence = release.evaluator.read(out / "FINAL_IPA_EVIDENCE.json")
+                self.assertEqual(evidence["native_acquisition"], binding)
+                if role == "formal96":
+                    self.assertEqual(status, 0)
+                    self.assertFalse((out / "GATE.json").exists())
+                else:
+                    self.assertEqual(status, 2)
+                    gate = release.evaluator.read(out / "GATE.json")
+                    self.assertEqual(gate["native_acquisition"], binding)
+                    self.assertFalse(gate["passed"])
+                    self.assertEqual(gate["evidence_sha256"], release.score.object_hash(evidence))
 
 
 if __name__ == "__main__":

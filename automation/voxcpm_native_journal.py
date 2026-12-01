@@ -253,3 +253,63 @@ def verify_batch(root, design, observed_pcm, registration):
     return {"schema": "voxcpm-native-binding-v1", "role": role, "batch_id": plan["batch_id"],
             "plan_sha256": registered["native_plan_sha256"], "seal_sha256": acquired["seal_sha256"],
             "gguf_sha256": runtime["gguf_sha256"], "mothers": len(mothers), "rows": len(rows)}
+
+
+def seal_returned(root, plan_sha256, source_pin, destination):
+    """Offline handoff from real returned mothers to the anonymous observation worker."""
+    plan = pinned(root / "PLAN.json", plan_sha256)
+    role = plan["role"]
+    need(plan["schema"] == "voxcpm-native-plan-v1" and role in MOTHERS and
+         plan["design_sha256"] == source_pin and HEX.fullmatch(source_pin), "preregistered acquisition role/design")
+    mothers, rows = plan["mothers"], plan["rows"]
+    need(len(mothers) == MOTHERS[role] and len(rows) == ROWS[role]
+         and all(IDENTIFIER.fullmatch(i) for i in (*rows, *mothers))
+         and {r["parent_id"] for r in rows.values()} == set(mothers), "incomplete returned batch")
+    encoder = original_encoder(root / "tokenizer")
+    ffmpeg = shutil.which("ffmpeg")
+    need(ffmpeg, "missing trusted postprocessor")
+    evidence = {"schema": "voxcpm-native-seal-v1", "plan_sha256": plan_sha256, "mothers": {}, "rows": {}}
+    buffers = {}
+    for i, m in mothers.items():
+        digest = m["reference_wav_sha256"]
+        need(HEX.fullmatch(digest), "reference file digest")
+        folder = root / "mothers" / i
+        buffers[i] = regular(folder / "mother.wav")
+        evidence["mothers"][i] = verify_mother(m, plan["runtime"], encoder, regular(root / "references" / (digest + ".wav")),
+                                                regular(folder / "stderr"), buffers[i])
+    manifest = []
+    # Generate the entire anonymous payload in a private temporary tree first.
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        stage = Path(tmp) / "handoff"
+        blind = stage / "controls/blind"
+        blind.mkdir(parents=True, mode=0o700)
+        for i, row in sorted(rows.items()):
+            pcm = postprocess(buffers[row["parent_id"]], row["speed"], row.get("crop_16k"), ffmpeg,
+                              plan["runtime"]["ffmpeg_sha256"])
+            path = blind / (i + ".wav")
+            with wave.open(str(path), "wb") as wav:
+                wav.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+                wav.writeframes(pcm)
+            digest = sha(pcm)
+            evidence["rows"][i] = {"pcm_sha256": digest, "samples": len(pcm) // 2, "active_samples": active_span(pcm)}
+            manifest.append({"id": i, "pcm_sha256": digest, "samples": len(pcm) // 2, "wav_sha256": sha(regular(path))})
+        need(len({r["pcm_sha256"] for r in manifest}) == len(manifest), "duplicate observed PCM")
+        (blind / "manifest.json").write_text(json.dumps({"rows": manifest}, sort_keys=True) + "\n")
+        seal = (json.dumps(evidence, sort_keys=True, indent=2) + "\n").encode()
+        (stage / "SEALED.json").write_bytes(seal)
+        destination.mkdir(mode=0o700)
+        for item in stage.iterdir():
+            item.rename(destination / item.name)
+    return {"seal_sha256": sha(seal), "mothers": len(mothers), "rows": len(rows)}
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=seal_returned.__doc__)
+    parser.add_argument("returned", type=Path, help="private directory with plan, tokenizer, reference and native returns")
+    parser.add_argument("--plan-sha256", required=True, help="independently frozen raw PLAN.json digest")
+    parser.add_argument("--design-sha256", required=True, help="independently frozen raw design digest")
+    parser.add_argument("--output", type=Path, required=True, help="new private directory for SEALED.json and controls/blind")
+    args = parser.parse_args()
+    print(json.dumps(seal_returned(args.returned, args.plan_sha256, args.design_sha256, args.output), sort_keys=True))

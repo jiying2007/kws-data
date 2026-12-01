@@ -308,6 +308,10 @@ def write_report(output, report):
 
 
 def main():
+    if sys.argv[1:2] == ["aligned-ipa"]:
+        import runpy
+        entry = ROOT / "research/aligned-ipa-v2/evaluate.py"
+        raise SystemExit(runpy.run_path(str(entry))["main"](sys.argv[2:]))
     if sys.argv[1:2] == ["final-ipa"]:
         from final_ipa_release import main as evaluate_final
         raise SystemExit(evaluate_final(sys.argv[2:]))
