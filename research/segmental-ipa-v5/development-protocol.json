@@ -1,0 +1,22 @@
+{
+  "schema": "kws-segmental-verification-development-v1",
+  "role": "Prospective development method and selection criteria. Synthetic pronunciation research only.",
+  "scorer": "Time-aligned verification of complete and rival English phone sequences",
+  "authorized_supervision": {
+    "prior_calibration": "Only the 216 historical R1, R2 and R3 scorer calibration items",
+    "prior_development": "18 historically used voices, 3420 deliberately generated clips, independent native XLSR slice 684",
+    "additional_development": "304 reserved Kokoro training utterances and 256 reserved ordinary-word minimal-pair utterances across separate development voices",
+    "unavailable": "All historic blind cohorts, Kokoro A challenge waveforms, observations and rows, all subsequent formal evaluation and the prospective ESPnet challenge"
+  },
+  "model": [
+    "Fit a source-balanced frame phone model to source-native time alignments, using context of the existing 392-dimensional English-normalized XLSR emissions and 16 kHz waveform log-mel spectra. Ordinary minimal-pair clips supply phone supervision only.",
+    "For each of eight full utterance hypotheses, measure probability against other full names and prefix-deleted, tail-deleted and vowel-substituted competitors. The phone dynamic program includes a silence state between phonemes, and also provides actual terminal-state acoustic evidence and timing.",
+    "Fit a second set of localized binary discriminants for m/n, r/m, i/epsilon, v/b, s/z, using only intervals of naturally generated tokens and the registered ordinary-word minimal pairs. Use the full-phrase alignment to locate the same intervals at inference.",
+    "Train a regularized shared candidate-verification layer on source-disjoint predictions from the development engines where practical. Express scores by hypothesis rather than supplying speaker, engine, row id or generator text at inference. Retain the existing exact XLSR whole-phrase versus registered-open comparison, peak and boundary evidence.",
+    "Train and select with the entire outer engine held out, across eSpeak, Flite and the four new Kokoro training styles. Refit the model and all learned coefficients without the held engine. Historical calibration from a training engine may fit finite per-predicted-name rejection cuts. The Kokoro A challenge does not participate in selection."
+  ],
+  "report": "For each held engine, publish the eight planned and correct named counts, wrong-name count, predicted-target false accepts and open controls accepted as names, including all abstentions in the denominator.",
+  "development_selection": "Rank candidate development working points by target false accepts, then by open false accepts, then by worst-engine coverage and correct named accepts, in that order. Retain fixed-grid order for true ties. Compare with unchanged frozen or outer-refitted predecessor results, explicitly identifying any unavailable split.",
+  "prospective_panel": "The single selected model, complete weight set, thresholds, code and working point must be committed before the independent 36-item ESPnet panel is opened. Panel counts and all errors are reported even if adverse.",
+  "formal": "Any formal B study uses fresh, preregistered 72 calibration and 144 blind items, four frozen native observers, renewed exclusion hashes and the original formal acceptance gates."
+}
