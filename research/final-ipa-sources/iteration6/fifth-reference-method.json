@@ -1,0 +1,40 @@
+{
+  "schema": "kws-g1-sixth-paired-fifth-reference-v1",
+  "primary": "The independently registered sixth G1 calibration and blind decision remain the sole qualification endpoint.",
+  "reference": {
+    "scorer_commit": "660f162f684ae7103149b6ddbed74b12c845df60",
+    "scorer_sha256": "1df69cde8e5921c865655b719e16490db43f4622a812c459b38bb56e1ae88a7b",
+    "calibration_commit": "8b68fc52f34cfa3e79ef264e94e5d39d89f2695e",
+    "public_calibration_path": "research/final-ipa-sources/iteration4b/calibration-result.json",
+    "public_calibration_raw_sha256": "79a56287b0bf5e875aa5c005da3ffdfc7fcbf0820189043347277699f0ad87cb",
+    "calibration_lock_raw_sha256": "0960fd2b98878a91129462ac7ba9f696ac5be06796c366dc9d4e2248e6ef36ec",
+    "calibration_lock_canonical_sha256": "5a91fcbce426bfbf5b0a4e9abf368ebfb4d559be7c3cccc779bca14deada4461",
+    "thresholds": {
+      "BOSEN_S": 1.5,
+      "BOSEN_Z": -100,
+      "MEMO": -100,
+      "MERO": -100,
+      "MIRO": -100,
+      "NERO": -4,
+      "VOSEN": -100,
+      "VOZEN": -100
+    },
+    "implementation": "Use unchanged research/segmental-ipa-v5/acoustic.py at scorer_commit including inherited registered dependencies. Confirm acoustic.scorer_hash()."
+  },
+  "conditions": {
+    "start": "Only if sixth G1 calibration passes. After the complete sixth blind first-attempt 144-row four-observer receipt set and sixth primary decisions are sealed, calculate all 144 fifth reference decisions once; do not resynthesize or reobserve.",
+    "input": "Exactly the same anonymous PCM, 392-symbol native logits, ordered native labels and batch-common open grammar as the sixth primary. Fit no values. Read no row identity during acoustic inference. The old prepare/project/decide functions keep OTHER and UNKNOWN distinct.",
+    "separation": "No fifth parameter fitting, sixth threshold selection, candidate selection, exclusion, retry, acceptance adjustment or qualification decision may depend on this comparison."
+  },
+  "paired_report": {
+    "denominators": "All 144 enrolled IDs; 96 complete names, 48 open controls, 12 per registered condition; each target recall out of 12 and false target admissions out of the other 132.",
+    "tables": [
+      "Per class and per source engine: complete name correctly accepted, wrong name, OTHER, UNKNOWN and open-to-name counts.",
+      "For MERO/VOSEN: correct, false, and false from named controls versus open controls.",
+      "For same IDs: correct-under-both, fifth-only correct, sixth-only correct, incorrect-under-both; whole 10-by-10 decision transition matrix.",
+      "For incorrect or rejected names: preserve ranked winner, margin, cut and eligibility. Sixth has prefix, target corroboration, native open, and core gate; overlapping failed gates are tabulated without assigning a single cause."
+    ]
+  },
+  "stop": "If the sixth formal calibration does not qualify, report the calibration stop. Generate no blind inputs for this comparison.",
+  "prospective_statement": "This method was fixed before sixth G1 calibration or blind waveforms were requested for synthesis. It grants no downstream authority."
+}
