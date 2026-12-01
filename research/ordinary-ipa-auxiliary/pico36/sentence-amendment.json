@@ -1,0 +1,50 @@
+{
+  "actual_history_8154_sha256": "bd7e2b2a810477e886eb95975206a9881fff2838a195841ca37af462583b33bf",
+  "candidate_commit": "20b6b71221925beeb184ffe0c40aa6bb56d119ed",
+  "cause": "The legacy check equated pre-sentence lexical FST phone IDs with postlexical HMM phone IDs. The pinned original US sentence-phonology FST changes allophones. Its independent six-unit receipt is the required exact sequence, with native pauses independently excluded.",
+  "dry_acoustic_units": 0,
+  "dry_input_count": 36,
+  "first_anonymous_pcm_only": true,
+  "first_execution_sha256": "076e4ecd16ec4c1dbf28ba31a1a365275ea5450b019ca923e0cf8d9ead5bc3b4",
+  "first_row_labels_public": false,
+  "independent_private_dry_phonology_sha256": "a592d8f8dfe8a4f518c1bb8b15774a84019899054e2d1d5a5bb2c187e3aebcd2",
+  "independently_distinct_named_phonology_per_speed": [
+    8,
+    8,
+    8
+  ],
+  "lingware_source_commit": "422a3bb69d5f49f9f791b73d72ea7d8aff78d150",
+  "native_engine_library_sha256": "650468901628bb6bd9a8919df70f9b054302db614c5a54f26204112146407e9a",
+  "original_calls": 1,
+  "original_lingware": {
+    "en-US_lh0_sg.bin": "d6946526696d9eb085f7b23b1fbdf7a9986caca658b645e9eb73c6514fd4789d",
+    "en-US_ta.bin": "3a2a4d23de2a44dbbff50f69dcb9486be53b6d0a871d77cdc35f45c3e25e82aa"
+  },
+  "original_process_terminal": 200,
+  "original_producer_binary_sha256": "31ca665c9af1e46a3ec9a1573825e66742250e303af23ee7e38c195d6641e995",
+  "original_sample_count": 25024,
+  "original_source_sha256": "39a6f3432794d0709698e227350e710581025f61c5dbf777118f5e4977f6b643",
+  "private_design_sha256": "28a71683693e5c2f3d5483a83b3d58b63a9672882ecb9efad6d54eca78ca3824",
+  "receipt_verifier_sha256": "164b521c750c90e082afc1f364800b9de31aafd9e6cbcf793c6956a9b0789470",
+  "retention": "Cold-verify all six original native front-end modules on all fixed inputs then validate the first already-returned waveform/log without new synthesis. Each of the remaining 35 gets its first and only call, unchanged engine, scheduling, input, seed and output. Require exact same-call forced FST plus exact independent sentence-allophone sequence at PAM, native states/status, unique PCM. Fail closed.",
+  "schema": "pico-source-postlexical-receipt-amendment-v1",
+  "sealed_original_return": {
+    ".log": "1c443b061f18495b4f2ab6793e1cb4535e731f6e0f29f2ef54ee59605d539cae",
+    ".s16": "393305e65c63a8993d1708931b233ce8d54f0be324e4a4c82d94edb2d6636b7e",
+    ".started.json": "868b74276c90c4f908481387317cebca150f27ecbf71fe4ccd2fd749d11b7c09"
+  },
+  "six_unit_parser_binary_sha256": "63aa867e7af63cbae43554a27db570fd887e8d83806e4b2723d9130728fd8489",
+  "six_unit_parser_source_sha256": "6bef00900350c9cbfe8898b6851c3f48aa328f0d973daf33970c09b22e137184",
+  "source_commit": "7df4789a416fe86866a18248e6cd1ef0fec80147",
+  "state": "One physical first call returned before this registration. No observer or candidate scores; 35 acoustic inputs have not been started.",
+  "upstream_evidence": {
+    "lib/picopam.c": "35d09c8dc6ed647b745b3cf87b8f8e4fd1850f135e23efc246cf0773bbff9e34",
+    "lib/picospho.c": "3324ef8cd8f5b3c655e23533ef592e906b22600b06fa18ea5156f5e89aebe15a",
+    "lingware/textana/en-US/en-US_aut_spho1.utf": "a23cc108140ca69c4ca3b4dcc2b7bc046f8ffd654e366f99d8cc7e140bcc542d",
+    "lingware/textana/en-US/en-US_lh0_aut_spho2.utf": "8dcf12203aae6c0a01fe8965626d91153e8c5bc010c0ab1b3738bf7726bd7281",
+    "lingware/textana/en-US/en-US_lh0_aut_spho3.utf": "2b0432b0bf3633f0bc7daec444ad89f45d806133d013caf0272117a0c447781d",
+    "lingware/textana/en-US/en-US_lh0_aut_spho4.utf": "60efaa668431ff79411fa74456b6736ba65a1e86b9e34e083d19048bad16e298",
+    "lingware/textana/en-US/en-US_lh0_aut_spho5.utf": "72555eaa5663d9ea995e2cb0d024f7540936899eca84ff299936fe3d5e8c1ee5",
+    "lingware/textana/en-US/en-US_phones.utf": "e7b0eee704b3cb49efd4e3e51008e92dc465948f915c1678156d5d28ea2c2fa7"
+  }
+}
