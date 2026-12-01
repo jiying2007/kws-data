@@ -61,5 +61,23 @@
   "training_allowed": false,
   "calibration_locked_bytes_opened": false,
   "automatic_expansion": false,
-  "product_promotion_allowed": false
+  "product_promotion_allowed": false,
+  "runtime_python": "3.12.16",
+  "install_timeout_seconds": 900,
+  "observer_process_timeout_seconds": 3000,
+  "call_accounting": {
+    "unit": "one_native_inference_invocation_per_complete_audio",
+    "maximum_per_provider": 12,
+    "maximum_total": 48,
+    "initialization_inference_calls": 0,
+    "warmup_calls": 0,
+    "automatic_inference_retries": 0,
+    "autoregressive_decoder_steps_are_not_independent_audio_invocations": true
+  },
+  "runtime_requirements_sha256": {
+    "qwen": "e9fe8cceaf19be114fa9cd01442e9170a9f24cdac523ccbdb1d36b1a957ad63a",
+    "whisper": "59794d28a5a521972958340605a2fca20856deb1e900d2d1fe11c0df3ccbe55d",
+    "parakeet": "4a1c797b03cbe7f826107306a4883c03549a008014f8f59080174d002fbe5669",
+    "phoneme": "1950d8b17d094f674d8579db983f20729c962c1e1690d046e64b02325a162ea2"
+  }
 }

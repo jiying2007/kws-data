@@ -1,6 +1,7 @@
 {
   "base_commit": "d9a1f3171bceae45908bc8ac84045d3bca23f43f",
   "baseline_change_reasons": {
+    ".github/workflows/assets.yml": "VoxCPM V7 one-shot observer recovery: repair YAML, fixed runtime, blind seal and public-only evidence gates; exact bytes bound by integration commit.",
     "README.md": "Insert current scientific navigation; retain the entire previous body after its first heading.",
     "tests/test_dataset_integrity.py": "Identical existing PR19/PR20 deterministic required-catalog-WAV fixture; no production export change."
   },
@@ -3466,8 +3467,8 @@
       "status": "included"
     }
   ],
-  "expected_retained_files": 2027,
-  "expected_tracked_files": 4495,
+  "expected_retained_files": 2026,
+  "expected_tracked_files": 4504,
   "integration_files": [
     ".github/research-v4/background-continuation-request.template.json",
     ".github/research-v4/native-c-librispeech-request.template.json",
@@ -3502,6 +3503,7 @@
     ".github/triggers/english-ipa-qwen17-probe-20261115.json",
     ".github/triggers/voxcpm-v7-observer-recovery-plan.json",
     ".github/triggers/voxcpm-v7-pilot-plan.json",
+    ".github/workflows/assets.yml",
     ".github/workflows/b27-primary-continuation.yml",
     ".github/workflows/b27-primary-rooted-no-promotion-continuation.yml",
     ".github/workflows/b27-replication-binding.yml",
@@ -4677,6 +4679,10 @@
     "automation/research_v4_native_c_pool.py",
     "automation/research_v4_native_c_state.py",
     "automation/research_v4_projection_continuation.py",
+    "automation/runtime-locks/voxcpm-parakeet.txt",
+    "automation/runtime-locks/voxcpm-phoneme.txt",
+    "automation/runtime-locks/voxcpm-qwen.txt",
+    "automation/runtime-locks/voxcpm-whisper.txt",
     "automation/snapshot160_frontend_pins.json",
     "automation/terminal144_observation_pins.json",
     "automation/terminal144_observe_once.py",
@@ -5006,7 +5012,10 @@
     "automation/test_verify_terminal_frontend_once.py",
     "automation/test_vosen_schwa16.py",
     "automation/test_voxcpm_observer_recovery.py",
+    "automation/test_voxcpm_observer_recovery_environment.py",
+    "automation/test_voxcpm_observer_recovery_evaluate.py",
     "automation/test_voxcpm_observer_recovery_public.py",
+    "automation/test_voxcpm_observer_runtime.py",
     "automation/v4_keyword_evidence.py",
     "automation/verify_english_research_delivery.py",
     "automation/verify_english_synthetic192_sdk.py",
@@ -5922,6 +5931,8 @@
     "research/librispeech_train360_metadata_20261125/README.md",
     "research/librispeech_train360_metadata_20261125/SOURCE_EVIDENCE.json",
     "research/librispeech_train360_metadata_20261125/TORCHAUDIO_LIBRISPEECH.py.txt",
+    "research/voxcpm-v7-acceptance-20261201/prior-forward-ledger-audit.json",
+    "research/voxcpm-v7-acceptance-20261201/source-integrity.json",
     "tests/test_b27_primary_continuation.py",
     "tests/test_b27_primary_rooted_no_promotion_continuation.py",
     "tests/test_b27_replication_binding.py",
@@ -6021,13 +6032,6 @@
       "mode": "100644",
       "path": ".github/workflows/acoustic-assets.yml",
       "source_commit": "6c64ca097b9fb83b96f3c43cb579ce4a8ab14767"
-    },
-    {
-      "bytes": 16485,
-      "git_blob_sha1": "9c237f026aefc01463ed865725752978bb8c64af",
-      "mode": "100644",
-      "path": ".github/workflows/assets.yml",
-      "source_commit": "de9f91dc1dd2b441ec6e88716c1ff8acb3384786"
     },
     {
       "bytes": 2410,

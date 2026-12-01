@@ -6,6 +6,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import voxcpm_observer_recovery as recovery
 
 class RecoveryContractTests(unittest.TestCase):
+    def test_runtime_lock_and_deadline_drift_is_rejected(self):
+        p=json.loads(recovery.observe.regular(recovery.RECOVERY_PLAN))
+        self.assertEqual(len(recovery.verify_runtime_plan(p)),4)
+        p['runtime_requirements_sha256']['qwen']='0'*64
+        with self.assertRaisesRegex(ValueError,'FROZEN_DEPENDENCY_FILES'):
+            recovery.verify_runtime_plan(p)
+
     def test_fixed_original_source_and_artifact_identity(self):
         p=json.loads(recovery.observe.regular(recovery.RECOVERY_PLAN))
         self.assertEqual(recovery.source_identity(p)["run_id"],"46224271719")

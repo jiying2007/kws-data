@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
       - name: Verify all catalog assets
         run: python3 -m tools.codex_assets verify
       - name: Verify English Piper v4 eight-speaker source contract
@@ -83,6 +83,7 @@ jobs:
       - name: Check whitespace
         run: git diff --check
 
+
   voxcpm-source-contract:
     needs: [verify]
     if: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'security/purge-leaked-voxcpm-public-artifacts-20261130') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0f322a2e37417799924a937bb1f439d931208baa' && github.run_attempt == 1) }}
@@ -94,14 +95,44 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.12'
-      - name: Verify recovery and public-projection contracts without model imports
+          python-version: '3.12.16'
+      - name: Validate workflow YAML before any model environment is installed
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I -S -B automation/voxcpm_observer_recovery.py --source-check
-          python3 -I -S -B automation/test_voxcpm_observer_recovery.py -v
-          python3 -I -S -B automation/test_voxcpm_observer_recovery_public.py -v
+          python3 -I -m venv "$RUNNER_TEMP/workflow-syntax-venv"
+          timeout --signal=TERM --kill-after=5s 120s \
+            "$RUNNER_TEMP/workflow-syntax-venv/bin/python" -I -m pip install \
+            --disable-pip-version-check --no-input --only-binary=:all: --retries 0 --timeout 30 \
+            'PyYAML==6.0.4'
+          "$RUNNER_TEMP/workflow-syntax-venv/bin/python" -I -B - <<'PY'
+          from pathlib import Path
+          import yaml
+          for path in (Path('.github/workflows/assets.yml'),
+                       Path('.github/workflows/voxcpm-public-artifact-cleanup.yml')):
+              value = yaml.load(path.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
+              if not isinstance(value, dict) or not {'name', 'on', 'jobs'} <= set(value):
+                  raise SystemExit('WORKFLOW_YAML_CONTRACT_FAILED')
+          print('WORKFLOW_YAML_PASS')
+          PY
+      - name: Verify source runtime ledger readback evaluation and privacy without model imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in normal optimized stripped; do
+            args=()
+            case "$mode" in optimized) args=(-O);; stripped) args=(-OO);; esac
+            python3 -I -S -B "${args[@]}" automation/voxcpm_observer_recovery.py --source-check
+            for test_file in \
+              automation/test_english_voxcpm_v7_generate.py \
+              automation/test_voxcpm_observer_recovery.py \
+              automation/test_voxcpm_observer_runtime.py \
+              automation/test_voxcpm_observer_recovery_environment.py \
+              automation/test_voxcpm_observer_recovery_evaluate.py \
+              automation/test_voxcpm_observer_recovery_public.py; do
+              python3 -I -S -B "${args[@]}" "$test_file" -v
+            done
+          done
           git diff --check
           test -z "$(git status --porcelain)"
 
@@ -119,15 +150,17 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
 
       - name: Download and authenticate the immutable blind VoxCPM packet only
+        id: blind_source
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/blind-source"
+          umask 077
+          mkdir -p "$RUNNER_TEMP/blind-source" "$RUNNER_TEMP/logs"
           python3 -I -S -B - <<'PY' > "$RUNNER_TEMP/blind-artifact.tsv"
           import json
           from pathlib import Path
@@ -136,96 +169,111 @@ jobs:
           print(f"{x['id']}\t{x['bytes']}\t{x['sha256']}\t{x['name']}")
           PY
           IFS=$'\t' read -r id size digest name < "$RUNNER_TEMP/blind-artifact.tsv"
-          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id" -o "$RUNNER_TEMP/blind-meta.json"
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 0 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id" -o "$RUNNER_TEMP/blind-meta.json"
           python3 -I -S -B - "$RUNNER_TEMP/blind-meta.json" "$id" "$size" "$digest" "$name" <<'PY'
           import json,sys
+          from pathlib import Path
+          p=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
           x=json.load(open(sys.argv[1],encoding='utf-8'))
-          assert x['id']==int(sys.argv[2]) and x['expired'] is False and x['size_in_bytes']==int(sys.argv[3])
-          assert x['digest']=='sha256:'+sys.argv[4] and x['name']==sys.argv[5]
+          if not (x['id']==int(sys.argv[2]) and x['expired'] is False
+                  and x['size_in_bytes']==int(sys.argv[3]) and x['digest']=='sha256:'+sys.argv[4]
+                  and x['name']==sys.argv[5] and x['workflow_run']['id']==int(p['source_run']['run_id'])
+                  and x['workflow_run']['head_sha']==p['source_run']['commit']):
+              raise SystemExit('SOURCE_ARTIFACT_IDENTITY_MISMATCH')
           PY
-          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/blind-source.zip"
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 180 --retry 0 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/blind-source.zip"
           python3 -I -S -B - "$RUNNER_TEMP/blind-source.zip" "$size" "$digest" <<'PY'
           import hashlib,os,sys
           h=hashlib.sha256()
           with open(sys.argv[1],'rb') as f:
               for b in iter(lambda:f.read(1048576),b''): h.update(b)
-          assert os.path.getsize(sys.argv[1])==int(sys.argv[2]) and h.hexdigest()==sys.argv[3]
+          if os.path.getsize(sys.argv[1])!=int(sys.argv[2]) or h.hexdigest()!=sys.argv[3]:
+              raise SystemExit('SOURCE_ARTIFACT_HASH_MISMATCH')
           PY
-          unzip -q "$RUNNER_TEMP/blind-source.zip" -d "$RUNNER_TEMP/blind-source"
+          unzip -q "$RUNNER_TEMP/blind-source.zip" -d "$RUNNER_TEMP/blind-source" \
+            > "$RUNNER_TEMP/logs/blind-extract.log" 2>&1
+          if ! python3 -I -S -B - "$RUNNER_TEMP/blind-source" \
+            > "$RUNNER_TEMP/logs/blind-source-validation.log" 2>&1 <<'PY'
+          import json,sys,wave
+          from pathlib import Path
+          sys.path.insert(0,str(Path('automation').resolve()))
+          import english_voxcpm_v7_generate as generate
+          p=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
+          root=Path(sys.argv[1])
+          source,rows=generate.validate_blind_source(root,p['source_run'])
+          if len(rows)!=12 or len({row['id'] for row in rows})!=12:
+              raise SystemExit('EXACT_TWELVE_SOURCE_INPUTS_REQUIRED')
+          for row in rows:
+              pcm=(root/row['pcm_path']).read_bytes()
+              with wave.open(str(root/row['wav_path']),'rb') as handle:
+                  expected=(16000,1,2,row['pcm_samples'],'NONE')
+                  actual=(handle.getframerate(),handle.getnchannels(),handle.getsampwidth(),
+                          handle.getnframes(),handle.getcomptype())
+                  if actual!=expected or handle.readframes(handle.getnframes())!=pcm:
+                      raise SystemExit('ORIGINAL_WAV_PCM_PAYLOAD_MISMATCH')
+          PY
+          then
+            echo 'BLIND_SOURCE_VALIDATION_FAILED' >&2
+            exit 1
+          fi
+          echo 'BLIND_SOURCE_INTEGRITY_PASS_12_OF_12'
 
       - name: Run the four pinned observers once on the same blind audio
         id: observers
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/observers" "$RUNNER_TEMP/observer-assets" "$RUNNER_TEMP/logs"
-          for provider in qwen whisper parakeet phoneme; do
-            V="$RUNNER_TEMP/venv-$provider"
-            O="$RUNNER_TEMP/observers/$provider"
-            A="$RUNNER_TEMP/observer-assets/$provider"
-            LOG="$RUNNER_TEMP/logs/$provider-install.log"
-            install_rc=0
-            python3 -m venv "$V" >"$LOG" 2>&1 || install_rc=$?
-            if [ "$install_rc" -eq 0 ]; then
-              P="$V/bin/pip"
-              if [ "$provider" = 'parakeet' ]; then
-                "$P" install --no-cache-dir --disable-pip-version-check --no-input 'huggingface-hub==0.36.2' 'hf-xet==1.2.0' >>"$LOG" 2>&1 || install_rc=$?
-              else
-                if [ "$provider" = 'phoneme' ]; then
-                  "$P" install --no-cache-dir --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu' >>"$LOG" 2>&1 || install_rc=$?
-                else
-                  "$P" install --no-cache-dir --disable-pip-version-check --no-input --index-url https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu' 'torchaudio==2.9.1+cpu' >>"$LOG" 2>&1 || install_rc=$?
-                fi
-                if [ "$install_rc" -eq 0 ]; then
-                  if [ "$provider" = 'qwen' ]; then
-                    "$P" install --no-cache-dir --disable-pip-version-check --no-input 'qwen-asr==0.0.6' 'huggingface-hub==0.36.2' >>"$LOG" 2>&1 || install_rc=$?
-                  elif [ "$provider" = 'whisper' ]; then
-                    "$P" install --no-cache-dir --disable-pip-version-check --no-input 'openai-whisper==20250625' >>"$LOG" 2>&1 || install_rc=$?
-                  elif [ "$provider" = 'phoneme' ]; then
-                    "$P" install --no-cache-dir --disable-pip-version-check --no-input 'transformers==4.46.3' 'huggingface-hub==0.36.2' 'numpy==1.26.4' >>"$LOG" 2>&1 || install_rc=$?
-                  fi
-                fi
-              fi
-            fi
-            if [ "$install_rc" -eq 0 ]; then
-              "$V/bin/python" -I -m pip check >>"$LOG" 2>&1 || install_rc=$?
-            fi
-            outcome=success
-            if [ "$install_rc" -eq 0 ]; then
-              mkdir -p "$RUNNER_TEMP/hf-cache" "$RUNNER_TEMP/torch-cache" "$RUNNER_TEMP/cache"
-              HF_HOME="$RUNNER_TEMP/hf-cache/$provider" \
-              HUGGINGFACE_HUB_CACHE="$RUNNER_TEMP/hf-cache/$provider/hub" \
-              TORCH_HOME="$RUNNER_TEMP/torch-cache/$provider" \
-              XDG_CACHE_HOME="$RUNNER_TEMP/cache/$provider" \
-              "$V/bin/python" -I -B automation/voxcpm_observer_recovery.py --run --provider "$provider" \
-                --blind-source "$RUNNER_TEMP/blind-source" --output "$O" --assets "$A" \
-                >"$RUNNER_TEMP/logs/$provider-run.log" 2>&1 || outcome=failure
-            else
-              outcome=failure
-            fi
-            if [ "$outcome" != 'success' ] && [ ! -d "$O" ]; then
-              mkdir -p "$O"
-              python3 -I -S -B - "$provider" <<'PY'
-          import json,sys
-          from pathlib import Path
-          p=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
-          value={'stage':sys.argv[1],'run':p['source_run'],'command_step_outcome':'failure',
-                 'has_terminal_result':False,'diagnostic_only':True,'training_allowed':False,'retry_count':0,
-                 'missing_terminal_is_zero':False,'actual_model_calls':None}
-          out=Path(__import__('os').environ['RUNNER_TEMP'])/'observers'/sys.argv[1]/'UNOBSERVED.json'
-          out.write_text(json.dumps(value,sort_keys=True,indent=2)+'\n')
-          PY
-            fi
-            rm -rf "$V" "$A" "$RUNNER_TEMP/hf-cache/$provider" "$RUNNER_TEMP/torch-cache/$provider" "$RUNNER_TEMP/cache/$provider"
-          done
+          umask 077
+          mkdir -p "$RUNNER_TEMP/logs"
+          if ! python3 -I -S -B automation/voxcpm_observer_recovery.py --run-all \
+            --blind-source "$RUNNER_TEMP/blind-source" --output "$RUNNER_TEMP/observers" \
+            --assets "$RUNNER_TEMP/observer-assets" \
+            --environment-root "$RUNNER_TEMP/observer-environments" \
+            > "$RUNNER_TEMP/logs/observer-supervisor.log" 2>&1; then
+            echo 'OBSERVER_SUPERVISOR_DID_NOT_COMPLETE' >&2
+            exit 1
+          fi
 
-      - name: Download and authenticate the full source only after all blind observers finish
-        if: always()
+      - name: Seal all four terminal observer directories before releasing labels
+        id: blind_seal
+        if: ${{ always() && steps.blind_source.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/logs"
+          if ! python3 -I -S -B - \
+            > "$RUNNER_TEMP/logs/blind-seal.log" 2>&1 <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path('automation').resolve()))
+          import english_voxcpm_v7_evaluate as evaluate
+          plan=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
+          temp=Path(os.environ['RUNNER_TEMP'])
+          root=temp/'observers'
+          evaluate.seal_observers(temp/'blind-source',
+              {provider:root/provider for provider in evaluate.PROVIDERS},
+              root/'BLIND_SEAL.json',plan['source_run'])
+          PY
+          then
+            echo 'BLIND_OBSERVER_SEAL_FAILED_LABELS_REMAIN_CLOSED' >&2
+            exit 1
+          fi
+          echo 'BLIND_OBSERVER_DIRECTORIES_SEALED'
+
+      - name: Download and authenticate the full source after the blind seal
+        id: full_source
+        if: ${{ always() && steps.blind_seal.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          umask 077
           mkdir -p "$RUNNER_TEMP/source"
           python3 -I -S -B - <<'PY' > "$RUNNER_TEMP/full-artifact.tsv"
           import json
@@ -235,50 +283,80 @@ jobs:
           print(f"{x['id']}\t{x['bytes']}\t{x['sha256']}\t{x['name']}")
           PY
           IFS=$'\t' read -r id size digest name < "$RUNNER_TEMP/full-artifact.tsv"
-          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id" -o "$RUNNER_TEMP/full-meta.json"
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 0 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id" -o "$RUNNER_TEMP/full-meta.json"
           python3 -I -S -B - "$RUNNER_TEMP/full-meta.json" "$id" "$size" "$digest" "$name" <<'PY'
           import json,sys
+          from pathlib import Path
+          p=json.loads(Path('.github/triggers/voxcpm-v7-observer-recovery-plan.json').read_bytes())
           x=json.load(open(sys.argv[1],encoding='utf-8'))
-          assert x['id']==int(sys.argv[2]) and x['expired'] is False and x['size_in_bytes']==int(sys.argv[3])
-          assert x['digest']=='sha256:'+sys.argv[4] and x['name']==sys.argv[5]
+          if not (x['id']==int(sys.argv[2]) and x['expired'] is False
+                  and x['size_in_bytes']==int(sys.argv[3]) and x['digest']=='sha256:'+sys.argv[4]
+                  and x['name']==sys.argv[5] and x['workflow_run']['id']==int(p['source_run']['run_id'])
+                  and x['workflow_run']['head_sha']==p['source_run']['commit']):
+              raise SystemExit('SOURCE_ARTIFACT_IDENTITY_MISMATCH')
           PY
-          curl --fail --location --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/full-source.zip"
+          curl --fail --location --silent --show-error --connect-timeout 20 --max-time 180 --retry 0 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/full-source.zip"
           python3 -I -S -B - "$RUNNER_TEMP/full-source.zip" "$size" "$digest" <<'PY'
           import hashlib,os,sys
           h=hashlib.sha256()
           with open(sys.argv[1],'rb') as f:
               for b in iter(lambda:f.read(1048576),b''): h.update(b)
-          assert os.path.getsize(sys.argv[1])==int(sys.argv[2]) and h.hexdigest()==sys.argv[3]
+          if os.path.getsize(sys.argv[1])!=int(sys.argv[2]) or h.hexdigest()!=sys.argv[3]:
+              raise SystemExit('SOURCE_ARTIFACT_HASH_MISMATCH')
           PY
-          unzip -q "$RUNNER_TEMP/full-source.zip" -d "$RUNNER_TEMP/source"
+          unzip -q "$RUNNER_TEMP/full-source.zip" -d "$RUNNER_TEMP/source" \
+            > "$RUNNER_TEMP/logs/full-extract.log" 2>&1
 
-      - name: Evaluate raw observer evidence locally and create aggregate-only public projection
+      - name: Independently evaluate sealed raw observer evidence in private
+        id: evaluation
+        if: ${{ always() && steps.blind_seal.outcome == 'success' && steps.full_source.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/logs"
+          if ! python3 -I -S -B automation/voxcpm_observer_recovery_evaluate.py \
+            --source "$RUNNER_TEMP/source" --blind-source "$RUNNER_TEMP/blind-source" \
+            --observers "$RUNNER_TEMP/observers" --output "$RUNNER_TEMP/evaluation-private" \
+            > "$RUNNER_TEMP/logs/evaluation.log" 2>&1; then
+            echo 'INDEPENDENT_EVALUATION_FAILED' >&2
+            exit 1
+          fi
+
+      - name: Create and verify only the public allowlist projection
+        id: public_projection
         if: always()
         shell: bash
         run: |
           set -euo pipefail
+          umask 077
           mkdir -p "$RUNNER_TEMP/logs"
-          python3 -I -S -B automation/voxcpm_observer_recovery_evaluate.py \
-            --source "$RUNNER_TEMP/source" --blind-source "$RUNNER_TEMP/blind-source" \
-            --observers "$RUNNER_TEMP/observers" --output "$RUNNER_TEMP/evaluation-private" \
-            >"$RUNNER_TEMP/logs/evaluation.log" 2>&1 || true
-          python3 -I -S -B automation/voxcpm_observer_recovery_public.py \
+          if ! python3 -I -S -B automation/voxcpm_observer_recovery_public.py \
             --report "$RUNNER_TEMP/evaluation-private/PILOT_EVALUATION.json" \
             --source "$RUNNER_TEMP/source" --blind-source "$RUNNER_TEMP/blind-source" \
-            --observers "$RUNNER_TEMP/observers" --output "$RUNNER_TEMP/public-evidence"
+            --observers "$RUNNER_TEMP/observers" --output "$RUNNER_TEMP/public-evidence" \
+            > "$RUNNER_TEMP/logs/public-projection.log" 2>&1; then
+            echo 'PUBLIC_PROJECTION_VALIDATION_FAILED' >&2
+            exit 1
+          fi
 
-      - name: Upload only the strict aggregate-only public evidence
-        if: always()
+      - name: Upload only the two verified public allowlist files
+        if: ${{ always() && steps.public_projection.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: voxcpm-v7-observer-recovery-public-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/public-evidence/aggregate-status.json
             ${{ runner.temp }}/public-evidence/artifact-index.json
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 90
 
-      - name: Enforce first acceptance point: all four observers really completed
+      - name: "Enforce collection completeness: four real observer result sets"
+        id: collection_gate
         if: always()
         shell: bash
         run: |
@@ -286,16 +364,38 @@ jobs:
           python3 -I -S -B - "$RUNNER_TEMP/public-evidence/aggregate-status.json" <<'PY'
           import json,sys
           from pathlib import Path
-          p=Path(sys.argv[1])
-          assert p.is_file(), 'PUBLIC_AGGREGATE_MISSING'
-          x=json.loads(p.read_bytes())
-          assert x['status']=='FOUR_OBSERVER_COLLECTION_COMPLETE', 'FOUR_OBSERVER_COLLECTION_NOT_COMPLETE'
+          path=Path(sys.argv[1])
+          if not path.is_file():
+              raise SystemExit('PUBLIC_AGGREGATE_MISSING')
+          result=json.loads(path.read_bytes())
+          if result['status']!='FOUR_OBSERVER_COLLECTION_COMPLETE':
+              raise SystemExit('FOUR_OBSERVER_COLLECTION_NOT_COMPLETE')
           for provider in ('qwen','whisper','parakeet','phoneme'):
-              s=x['observer_summaries'][provider]
-              assert s['terminal_receipt_present'] is True
-              assert s['actual_forward_attempts']==12
-              assert s['native_forward_returns']==12
-              assert s['completed_count']==12
-          print(json.dumps({'status':x['status'],'machine_pronunciation_gate':x['gates']['machine_pronunciation_gate'],
-                            'scale_up_allowed':x['gates']['scale_up_allowed']},sort_keys=True))
+              summary=result['observer_summaries'][provider]
+              if not (summary['terminal_receipt_present'] is True
+                      and summary['actual_forward_attempts']==12
+                      and summary['native_forward_returns']==12
+                      and summary['completed_count']==12):
+                  raise SystemExit('FOUR_OBSERVER_RECEIPT_COUNTS_NOT_COMPLETE')
+          print(json.dumps({'observation_collection':'COMPLETE','actual_forward_attempts':48,
+                            'native_forward_returns':48,'completed_count':48},sort_keys=True))
+          PY
+
+      - name: Report machine pronunciation and remaining quality gates separately
+        if: ${{ always() && steps.public_projection.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - "$RUNNER_TEMP/public-evidence/aggregate-status.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          result=json.loads(Path(sys.argv[1]).read_bytes())
+          gates=result['gates']
+          print(json.dumps({
+              'observation_collection':gates['observation_collection'],
+              'machine_pronunciation_gate':gates['machine_pronunciation_gate'],
+              'naturalness_gate':gates['naturalness_gate'],
+              'commercial_derivative_clearance':gates['commercial_derivative_clearance'],
+              'scale_up_allowed':gates['scale_up_allowed'],
+              'product_promotion_allowed':False},sort_keys=True))
           PY
