@@ -5,7 +5,6 @@ on:
       - automation/english_v5_mero_ctc_marginal_once.py
       - automation/test_english_v5_mero_ctc_marginal_once.py
       - .github/workflows/english-v5-mero-ctc-marginal-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v5-mero-ctc-marginal-once.yml]
@@ -42,10 +41,7 @@ jobs:
   original-model-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '29cc99a44231b1842ed42833689958abfc8be11e') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:

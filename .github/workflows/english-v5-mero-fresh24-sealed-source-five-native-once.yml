@@ -5,7 +5,6 @@ on:
       - automation/english_v5_mero_fresh24_sealed_source_five_native_once.py
       - automation/test_english_v5_mero_fresh24_sealed_source_five_native_once.py
       - .github/workflows/english-v5-mero-fresh24-sealed-source-five-native-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v5-mero-fresh24-sealed-source-five-native-once.yml]
@@ -44,10 +43,7 @@ jobs:
   exact-source-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '2dbf3dcc20b7d0e6291e1c523862ac21d8d0bd9e') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

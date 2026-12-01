@@ -5,7 +5,6 @@ on:
       - automation/english_v6_b4_dev496_three_frozen_paired_once.py
       - automation/test_english_v6_b4_dev496_three_frozen_paired_once.py
       - .github/workflows/english-v6-b4-dev496-three-frozen-paired-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v6-b4-dev496-three-frozen-paired-once.yml]
@@ -42,10 +41,7 @@ jobs:
   original-source-screen-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'b6524b0cb5dcb384236cadfcd2d3c9ac164b59a5') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:

@@ -5,7 +5,6 @@ on:
       - automation/english_v5_mero43_c_native_parity_once.py
       - automation/test_english_v5_mero43_c_native_parity_once.py
       - .github/workflows/english-v5-mero43-c-native-real-parity-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v5-mero43-c-native-real-parity-once.yml]
@@ -67,10 +66,7 @@ jobs:
   actual-original-source-audit:
     needs: source-contract
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '57b8d6419e88e95f600a84eac4d0f2b25d1c4165' || github.event.before == 'e65986618d77dbd9053bafd27b95d2a8c85dce43') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 19
     steps:

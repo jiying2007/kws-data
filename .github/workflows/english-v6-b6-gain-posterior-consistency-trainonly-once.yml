@@ -5,7 +5,6 @@ on:
       - automation/english_v6_b6_gain_posterior_consistency_trainonly_once.py
       - automation/test_english_v6_b6_gain_posterior_consistency_trainonly_once.py
       - .github/workflows/english-v6-b6-gain-posterior-consistency-trainonly-once.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v6-b6-gain-posterior-consistency-trainonly-once.yml]
@@ -24,10 +23,7 @@ env:
 jobs:
   exact-b3-trainonly:
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == 'a682594431fd6d181edb7e5b6922755aa3917bc4') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:

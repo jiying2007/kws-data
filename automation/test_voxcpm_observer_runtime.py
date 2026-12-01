@@ -235,32 +235,65 @@ class ObserverRuntimeTests(unittest.TestCase):
     def test_whisper_uses_single_native_decode_and_no_transcribe_loop(self):
         import english_whisper_real_once as pinned
         class Array:
+            shape = (1600,)
             def astype(self, dtype): return self
             def __truediv__(self, value): return self
-        np = SimpleNamespace(frombuffer=lambda *a, **kw: Array(), float32="float32")
+        original = Array()
+        padded = SimpleNamespace(shape=(480000,))
+        mel = SimpleNamespace(shape=(80, 3000))
+        steps = []
+        def pad_waveform(array, length):
+            self.assertIs(array, original)
+            self.assertEqual(length, 480000)
+            steps.append("waveform_padding")
+            return padded
+        def compute_mel(array, *, n_mels):
+            self.assertIs(array, padded)
+            self.assertEqual(n_mels, 80)
+            self.assertEqual(steps, ["waveform_padding"])
+            steps.append("log_mel")
+            return mel
+        np = SimpleNamespace(frombuffer=mock.Mock(return_value=original), float32="float32")
         torch = SimpleNamespace(set_num_threads=lambda n: None)
         engine = SimpleNamespace(dims=SimpleNamespace(n_mels=80),
                                  decode=mock.Mock(return_value=SimpleNamespace(text="fixture")),
                                  transcribe=mock.Mock(side_effect=AssertionError("must not run")))
         whisper = SimpleNamespace(__file__="/fixed/whisper/__init__.py", load_model=lambda *a, **kw: engine,
-                    DecodingOptions=lambda **kw: kw, audio=SimpleNamespace(N_FRAMES=3000),
-                    log_mel_spectrogram=lambda *a, **kw: SimpleNamespace(shape=(80, 10)),
-                    pad_or_trim=lambda *a: "one-mel-window")
+                    DecodingOptions=lambda **kw: kw, audio=SimpleNamespace(N_SAMPLES=480000, N_FRAMES=3000),
+                    log_mel_spectrogram=mock.Mock(side_effect=compute_mel),
+                    pad_or_trim=mock.Mock(side_effect=pad_waveform))
         with tempfile.TemporaryDirectory() as temp, \
              mock.patch.dict(sys.modules, {"numpy": np, "torch": torch, "whisper": whisper}), \
              mock.patch.object(pinned, "pinned_model", return_value=Path("/fixed/small.pt")), \
              mock.patch.object(observe, "_file_pin", side_effect=lambda path, expected, **kw: expected):
             backend, _ = observe._load_text("whisper", Path(temp))
             engine.decode.assert_not_called()
-            prepared = backend[0](b"\0\0" * 1600, Path("/original.wav"), {"pcm_samples": 1600})
+            pcm = b"\x34\x12" * 1600
+            prepared = backend[0](pcm, Path("/original.wav"), {"pcm_samples": 1600})
+            self.assertIs(prepared, mel)
+            self.assertEqual(steps, ["waveform_padding", "log_mel"])
+            np.frombuffer.assert_called_once_with(pcm, dtype="<i2")
+            whisper.pad_or_trim.assert_called_once()
+            whisper.log_mel_spectrogram.assert_called_once()
+            engine.decode.assert_not_called()
             self.assertEqual(backend[2](backend[1](prepared)), "fixture")
             engine.decode.assert_called_once()
+            self.assertIs(engine.decode.call_args.args[0], mel)
             engine.transcribe.assert_not_called()
             options = engine.decode.call_args.args[1]
             self.assertTrue(options["without_timestamps"])
             self.assertEqual(options["temperature"], 0.0)
             self.assertEqual(options["language"], "en")
             self.assertIsNone(options["beam_size"])
+            # These inputs must fail before any conversion, padding or native call;
+            # pad_or_trim must never crop an overlong or misdeclared original PCM.
+            for invalid_pcm, samples in ((b"\0\0" * 480001, 480001), (b"\0\0", 2), (b"", 0)):
+                with self.assertRaisesRegex(ValueError, "WHISPER_COMPLETE_PCM_WITHOUT_TRIMMING"):
+                    backend[0](invalid_pcm, Path("/original.wav"), {"pcm_samples": samples})
+            self.assertEqual(np.frombuffer.call_count, 1)
+            self.assertEqual(whisper.pad_or_trim.call_count, 1)
+            self.assertEqual(whisper.log_mel_spectrogram.call_count, 1)
+            self.assertEqual(engine.decode.call_count, 1)
 
 
 if __name__ == "__main__":

@@ -80,7 +80,9 @@ TEXT_MODELS = {
         "decode_config": {"language": "en", "task": "transcribe", "fp16": False,
             "prompt": None, "prefix": None, "temperature": 0.0, "device": "cpu",
             "without_timestamps": True, "beam_size": None, "best_of": None,
-            "decoder": "ONE_PADDED_WINDOW_GREEDY_DECODE", "maximum_input_seconds": 30}},
+            "decoder": "ONE_PADDED_WINDOW_GREEDY_DECODE", "maximum_input_seconds": 30,
+            "input_padding": "RIGHT_ZERO_PAD_WAVEFORM_TO_480000_BEFORE_LOG_MEL",
+            "input_trimming": False, "input_sample_rate": 16000}},
     "parakeet": {"recognizer_id": "parakeet", "model_family": "parakeet-tdt",
         "model_id": "nvidia/parakeet-tdt-0.6b-v3", "model_revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
         "model_sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
@@ -404,10 +406,17 @@ def _load_text(provider, assets):
                    prompt=None, prefix=None, temperature=0.0, without_timestamps=True,
                    beam_size=None, best_of=None)
     def prepare(pcm, wav, row):
+        need(type(row.get("pcm_samples")) is int and 0 < row["pcm_samples"] <= whisper.audio.N_SAMPLES
+             and len(pcm) == 2 * row["pcm_samples"], "WHISPER_COMPLETE_PCM_WITHOUT_TRIMMING")
         values = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
-        mel = whisper.log_mel_spectrogram(values, n_mels=engine.dims.n_mels)
-        need(mel.shape[-1] <= whisper.audio.N_FRAMES, "WHISPER_ONE_COMPLETE_WINDOW")
-        return whisper.pad_or_trim(mel, whisper.audio.N_FRAMES)
+        # Official low-level decode preprocessing pads the waveform before STFT.
+        # A zero-valued log-Mel frame is not the spectrogram of zero-valued audio.
+        # The length guard above makes pad_or_trim a right-padding-only operation.
+        padded = whisper.pad_or_trim(values, whisper.audio.N_SAMPLES)
+        need(padded.shape == (whisper.audio.N_SAMPLES,), "WHISPER_FIXED_PADDED_WAVEFORM")
+        mel = whisper.log_mel_spectrogram(padded, n_mels=engine.dims.n_mels)
+        need(mel.shape == (engine.dims.n_mels, whisper.audio.N_FRAMES), "WHISPER_ONE_COMPLETE_WINDOW")
+        return mel
     def forward(mel):
         # One acoustic encoding plus the normal autoregressive token loop.
         # No transcribe window/seek loop, language probe, fallback or warmup.

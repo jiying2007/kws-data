@@ -5,7 +5,6 @@ on:
       - automation/english_v6_b9_half_gain_hey_presence_trainonce.py
       - automation/test_english_v6_b9_half_gain_hey_presence_trainonce.py
       - .github/workflows/english-v6-b9-half-gain-hey-presence-trainonce.yml
-      - docs/BRANCH_RETENTION_20261007.json
   push:
     branches: [main]
     paths: [.github/workflows/english-v6-b9-half-gain-hey-presence-trainonce.yml]
@@ -24,10 +23,7 @@ env:
 jobs:
   b9-matched-trainonly:
     if: >-
-      github.repository == 'jiying2007/kws-data' &&
-      github.event.repository.private == false &&
-      (github.event_name == 'push' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event_name == 'push' && github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event.before == '0ac4c653a7ae6b3cf90812ce6bd0402b4ba0d04f') && (github.repository == 'jiying2007/kws-data' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:
