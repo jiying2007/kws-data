@@ -145,17 +145,23 @@ def history(path, known, challenge):
     return union
 
 
+def verify_registry(protocol, prefix_sha, worker, scorer):
+    require(
+        pins(worker, scorer) and protocol.get("worker_sha256") == worker
+        and protocol.get("prior_exposure_sha256") == prefix_sha == EXPOSURE_BASELINE
+        and protocol.get("prior_exposure_count") == 8154
+        and protocol.get("development_challenge_design_sha256") == CHALLENGE_DESIGN
+        and protocol.get("development_challenge_ids_sha256") == CHALLENGE_ID_SET,
+        "sixth frozen protocol, native worker, prior exposure, or challenge mismatch",
+    )
+
+
 def register(a):
     inv = inventory()
     used = history(a.history, a.history_prefix, a.development_challenge_manifest)
     canonical = read(BASE.parent / "aligned-ipa-v2/protocol.json")
     registry = read(a.registry)
-    require(
-        pins(a.worker, a.scorer)
-        and registry.get("historical_pcm_sha256") == sha(a.history_prefix)
-        and registry.get("historical_pcm_count") == 8154,
-        "scorer registry or PCM history mismatch",
-    )
+    verify_registry(registry, sha(a.history_prefix), a.worker, a.scorer)
     require(
         not a.registration.exists() and not any((a.private / k).exists() for k in ROLES),
         "existing enrollment",

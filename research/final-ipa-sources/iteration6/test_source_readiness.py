@@ -12,6 +12,16 @@ spec.loader.exec_module(study)
 
 
 class SixthSourceReadiness(unittest.TestCase):
+    def test_signed_sixth_protocol_names_its_prior_exposure_and_challenge(self):
+        pin = "a" * 64
+        protocol = dict(worker_sha256=pin, prior_exposure_sha256=study.EXPOSURE_BASELINE,
+                        prior_exposure_count=8154, development_challenge_design_sha256=study.CHALLENGE_DESIGN,
+                        development_challenge_ids_sha256=study.CHALLENGE_ID_SET)
+        study.verify_registry(protocol, study.EXPOSURE_BASELINE, pin, "b"*64)
+        for key in protocol:
+            with self.assertRaises(ValueError):
+                study.verify_registry({**protocol, key: None}, study.EXPOSURE_BASELINE, pin, "b"*64)
+
     def test_prior_five_rosters_and_exact_engine_split(self):
         rows = study.inventory()["sources"]
         for role, shape in study.SHAPE.items():
