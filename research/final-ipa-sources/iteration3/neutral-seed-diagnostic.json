@@ -1,0 +1,50 @@
+{
+  "blind_observations": {
+    "candidate_qualification_rows": 0,
+    "complete_native_returns": {
+      "parakeet": 2,
+      "phoneme": 2,
+      "qwen": 2,
+      "whisper": 2
+    },
+    "neutral_exact_text_of_two": {
+      "parakeet": 2,
+      "qwen": 2,
+      "whisper": 2
+    },
+    "phoneme_logits_and_frame_readback": 2,
+    "total": 8
+  },
+  "native_seed_plan_sha256": "bbc31e81d19560d8746c30a5ff79da508e642f834ad263e3e88a3dbdcc6027dd",
+  "observer_registration_sha256": "e4b5643802e68f6d43b253c85c67f14dee1e93917b7a6bab9027e041b0ca9815",
+  "original_summary_sha256": "4283aed7a0a2faf94cf8bbd23bf5d0c067cd2f4d8077678e5d0ae144c0ccd45c",
+  "schema": "voxcpm-neutral-seed-and-four-observers-v1",
+  "scope": "One ordinary English sentence, two CPU syntheses on the same machine. Each complete 16 kHz output was passed once to each frozen observer. Counts describe this neutral diagnostic only; no candidate inputs were submitted.",
+  "synthesis": {
+    "arms": {
+      "adjacent_seed": {
+        "generated_frames": 12,
+        "native_samples": 84672,
+        "natural_stop_step": 11,
+        "pcm_equal_to_historical": false,
+        "wav_equal_to_historical": false
+      },
+      "same_seed": {
+        "generated_frames": 14,
+        "native_samples": 98784,
+        "natural_stop_step": 13,
+        "pcm_equal_to_historical": true,
+        "wav_equal_to_historical": true
+      }
+    },
+    "baseline_samples": 98784,
+    "conditioning_token_count": 12,
+    "g2_cohort_mothers": 0,
+    "native_calls_this_round": 2,
+    "same_hardware_binary_weights_reference_text_and_threads": true,
+    "sample_rate": 44100,
+    "schema": "voxcpm-neutral-seed-repeat-v1",
+    "target_token_count": 5,
+    "technical_only": true
+  }
+}
