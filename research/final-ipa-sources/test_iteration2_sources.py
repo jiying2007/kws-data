@@ -42,6 +42,40 @@ class FreshSources(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "evidence binding"):
                 batch.verify_blind_lock(self.registration, directory, batch.canonical_hash({}))
 
+    def test_published_blind_counts_and_decision(self):
+        release = batch.read(batch.HERE / "blind-result.json")
+        gate = release["gate"]
+        lock = batch.read(batch.HERE / "calibration-lock.json")
+        self.assertEqual(release["gate_canonical_sha256"], batch.canonical_hash(gate))
+        self.assertEqual(gate["thresholds_sha256"], lock["canonical_threshold_lock_sha256"])
+        self.assertEqual(gate["source_registration_sha256"], batch.sha(batch.HERE / "registration.json"))
+        self.assertEqual(gate["design_sha256"], self.registration["preregistered"][batch.ROLES[1]]["design_sha256"])
+        self.assertEqual((gate["planned_rows"], gate["receipt_count"], gate["missing"]), (144, 576, 0))
+        self.assertEqual(len(gate["condition_denominators"]), 12)
+        self.assertEqual(set(gate["condition_denominators"].values()), {12})
+        self.assertEqual(sum(gate["decisions"].values()), 144)
+        self.assertEqual(set(gate["target_non_target_denominator"].values()), {132})
+        counts = gate["counts"]
+        engines = list(counts["by_engine"].values())
+        self.assertEqual(len(engines), 2)
+        self.assertEqual(len(counts["own_supported"]), 8)
+        for cell, total in counts["own_supported"].items():
+            self.assertEqual(total, sum(engine[cell] for engine in engines))
+        expected = (min(counts["own_supported"].values()) >= 10
+                    and all(min(engine.values()) >= 4 for engine in engines)
+                    and not any(counts["target_false_accepts"].values()))
+        self.assertEqual(gate["passed"], expected)
+        overall = release["overall"]
+        diagnostic = release["postgate_readback"]["by_engine"].values()
+        for name in ("accepted_correct_named","accepted_wrong_named","prefix_check_failed",
+                     "both_checks_failed","critical_check_failed","strict_top1_correct","unknown","other"):
+            self.assertEqual(overall[name], sum(e[name] for e in diagnostic))
+        self.assertEqual(overall["accepted_correct_named"], sum(counts["own_supported"].values()))
+        self.assertEqual(overall["unknown"], gate["decisions"]["UNKNOWN"])
+        self.assertEqual(overall["other"], gate["decisions"]["OTHER"])
+        self.assertEqual(set(release["downstream_calls"].values()), {0})
+        self.assertFalse(release["training_authority"])
+
 
 if __name__ == "__main__":
     unittest.main()
