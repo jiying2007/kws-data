@@ -1,0 +1,129 @@
+{
+  "experiment": "synthetic-only-control-a-20261201",
+  "frozen_inputs": {
+    "reference_voice_recordings": 0,
+    "train_dev_cal_locked_audio_files": 0,
+    "human_audio": 0,
+    "syntheses_per_item": 1,
+    "speed": 1,
+    "rate_hz": 16000,
+    "observer_order": "uniform random shuffle of opaque per-clip identifiers before scoring",
+    "release": "anonymized counts and immutable digest inventories only"
+  },
+  "engines": {
+    "espeakng": {
+      "source": "espeakng-loader",
+      "version": "0.2.4",
+      "linux_x86_64_wheel_sha256": "08721baf27d13d461f6be6eed9a65277e70d68234ff484fd8b9897b222cdcb6d",
+      "styles": [
+        "en-us+f3",
+        "en-us+m3"
+      ],
+      "rate_wpm": 165,
+      "note": "symbolic English US phoneme instructions with no prerecorded voice"
+    },
+    "kokoro": {
+      "upstream": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "package": "kokoro==0.9.4",
+      "direct_phonemes": true,
+      "source_packs": [
+        "af_river",
+        "am_liam"
+      ],
+      "source_roles": [
+        "historical-train-only",
+        "historical-train-only"
+      ],
+      "styles": [
+        {
+          "id": "blend31",
+          "ratios": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "blend13",
+          "ratios": [
+            1,
+            3
+          ]
+        }
+      ],
+      "shared_source_cluster": true,
+      "seeds": [
+        120100,
+        120101
+      ],
+      "fresh_audio": true
+    }
+  },
+  "cells": [
+    {
+      "id": "M",
+      "ipa": "heɪ ˈmɛroʊ",
+      "kokoro": "hˈA mˈɛɹO.",
+      "espeak": "[[h'eI m'EroU]]"
+    },
+    {
+      "id": "M_i",
+      "ipa": "heɪ ˈmiroʊ",
+      "kokoro": "hˈA mˈiɹO.",
+      "espeak": "[[h'eI m'i:roU]]"
+    },
+    {
+      "id": "M_n",
+      "ipa": "heɪ ˈnɛroʊ",
+      "kokoro": "hˈA nˈɛɹO.",
+      "espeak": "[[h'eI n'EroU]]"
+    },
+    {
+      "id": "V",
+      "ipa": "heɪ ˈvoʊsən",
+      "kokoro": "hˈA vˈOsən.",
+      "espeak": "[[h'eI v'oUs@n]]"
+    },
+    {
+      "id": "V_b",
+      "ipa": "heɪ ˈboʊsən",
+      "kokoro": "hˈA bˈOsən.",
+      "espeak": "[[h'eI b'oUs@n]]"
+    },
+    {
+      "id": "V_z",
+      "ipa": "heɪ ˈvoʊzən",
+      "kokoro": "hˈA vˈOzən.",
+      "espeak": "[[h'eI v'oUz@n]]"
+    }
+  ],
+  "observer_contract": {
+    "upstream_kws_data_commit": "38599c8e5db87adeb6e375e4323a979f52bb45e8",
+    "pins_and_native_decode": "automation/english_voxcpm_v7_observe.py",
+    "runtime_locks": {
+      "qwen": "e9fe8cceaf19be114fa9cd01442e9170a9f24cdac523ccbdb1d36b1a957ad63a",
+      "whisper": "59794d28a5a521972958340605a2fca20856deb1e900d2d1fe11c0df3ccbe55d",
+      "parakeet": "4a1c797b03cbe7f826107306a4883c03549a008014f8f59080174d002fbe5669",
+      "phoneme": "1950d8b17d094f674d8579db983f20729c962c1e1690d046e64b02325a162ea2"
+    },
+    "call_limit_each": 24,
+    "automatic_inference_retries": 0,
+    "acoustic_input_entire_pcm": true,
+    "frozen_before_observation": true
+  },
+  "gate": {
+    "expected_generation": 24,
+    "expected_observer_captures": 96,
+    "support": "all three normalized ASR strings equal candidate and independently normalized phone sequence equals expected target segments",
+    "per_candidate_min_positive": 3,
+    "positive_denominator": 4,
+    "requires_positive_each_engine": true,
+    "maximum_own_near_false_support": 0,
+    "near_denominator": 8,
+    "maximum_other_word_false_support": 0,
+    "other_word_denominator": 4,
+    "neutrality": "all-negative, partial inputs, and unobserved cases cannot pass",
+    "no_product_or_training_admission": true
+  }
+}
