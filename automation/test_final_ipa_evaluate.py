@@ -268,5 +268,36 @@ class ProductionReleaseTests(unittest.TestCase):
                 release.require_voxcpm_native_journal(None)
 
 
+class CompositeBundleTests(unittest.TestCase):
+    def test_pins_match_public_source_and_model(self):
+        import final_ipa_private_bundle as bundle
+        folder = Path(__file__).resolve().parents[1] / 'research/final-ipa-sources/iteration6'
+        candidate = json.loads((folder / 'candidate.json').read_bytes())
+        self.assertEqual(candidate['complete_executable_archive']['raw_sha256'], bundle.ARCHIVE_SHA)
+        self.assertEqual(candidate['complete_executable_archive']['bytes'], bundle.ARCHIVE_SIZE)
+        for file, pin in [('MODEL.json', bundle.MODEL_SHA), ('protocol.json', bundle.PROTOCOL_SHA),
+                          ('registration.json', bundle.REGISTRATION_SHA)]:
+            self.assertEqual(bundle.digest((folder / file).read_bytes()), pin)
+
+    def test_missing_or_incomplete_private_bundle_is_rejected(self):
+        import final_ipa_private_bundle as bundle
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with self.assertRaisesRegex(ValueError, 'original private'):
+                bundle.unpack(root / 'missing.zip', root)
+            (root / bundle.INDEX).write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'unexpected private package inventory'):
+                bundle.unpack(root, root)
+
+    def test_optimized_interpreter_rejects_before_private_readback(self):
+        import subprocess
+        import sys
+        entry = Path(__file__).resolve().with_name('english_voxcpm_v7_evaluate.py')
+        result = subprocess.run([sys.executable, '-O', str(entry), 'composite-ipa', '--bundle',
+                                 'missing.zip', '--verify-bundle'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('assertion checks enabled', result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
