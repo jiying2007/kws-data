@@ -12,6 +12,7 @@ import unittest
 
 import numpy as np
 
+import final_ipa_release as release
 import final_ipa_evaluate as ev
 import final_ipa_score as s
 
@@ -196,6 +197,75 @@ class NativeReadbackTests(unittest.TestCase):
                 capture.write_bytes(b"{}")
                 with self.assertRaisesRegex(ValueError, "native receipt"):
                     ev.main(cli + ["--output", str(root / "rejected")])
+
+
+class ProductionReleaseTests(unittest.TestCase):
+    def test_current_failed_registration_rejects_reserved_blind_without_opening(self):
+        registered = ev.read(release.SOURCES)
+        self.assertEqual(s.file_hash(release.SOURCES), release.SOURCES_SHA)
+        pin = registered["preregistered"]["scorer_blind"]["design_sha256"]
+        with patch.object(ev, "read_native", side_effect=AssertionError("opened reserved material")):
+            with self.assertRaisesRegex(ValueError, "stopped before G1 blind"):
+                release.main(["--design-sha256", pin])
+
+    def test_different_registration_checks_calibration_and_real_worker(self):
+        src = ev.read(release.SOURCES)
+        prior = src["preregistered"]["scorer_calibration"]
+        prior["design_sha256"] = "c" * 64
+        pin = src["preregistered"]["scorer_blind"]["design_sha256"]
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "new-study.json"
+            ev.write(path, src)
+            args = ["--source-registration", str(path), "--source-registration-sha256",
+                    s.file_hash(path), "--design-sha256", pin]
+            with self.assertRaisesRegex(ValueError, "sealed calibration and registered threshold"):
+                release.main(args)
+            src["worker_sha256"] = "a" * 64
+            path.unlink()
+            ev.write(path, src)
+            args[3] = s.file_hash(path)
+            with self.assertRaisesRegex(ValueError, "scorer/worker bundle"):
+                release.main(args)
+
+    def test_rehashed_lock_cannot_replace_sealed_calibration(self):
+        d = fixture("scorer_calibration")
+        features = [dict(winner="MERO", whole=-9, margin=1, local=0, key=0,
+                         key_frames=0, open_id=None) for _ in d["rows"]]
+        with tempfile.TemporaryDirectory() as td:
+            lock = Path(td) / "lock.json"
+            ev.write(lock, {"thresholds": s.grid()[0]})
+            with patch.object(ev, "read_native", return_value=(d, {}, {}, features)):
+                with self.assertRaisesRegex(ValueError, "calibration failed"):
+                    release.calibration_lock(Path(td), "a"*64, lock, s.object_hash(ev.read(lock)))
+
+    def test_g2_needs_passing_g1_and_same_call_native_abi(self):
+        src = ev.read(release.SOURCES)
+        s1 = src["preregistered"]["scorer_blind"]
+        d = fixture("scorer_blind")
+        d["batch_id"] = s1["batch_id"]
+        e = {"role": d["role"], "batch_id": d["batch_id"], "protocol_sha256": src["protocol_sha256"],
+             "scorer_sha256": src["scorer_sha256"], "thresholds_sha256": "9"*64,
+             "rows": [{"condition_id": r["condition_id"], "acoustic_id": r["condition_id"]} for r in d["rows"]]}
+        g = ev.gates(d, e, s1["design_sha256"])
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "gate.json"
+            ev.write(path, g)
+            self.assertIsNone(release.verify_blind_pass(path, s.object_hash(g), src, "9"*64))
+            g["counts"]["own_supported"]["MERO"] = 9
+            path.unlink()
+            ev.write(path, g)
+            with self.assertRaisesRegex(ValueError, "coverage failed"):
+                release.verify_blind_pass(path, s.object_hash(g), src, "9"*64)
+            # Even a self-consistent wrapper digest and same-length intent tokens
+            # do not establish that the native invocation consumed those IDs.
+            raw = Path(td) / "journal.json"
+            body = {"inspect_input_target_ids": [71, 42], "native_target_tokens": 2,
+                    "reference": "a"*64, "seed": 42, "pcm_sha256": "b"*64}
+            ev.write(raw, dict(body, journal_sha256=s.object_hash(body)))
+            with self.assertRaisesRegex(ValueError, "unsupported VoxCPM native journal"):
+                release.require_voxcpm_native_journal(raw)
+            with self.assertRaisesRegex(ValueError, "registered same-call"):
+                release.require_voxcpm_native_journal(None)
 
 
 if __name__ == "__main__":
