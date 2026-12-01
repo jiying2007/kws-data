@@ -1,0 +1,29 @@
+name: Final synthetic IPA contract
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - automation/final_ipa_*
+      - automation/test_final_ipa_evaluate.py
+      - automation/english_voxcpm_v7_evaluate.py
+      - research/synthetic-controls-v7/build_blind.py
+      - research/synthetic-controls-v7/observe_blind.py
+      - research/synthetic-controls-v7/run_blind.sh
+      - research/synthetic-controls-v7/phone-evidence/ctc_phone_evidence.py
+      - .github/workflows/final-ipa-contract.yml
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+      - run: python -m unittest discover -s automation -p test_final_ipa_evaluate.py -v
