@@ -1,0 +1,45 @@
+{
+  "aggregate_only": [
+    "correct_named",
+    "named_correct_by_class",
+    "wrong_named",
+    "open_as_named",
+    "target_false_accepts",
+    "A_only_correct",
+    "B_only_correct",
+    "both_correct",
+    "neither_correct"
+  ],
+  "b_blind_design_sha256": "e7e25c40762c3e384d68b92843d1933ecc589d7a521ebd0d20d8de4217fc188b",
+  "blind_at_registration": {
+    "observed": 0,
+    "planned": 144,
+    "rendered": 0
+  },
+  "controls": "Only primary B may qualify on B. This secondary readback cannot select or release a scorer, infer a hardware result, or remove ambiguous inputs. If B has no valid calibration no blind cohort or comparison will run.",
+  "input": "Use all 144 identical unaltered PCM and all four existing first native returns. Both scorers use the B registered open lexicon. No additional native inference or production authorization.",
+  "models": {
+    "A": {
+      "canonical_threshold_sha256": "28d7a946aee3cda94c3d41946c669c977b7239381639ad76fe7f4022f5abfb79",
+      "scorer_commit": "939433d9a6fa7f13b2ccbe4b2dee10cae69c2d5c",
+      "scorer_sha256": "aa7e8444f04fa97ec97a6f3c462ee356a6c1ffb971b55e7e54dc329cf09caa49",
+      "threshold_commit": "9e5d6d20c2fbbe8f64029806bd1beea6bd0083f0",
+      "threshold_file_sha256": "b3797d03dee93da086bf52422e6db6082a7444b1a0dd22685ef9c0fe968c1381"
+    },
+    "B": {
+      "scorer_commit": "660f162f684ae7103149b6ddbed74b12c845df60",
+      "scorer_sha256": "1df69cde8e5921c865655b719e16490db43f4622a812c459b38bb56e1ae88a7b",
+      "threshold_rule": "The original successful B 72-row calibration lock must be publicly committed with zero blind synthesis or observation. Use its exact canonical digest from the sealed primary blind gate. No other B point, run, threshold or scorer is eligible."
+    }
+  },
+  "planned_denominators": {
+    "all_named": 96,
+    "each_named": 12,
+    "open": 48,
+    "per_target_non_target": 132
+  },
+  "purpose": "Descriptive fixed comparison of already frozen A and B scorers on the one registered B blind cohort, only after its primary result is sealed.",
+  "schema": "kws-g1-secondary-paired-research-v5",
+  "source_registration_commit": "5c4896e9b2ceeddb43205a7be855eb0b8d985497",
+  "source_registration_sha256": "96dcddf0910a5e918db07ffa6673d0ba19b9f9ad2ccd440d3a29d511f5676208"
+}
