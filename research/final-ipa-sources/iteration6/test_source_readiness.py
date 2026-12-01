@@ -60,6 +60,45 @@ class SixthSourceReadiness(unittest.TestCase):
         with self.assertRaises(ValueError):
             check({**manifest, "rows": [*rows[:-1], {**rows[-1], "pcm_sha256": baseline[0]}]}, valid)
 
+    def test_real_sixth_lock_contract_without_duplicate_batch_id_field(self):
+        import tempfile
+        import json
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "controls/blind").mkdir(parents=True)
+            rows = [{"id": f"{i:032x}", "pcm_sha256": f"{i:064x}"} for i in range(72)]
+            batch = "g1-sixth-calibration"
+            study.save(root / "design.json", {"role": study.CAL, "batch_id": batch, "rows": rows})
+            study.save(root / "controls/blind/manifest.json", {"rows": rows})
+            design = study.sha(root / "design.json")
+            pins = dict(scorer_sha256="a"*64, protocol_sha256="b"*64, worker_sha256="c"*64)
+            reg = dict(**pins, historical_pcm_sha256="d"*64, preregistered={
+                study.CAL: dict(design_sha256=design, planned=72, batch_id=batch)})
+            evidence = dict(**pins, counts={}, anonymous_sha256="e"*64, receipt_set_sha256="f"*64)
+            lock = dict(**evidence, schema="kws-sixth-calibration-v1", scorer="a"*64,
+                        historical_pcm_sha256="d"*64, calibration_design_sha256=design,
+                        ids=[r["id"] for r in rows], pcm=[r["pcm_sha256"] for r in rows],
+                        thresholds={str(i): 0 for i in range(8)})
+            cal = dict(**evidence, schema="kws-composite-calibration-v6", passed=True, role=study.CAL,
+                       batch_id=batch, planned_rows=72, receipt_count=288, design_sha256=design)
+            study.save(root / "THRESHOLDS.json", lock)
+            pin = study.canonical_hash(lock)
+            (root / "CALIBRATION.json").write_text(json.dumps(cal))
+            self.assertEqual(study.verify_blind_lock(reg, root, pin, root), set(lock["pcm"]))
+            for key, value in [("batch_id", "wrong"), ("receipt_set_sha256", "0"*64),
+                               ("anonymous_sha256", "1"*64), ("receipt_count", 284), ("passed", False)]:
+                (root / "CALIBRATION.json").write_text(json.dumps({**cal, key:value}))
+                with self.assertRaises(ValueError):
+                    study.verify_blind_lock(reg, root, pin, root)
+            (root / "CALIBRATION.json").write_text(json.dumps(cal))
+            for changes in [{"calibration_design_sha256": "0"*64}, {"ids": lock["ids"][:-1]},
+                            {"pcm": lock["pcm"][::-1]}, {"thresholds": None}]:
+                changed = {**lock, **changes}
+                (root / "THRESHOLDS.json").write_text(json.dumps(changed))
+                with self.assertRaises(ValueError):
+                    study.verify_blind_lock(reg, root, study.canonical_hash(changed), root)
+
     def test_blind_cannot_process_without_fresh_positive_calibration(self):
         with self.assertRaises(ValueError):
             study.verify_blind_lock({}, None, None)

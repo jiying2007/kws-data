@@ -25,7 +25,7 @@ sys.path[:0] = [
 import render as native
 from iteration4.study import verify_source_identities
 from enroll import save, sha
-from batch import ROLES, ROWS, SHAPE, read, require, pins, verify_blind_lock
+from batch import ROLES, ROWS, SHAPE, read, require, pins, canonical_hash
 import flite_events
 from espeak_events import formant
 from flite_native import create as create_flite
@@ -230,6 +230,39 @@ def register(a):
     print(sha(a.registration))
 
 
+def verify_blind_lock(reg, calibration_dir, lock_pin, cal_root=None):
+    require(calibration_dir is not None and cal_root is not None and pins(lock_pin),
+            "blind generation requires a positive registered calibration")
+    cal = read(calibration_dir / "CALIBRATION.json")
+    lock = read(calibration_dir / "THRESHOLDS.json")
+    cohort = reg["preregistered"][CAL]
+    design_path = cal_root / "design.json"
+    require(sha(design_path) == cohort["design_sha256"], "registered calibration design")
+    design = read(design_path)
+    require(cohort["planned"] == 72 and design["role"] == CAL
+            and design["batch_id"] == cohort["batch_id"] == cal["batch_id"]
+            and cal["design_sha256"] == lock["calibration_design_sha256"] == cohort["design_sha256"],
+            "calibration batch and design")
+    require(cal["schema"] == "kws-composite-calibration-v6" and lock["schema"] == "kws-sixth-calibration-v1"
+            and cal["passed"] is True and cal["role"] == CAL and cal["planned_rows"] == 72
+            and cal["receipt_count"] == 288 and cal["counts"] == lock["counts"]
+            and canonical_hash(lock) == lock_pin
+            and isinstance(lock["thresholds"], dict) and len(lock["thresholds"]) == 8,
+            "sixth calibration result or supplied canonical threshold pin")
+    require(all(cal[k] == reg[k] == lock[k] for k in ("scorer_sha256", "protocol_sha256", "worker_sha256"))
+            and lock["scorer"] == reg["scorer_sha256"]
+            and lock["historical_pcm_sha256"] == reg["historical_pcm_sha256"]
+            and pins(lock["receipt_set_sha256"], lock["anonymous_sha256"])
+            and cal["receipt_set_sha256"] == lock["receipt_set_sha256"]
+            and cal["anonymous_sha256"] == lock["anonymous_sha256"], "calibration evidence bindings")
+    rows = read(cal_root / "controls/blind/manifest.json")["rows"]
+    ids, pcm = sorted(r["id"] for r in rows), sorted(r["pcm_sha256"] for r in rows)
+    require(len(rows) == len(set(ids)) == len(set(pcm)) == 72 and pins(*pcm)
+            and ids == lock["ids"] == sorted(r["id"] for r in design["rows"])
+            and pcm == lock["pcm"], "fresh calibration PCM roster")
+    return set(pcm)
+
+
 def render(a):
     import numpy as np
     from scipy.signal import resample_poly
@@ -255,7 +288,7 @@ def render(a):
     native.checked(a.history, reg["historical_pcm_sha256"])
     require(len(blocked) == reg["historical_pcm_count"], "history size")
     if role == BLIND:
-        blocked.update(verify_blind_lock(reg, a.calibration_dir, a.lock_sha256))
+        blocked.update(verify_blind_lock(reg, a.calibration_dir, a.lock_sha256, a.private / CAL))
         require(
             read(a.calibration_dir / "CALIBRATION.json")["source_registration_sha256"]
             == a.registration_sha256,
