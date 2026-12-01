@@ -308,6 +308,9 @@ def write_report(output, report):
 
 
 def main():
+    if sys.argv[1:2] == ["final-ipa"]:
+        from final_ipa_evaluate import main as evaluate_final
+        raise SystemExit(evaluate_final(sys.argv[2:]))
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--blind-source", type=Path, required=True)

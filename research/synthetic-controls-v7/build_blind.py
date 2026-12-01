@@ -62,6 +62,12 @@ HERE=ROOT
     old="    ctc, function_sha = ctc_function(regular(HERE / \"english_final_ipa_xlsr_once.py\"))"
     original=inspect.getsource(ctc.ctc_tokens).rstrip()
     if old not in s or hashlib.sha256(Path(ctc.__file__).read_bytes()).hexdigest()!=phone.CTC_HELPER_SHA256:raise ValueError('canonical CTC function')
+    # An all-special argmax is a valid acoustic return. Preserve the [] and raw
+    # logits so that the final classifier can abstain without another forward.
+    guard = "1 <= len(tokens) <= 300"
+    if original.count(guard) != 1:
+        raise ValueError("unexpected native CTC token validation")
+    original = original.replace(guard, "0 <= len(tokens) <= 300")
     s=s.replace(old,"    ctc, function_sha = ctc_tokens, "+repr(hashlib.sha256(original.encode()).hexdigest()))
     source=preamble
     for name in ['SCHEMA','CTC_HELPER_SHA256','RUNTIME_VERSIONS','PROCESSOR_SOURCE_FILES','CONV_KERNEL','CONV_STRIDE','DECODE_CONFIG','OBSERVERS','OBSERVER_FILES']:
