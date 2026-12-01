@@ -39,7 +39,7 @@ def deny_network():
     if lib.seccomp_load(ctx):raise RuntimeError('seccomp load')
 
 
-def verify(provider,weights,manifest):
+def verify(provider,weights,manifest,expected_rows=24):
     if platform.python_version()!='3.12.16':raise ValueError('interpreter pin')
     norm=lambda x:re.sub(r'[-_.]+','-',x).lower()
     rows=(BASE/(provider+'.lock')).read_text().splitlines()
@@ -61,8 +61,8 @@ def verify(provider,weights,manifest):
                 with tar.extractfile(m) as f: hd=hashlib.file_digest(f,'sha256').hexdigest()
                 if hashfile(native)!=hd: raise ValueError('extracted runtime pin')
     inp=json.loads(manifest.read_text())['rows']
-    if len(inp)!=24 or len({r['pcm_sha256'] for r in inp})!=24 or len({r['id'] for r in inp})!=24:raise ValueError('unique denominator')
-    if len(list(manifest.parent.iterdir()))!=25:raise ValueError('unexpected blind inputs')
+    if len(inp)!=expected_rows or len({r['pcm_sha256'] for r in inp})!=expected_rows or len({r['id'] for r in inp})!=expected_rows:raise ValueError('unique denominator')
+    if len(list(manifest.parent.iterdir()))!=expected_rows+1:raise ValueError('unexpected blind inputs')
     for row in inp:
         if set(row)!={'id','pcm_sha256','samples','wav_sha256'} or not re.fullmatch('[a-f0-9]{32}',row['id']):raise ValueError('manifest fields')
         if hashfile(manifest.parent/(row['id']+'.wav'))!=row['wav_sha256']:raise ValueError('input hash preflight')
@@ -71,14 +71,15 @@ def verify(provider,weights,manifest):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('provider');parser.add_argument('manifest_sha')
+    parser.add_argument('--rows',type=int,choices=(8,22,24,32,72,96,144),default=24)
     args=parser.parse_args();p=args.provider
     weights=Path('/weights');manifest=Path('/blind/manifest.json');out=Path('/out')
     if hashfile(manifest)!=args.manifest_sha:raise ValueError('blind manifest hash mismatch')
     for k in ('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','HF_DATASETS_OFFLINE'):os.environ[k]='1'
     deny_network()
-    rows=verify(p,weights,manifest)
+    rows=verify(p,weights,manifest,args.rows)
     identity=json.loads((BASE/'identities.json').read_text())[p]
-    write(out/'preflight.json',{'provider':p,'manifest':args.manifest_sha,'rows':24,
+    write(out/'preflight.json',{'provider':p,'manifest':args.manifest_sha,'rows':len(rows),
         'identity':identity,'runtime_lock':hashfile(BASE/(p+'.lock')),'network_connect_denied':True,
         'worker_files':{x.name:hashfile(x) for x in BASE.iterdir() if x.is_file()},'training':False})
     if p=='phoneme':
