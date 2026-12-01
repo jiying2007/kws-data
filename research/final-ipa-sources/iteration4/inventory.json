@@ -1,0 +1,267 @@
+{
+  "attribution": {
+    "espeak-ng-formant": {
+      "callback_source_sha256": "4857761b7e958d0f6ef94bb545d7566b581aa78c336784a7c74c77098c965443",
+      "identity": "espeakng-loader==0.2.4",
+      "language_sha256": "41534c2a22df5dd4f1052ff9e1a33a3ea7bff5a26b5c02bdad5ba8ddb7524704",
+      "library_sha256": "b15ce0803b26254e8a0d088c6b9281a2637b2b02613147cc320cfdefaf2c3ccf",
+      "rights": "GPL-3.0-or-later program and bundled voice definitions; this study distributes neither. No MBROLA or sampled voice is used.",
+      "shared_ancestry": "All selected native variant definitions share the US English phoneme inventory. They are distinct parameter sets, not human speakers or independent engines. The historical m3/f3 variants are excluded.",
+      "source": "https://github.com/espeak-ng/espeak-ng/blob/1.52.0/COPYING",
+      "weight_family": "espeak-ng US English rules",
+      "wheel_sha256": "08721baf27d13d461f6be6eed9a65277e70d68234ff484fd8b9897b222cdcb6d"
+    },
+    "flite-clustergen": {
+      "identity": "Flite 2.2, CMU US AWB/RMS/SLT",
+      "rights": "CMU permissive conditions in the upstream engine and generated voice source. All credits and redistribution notices apply.",
+      "runtime_sha256": {
+        "libflite.so.2.2": "490ffd91ee67acbe4279a6b736dafdacba7a88211985960282e27c0d2d7c6eaf",
+        "libflite_cmulex.so.2.2": "0bbf45f1cdc8f045ea04723494e6f870fe695f9926e75a4c8c2c9916e3970bb8",
+        "libflite_usenglish.so.2.2": "bd46f4507c4cfd14a470ea4775778518af55d7ce9a688c77606607c3414b0357"
+      },
+      "shared_ancestry": "Three standalone generative models of distinct CMU ARCTIC source speakers. Each registers its own CG parameter database and cg_synth. No KAL/KAL16, diphone database, residual units, WAV import, or speaker-vector conditioning.",
+      "source": "https://github.com/festvox/flite/blob/v2.2/COPYING",
+      "source_sha256": {
+        "flite-awb.c": "0433b55c153e4f1a7770ae5f441d7c8dde5fc21e1e9047eb4b97762951f27d05",
+        "flite-cg.c": "5d900a00800ab52832432e798cf4ae45f877fdba4e2ebed7f425ff97b9773a14",
+        "flite-license": "d31bceaf2823d56a8c9400f7bde3b17140e739e991eb4f203bdcf9827754ab59",
+        "flite-rms.c": "890d7b59e3823af8715fb1ed1a25ec247be5fef15a4136361c423fd11a721de8",
+        "flite-slt.c": "86904a26f803817d358bba5f7912f88dcf5f42a4a02432d09daf9fc2b4e85463"
+      },
+      "voice_source_urls": [
+        "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_awb/cmu_us_awb.c",
+        "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_rms/cmu_us_rms.c",
+        "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_slt/cmu_us_slt.c"
+      ],
+      "weight_family": "CMU Flite US ClusterGen"
+    },
+    "piper-libritts-high": {
+      "attribution": "Heiga Zen et al., LibriTTS; rhasspy/Piper contributors.",
+      "config_path": "en/en_US/libritts/high/en_US-libritts-high.onnx.json",
+      "config_sha256": "2efdc6d7f954588b8180132cbd9b8001933fdd00932c92bc92fd0d2028a9eb3d",
+      "dataset": "https://www.openslr.org/60/",
+      "identity": "rhasspy/piper-voices@de3dcfdf1912bb49726dc4aa11c26017ce2ac62a",
+      "model_card_sha256": "c478d826aae8a6332f69509271a56083b9ece014a993e16fc79cb94968106a5f",
+      "repository_license": "https://huggingface.co/rhasspy/piper-voices/blob/de3dcfdf1912bb49726dc4aa11c26017ce2ac62a/LICENSE",
+      "rights": "LibriTTS CC BY 4.0. Piper voice model repository MIT. Piper TTS runtime GPL-3.0. Each reference is recorded separately.",
+      "shared_ancestry": "One model, six distinct built-in conditional IDs mapped to different source speakers. No external embeddings or reference audio are opened.",
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/de3dcfdf1912bb49726dc4aa11c26017ce2ac62a/en/en_US/libritts/high/MODEL_CARD",
+      "weight_family": "Piper/LibriTTS-high"
+    }
+  },
+  "cg_external": {
+    "attribution": "CMU FestVox / Flite and CMU ARCTIC voice builders and contributors.",
+    "distributor_ebuild": "https://github.com/gentoo/gentoo/blob/700c978ab6c72355947fae9e296e962ac3bc0784/app-accessibility/flite/flite-2.2-r1.ebuild",
+    "distributor_manifest": "https://github.com/gentoo/gentoo/blob/700c978ab6c72355947fae9e296e962ac3bc0784/app-accessibility/flite/Manifest",
+    "ebuild_sha256": "20664ac5245f47105f7d7b484bbe64fda0789fa5479d6a3cecf229d657b9274a",
+    "manifest_sha256": "7d55a7205c8976518972816ec0efe2e5156bbdb4a190f04e7b92f0dfce929891",
+    "native_format": "CMU_FLITE_CG_VOXDATA-v2.0",
+    "parent_corpus": "CMU ARCTIC",
+    "upstream": "https://github.com/festvox/flite/blob/v2.2/tools/get_voices",
+    "upstream_voices": "http://www.festvox.org/flite/packed/flite-2.2/voices/",
+    "use": "CMU ClusterGen parameter voices. Local synthesis from three packaged statistical databases. Gentoo distributes the three files under the Flite package license declarations. The project retains attribution and redistributes neither the model files nor source recordings."
+  },
+  "final_holdout": "Coqui VITS VCTK release (tts_models/en/vctk/vits)",
+  "histories": {
+    "inventory.json": "5db9efebb4dcd85d89b8cb0cbd7528269009a1529cea16074a17844abf05d963",
+    "iteration2/inventory.json": "7fb996bd35fe5427291b0215261110626d86cd34a09bb8ef8f0d5692da96b849",
+    "iteration3/inventory.json": "24ecba88c4f07251ca4ad5b15001d1b7779d194f8e5261e438e4463af3680d1b"
+  },
+  "prior_parents": 54,
+  "schema": "kws-v7-round4-source-reserve",
+  "scope": "Prospective reservation only. No G1 design enrolled or input rendered by this tool.",
+  "sources": [
+    {
+      "asset_path": "espeak-ng-data/voices/!v/antonio",
+      "asset_sha256": "c90477080cd9aa9c384770c0ec18901d01e9851f1bc7d15526a2565a3b0c4da5",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_calibration",
+      "source_parent": "espeak-ng-definition:antonio",
+      "voice": "antonio",
+      "voice_family": "espeak-ng-definition:antonio"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/aunty",
+      "asset_sha256": "0aede4d1ca614f32c348f3d728eab58322ccd016e8531234fdc3dfcf00e32bf1",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_calibration",
+      "source_parent": "espeak-ng-definition:aunty",
+      "voice": "aunty",
+      "voice_family": "espeak-ng-definition:aunty"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/belinda",
+      "asset_sha256": "9bd791b7115820e25ada82b4911134d5116e8238b4fd4d214dfccf162576141c",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_calibration",
+      "source_parent": "espeak-ng-definition:belinda",
+      "voice": "belinda",
+      "voice_family": "espeak-ng-definition:belinda"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/benjamin",
+      "asset_sha256": "3fa10b0d865fc751fd9c8ed1dabac4bb9b011ea2b95064d4d25a8c719f7785d8",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_blind",
+      "source_parent": "espeak-ng-definition:benjamin",
+      "voice": "benjamin",
+      "voice_family": "espeak-ng-definition:benjamin"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/boris",
+      "asset_sha256": "f23d0a6ee2eeb7e3340506d61d422b691fb04f4e98977ea15c1e0ee5715846d5",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_blind",
+      "source_parent": "espeak-ng-definition:boris",
+      "voice": "boris",
+      "voice_family": "espeak-ng-definition:boris"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/david",
+      "asset_sha256": "50b5cb5f61a50f5ff5299dd22e5d645446746dbc36909595f6ae47bac0bda9c3",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_blind",
+      "source_parent": "espeak-ng-definition:david",
+      "voice": "david",
+      "voice_family": "espeak-ng-definition:david"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/gustave",
+      "asset_sha256": "5fa89cf8625cd460b9309748eca019ab5b325a04dccbd29f1a9b2a00caa2e848",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_blind",
+      "source_parent": "espeak-ng-definition:gustave",
+      "voice": "gustave",
+      "voice_family": "espeak-ng-definition:gustave"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/ian",
+      "asset_sha256": "c0722c7954d3e6582e3f5b3f584140675ab060ac3c6cac5dd11a74592db5550a",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_blind",
+      "source_parent": "espeak-ng-definition:ian",
+      "voice": "ian",
+      "voice_family": "espeak-ng-definition:ian"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/miguel",
+      "asset_sha256": "9c8c2bbe9fba6d1f06eb63ee67d98d7ebb8846b2bf13847a9b359c90ba9fa8fe",
+      "clone_reference_parents": [],
+      "engine": "espeak-ng-formant",
+      "role": "scorer_blind",
+      "source_parent": "espeak-ng-definition:miguel",
+      "voice": "miguel",
+      "voice_family": "espeak-ng-definition:miguel"
+    },
+    {
+      "asset_path": "cmu_us_axb.flitevox",
+      "asset_sha256": "6d96bbf4e8ec686ee57d8cf6311ae6269d73c0a9e4fe52180468cfa1892b17ce",
+      "blake2b": "48966bfc6477aeb4daeabf1215feb32dd390c0e08974e0b58d0d08ebc09ba4127db02d3f61fc2f1513480333ac445140ed895510c8958814873c7a117a7e941e",
+      "bytes": 7260569,
+      "clone_reference_parents": [],
+      "distfile": "https://distfiles.gentoo.org/distfiles/00/cmu_us_axb.flitevox",
+      "engine": "flite-clustergen",
+      "role": "scorer_calibration",
+      "sha512": "c680841b5cc3792a9cb4e4c8c5abdb4604986fc5b590865f513d1cb45f868d8072ade5502ac609a4ef930b219ab2db3abe804a82883441f143f5641a6b93107a",
+      "source_parent": "cmu-arctic:axb",
+      "voice": "axb",
+      "voice_family": "cmu-arctic:axb"
+    },
+    {
+      "asset_path": "cmu_us_eey.flitevox",
+      "asset_sha256": "875a9a6f7f3a746549138d5817bb49419ac1290a7023b014114f88bc68f0cab9",
+      "blake2b": "02cbedb2a536beffa55c8c88cb5f328b5640fca8d24f3abcd07f169b782201982d97661f4a352f47c1966f00fb11aa789b3e0bb94916be1af7c8ee59ab1aebb6",
+      "bytes": 6092398,
+      "clone_reference_parents": [],
+      "distfile": "https://distfiles.gentoo.org/distfiles/43/cmu_us_eey.flitevox",
+      "engine": "flite-clustergen",
+      "role": "scorer_calibration",
+      "sha512": "a433a7e752ac1fcc6ade1ec25e5c5564603317cdeb5995b1f8d5305abd49ae66f65b41068ba30f41d790a11ba4a0f28c178fcaa06cfd9329a43abdbff9ea699b",
+      "source_parent": "cmu-arctic:eey",
+      "voice": "eey",
+      "voice_family": "cmu-arctic:eey"
+    },
+    {
+      "asset_path": "cmu_us_ksp.flitevox",
+      "asset_sha256": "53927cdb7eb3f83d8db2faa79fdb8115c82e96ca71c4b095eb05c67667d36a02",
+      "blake2b": "bf2039a8c9c18b625ae0d1d364427db0f8d906f7a29d33bf533a5365e5cc20c0bc841d7c40da01d486090fd7ea7146dd48f892ef3970884a0a07c5bdd5ef857d",
+      "bytes": 11765452,
+      "clone_reference_parents": [],
+      "distfile": "https://distfiles.gentoo.org/distfiles/fb/cmu_us_ksp.flitevox",
+      "engine": "flite-clustergen",
+      "role": "scorer_calibration",
+      "sha512": "a0f88c312cd1551defa0b2a9c631748ef145d5671400bbcfe1e43adf98b6983622800067c82e9d40cc5ee082dbb8cff8c776c59582bef08dee4bccd12fbddda0",
+      "source_parent": "cmu-arctic:ksp",
+      "voice": "ksp",
+      "voice_family": "cmu-arctic:ksp"
+    },
+    {
+      "asset_path": "en/en_US/libritts/high/en_US-libritts-high.onnx",
+      "asset_sha256": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+      "clone_reference_parents": [],
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "source_parent": "libri-speaker:9022",
+      "voice": 160,
+      "voice_family": "libri-speaker:9022"
+    },
+    {
+      "asset_path": "en/en_US/libritts/high/en_US-libritts-high.onnx",
+      "asset_sha256": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+      "clone_reference_parents": [],
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "source_parent": "libri-speaker:6937",
+      "voice": 163,
+      "voice_family": "libri-speaker:6937"
+    },
+    {
+      "asset_path": "en/en_US/libritts/high/en_US-libritts-high.onnx",
+      "asset_sha256": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+      "clone_reference_parents": [],
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "source_parent": "libri-speaker:2230",
+      "voice": 169,
+      "voice_family": "libri-speaker:2230"
+    },
+    {
+      "asset_path": "en/en_US/libritts/high/en_US-libritts-high.onnx",
+      "asset_sha256": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+      "clone_reference_parents": [],
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "source_parent": "libri-speaker:3994",
+      "voice": 172,
+      "voice_family": "libri-speaker:3994"
+    },
+    {
+      "asset_path": "en/en_US/libritts/high/en_US-libritts-high.onnx",
+      "asset_sha256": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+      "clone_reference_parents": [],
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "source_parent": "libri-speaker:4973",
+      "voice": 176,
+      "voice_family": "libri-speaker:4973"
+    },
+    {
+      "asset_path": "en/en_US/libritts/high/en_US-libritts-high.onnx",
+      "asset_sha256": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+      "clone_reference_parents": [],
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "source_parent": "libri-speaker:2481",
+      "voice": 178,
+      "voice_family": "libri-speaker:2481"
+    }
+  ]
+}
