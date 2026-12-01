@@ -1,0 +1,1070 @@
+{
+  "anon_id_sha256": "2a90afff1ef90bd25bc5d88185a95b41a9e99a6097dda38fb5642afcfc5fba4f",
+  "assignment": "Sort sources by voice_family, use the six axes in v_b,s_z,m_n,i_eh,r_m,suffix order and listed pair order. For zero-based source and pair indices vi,pi select carrier[(vi+pi)%2].",
+  "axes": {
+    "i_eh": [
+      "feed/fed",
+      "feel/fell",
+      "seat/set"
+    ],
+    "m_n": [
+      "met/net",
+      "mice/nice",
+      "sum/sun"
+    ],
+    "r_m": [
+      "road/mode",
+      "roast/most",
+      "rope/mope"
+    ],
+    "s_z": [
+      "ice/eyes",
+      "loose/lose",
+      "lacy/lazy"
+    ],
+    "suffix": [
+      "bear/bearing",
+      "rose/roses",
+      "ice/icing"
+    ],
+    "v_b": [
+      "vat/bat",
+      "veil/bail",
+      "very/berry"
+    ]
+  },
+  "base_input_lexicon_sha256": "0fdff4359ff1e6d8016316dbc00b32786c9ca9d745f7945a9c7acba184afd7c0",
+  "carrier_words": 4,
+  "carriers": [
+    "say {} twice",
+    "{} came next"
+  ],
+  "design_file_sha256": "d7dcc7394d077bebc2c2b175f1ad920e0b048290e79d48230b14a6419e706aca",
+  "distinct_ordinary_words": 35,
+  "draws_per_row": 1,
+  "engines": {
+    "kokoro_duration_predictor_sha256": "0c5234d4106512a9dbe5dfe145ca7342adad01e1a939502dfa3cd2f9acd76428",
+    "kokoro_model_sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+    "procedural": {
+      "espeak-ng-formant": {
+        "callback_source_sha256": "4857761b7e958d0f6ef94bb545d7566b581aa78c336784a7c74c77098c965443",
+        "identity": "espeakng-loader==0.2.4",
+        "language_sha256": "41534c2a22df5dd4f1052ff9e1a33a3ea7bff5a26b5c02bdad5ba8ddb7524704",
+        "library_sha256": "b15ce0803b26254e8a0d088c6b9281a2637b2b02613147cc320cfdefaf2c3ccf",
+        "rights": "GPL-3.0-or-later program and bundled voice definitions; this study distributes neither. No MBROLA or sampled voice is used.",
+        "shared_ancestry": "All selected native variant definitions share the US English phoneme inventory. They are distinct parameter sets, not human speakers or independent engines. The historical m3/f3 variants are excluded.",
+        "source": "https://github.com/espeak-ng/espeak-ng/blob/1.52.0/COPYING",
+        "weight_family": "espeak-ng US English rules",
+        "wheel_sha256": "08721baf27d13d461f6be6eed9a65277e70d68234ff484fd8b9897b222cdcb6d"
+      },
+      "flite-clustergen": {
+        "identity": "Flite 2.2, CMU US AWB/RMS/SLT",
+        "rights": "CMU permissive conditions in the upstream engine and generated voice source. All credits and redistribution notices apply.",
+        "runtime_sha256": {
+          "libflite.so.2.2": "490ffd91ee67acbe4279a6b736dafdacba7a88211985960282e27c0d2d7c6eaf",
+          "libflite_cmulex.so.2.2": "0bbf45f1cdc8f045ea04723494e6f870fe695f9926e75a4c8c2c9916e3970bb8",
+          "libflite_usenglish.so.2.2": "bd46f4507c4cfd14a470ea4775778518af55d7ce9a688c77606607c3414b0357"
+        },
+        "shared_ancestry": "Three standalone generative models of distinct CMU ARCTIC source speakers. Each registers its own CG parameter database and cg_synth. No KAL/KAL16, diphone database, residual units, WAV import, or speaker-vector conditioning.",
+        "source": "https://github.com/festvox/flite/blob/v2.2/COPYING",
+        "source_sha256": {
+          "flite-awb.c": "0433b55c153e4f1a7770ae5f441d7c8dde5fc21e1e9047eb4b97762951f27d05",
+          "flite-cg.c": "5d900a00800ab52832432e798cf4ae45f877fdba4e2ebed7f425ff97b9773a14",
+          "flite-license": "d31bceaf2823d56a8c9400f7bde3b17140e739e991eb4f203bdcf9827754ab59",
+          "flite-rms.c": "890d7b59e3823af8715fb1ed1a25ec247be5fef15a4136361c423fd11a721de8",
+          "flite-slt.c": "86904a26f803817d358bba5f7912f88dcf5f42a4a02432d09daf9fc2b4e85463"
+        },
+        "voice_source_urls": [
+          "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_awb/cmu_us_awb.c",
+          "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_rms/cmu_us_rms.c",
+          "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_slt/cmu_us_slt.c"
+        ],
+        "weight_family": "CMU Flite US ClusterGen"
+      }
+    },
+    "tokenizer_sha256": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34"
+  },
+  "g1_authority": false,
+  "historical_pcm_count": 7158,
+  "historical_pcm_sha256": "2c8241b6def8a8bea36f148271731c5ad5d99602110fba450f59838dd9b1fd8d",
+  "holdout_status": "existing supervised development source parents only",
+  "id_rule": "First 32 hex chars of SHA256(UTF8(seed | row | voice_family | slash-separated-pair | side)) with literal | delimiters and no surrounding whitespace. Pair ID similarly uses seed | pair | voice_family | slash-separated-pair. RNG seed is the integer encoded by its first seven hex digits.",
+  "kws_training_authority": false,
+  "lexicon": {
+    "bail": {
+      "cmu": [
+        "b",
+        "ey1",
+        "l"
+      ],
+      "espeak": [
+        "b",
+        "'eI",
+        "l"
+      ],
+      "ipa": [
+        "b",
+        "eɪ",
+        "l"
+      ],
+      "kokoro": "bˈAl"
+    },
+    "bat": {
+      "cmu": [
+        "b",
+        "ae1",
+        "t"
+      ],
+      "espeak": [
+        "b",
+        "'a",
+        "t"
+      ],
+      "ipa": [
+        "b",
+        "æ",
+        "t"
+      ],
+      "kokoro": "bˈæt"
+    },
+    "bear": {
+      "cmu": [
+        "b",
+        "eh1",
+        "r"
+      ],
+      "espeak": [
+        "b",
+        "'E",
+        "r"
+      ],
+      "ipa": [
+        "b",
+        "ɛ",
+        "ɹ"
+      ],
+      "kokoro": "bˈɛɹ"
+    },
+    "bearing": {
+      "cmu": [
+        "b",
+        "eh1",
+        "r",
+        "ih0",
+        "ng"
+      ],
+      "espeak": [
+        "b",
+        "'E",
+        "r",
+        "I",
+        "N"
+      ],
+      "ipa": [
+        "b",
+        "ɛ",
+        "ɹ",
+        "ɪ",
+        "ŋ"
+      ],
+      "kokoro": "bˈɛɹɪŋ"
+    },
+    "berry": {
+      "cmu": [
+        "b",
+        "eh1",
+        "r",
+        "iy0"
+      ],
+      "espeak": [
+        "b",
+        "'E",
+        "r",
+        "i:"
+      ],
+      "ipa": [
+        "b",
+        "ɛ",
+        "ɹ",
+        "i"
+      ],
+      "kokoro": "bˈɛɹi"
+    },
+    "came": {
+      "cmu": [
+        "k",
+        "ey1",
+        "m"
+      ],
+      "espeak": [
+        "k",
+        "'eI",
+        "m"
+      ],
+      "ipa": [
+        "k",
+        "eɪ",
+        "m"
+      ],
+      "kokoro": "kˈAm"
+    },
+    "eyes": {
+      "cmu": [
+        "ay1",
+        "z"
+      ],
+      "espeak": [
+        "'aI",
+        "z"
+      ],
+      "ipa": [
+        "aɪ",
+        "z"
+      ],
+      "kokoro": "ˈIz"
+    },
+    "fed": {
+      "cmu": [
+        "f",
+        "eh1",
+        "d"
+      ],
+      "espeak": [
+        "f",
+        "'E",
+        "d"
+      ],
+      "ipa": [
+        "f",
+        "ɛ",
+        "d"
+      ],
+      "kokoro": "fˈɛd"
+    },
+    "feed": {
+      "cmu": [
+        "f",
+        "iy1",
+        "d"
+      ],
+      "espeak": [
+        "f",
+        "'i:",
+        "d"
+      ],
+      "ipa": [
+        "f",
+        "i",
+        "d"
+      ],
+      "kokoro": "fˈid"
+    },
+    "feel": {
+      "cmu": [
+        "f",
+        "iy1",
+        "l"
+      ],
+      "espeak": [
+        "f",
+        "'i:",
+        "l"
+      ],
+      "ipa": [
+        "f",
+        "i",
+        "l"
+      ],
+      "kokoro": "fˈil"
+    },
+    "fell": {
+      "cmu": [
+        "f",
+        "eh1",
+        "l"
+      ],
+      "espeak": [
+        "f",
+        "'E",
+        "l"
+      ],
+      "ipa": [
+        "f",
+        "ɛ",
+        "l"
+      ],
+      "kokoro": "fˈɛl"
+    },
+    "ice": {
+      "cmu": [
+        "ay1",
+        "s"
+      ],
+      "espeak": [
+        "'aI",
+        "s"
+      ],
+      "ipa": [
+        "aɪ",
+        "s"
+      ],
+      "kokoro": "ˈIs"
+    },
+    "icing": {
+      "cmu": [
+        "ay1",
+        "s",
+        "ih0",
+        "ng"
+      ],
+      "espeak": [
+        "'aI",
+        "s",
+        "I",
+        "N"
+      ],
+      "ipa": [
+        "aɪ",
+        "s",
+        "ɪ",
+        "ŋ"
+      ],
+      "kokoro": "ˈIsɪŋ"
+    },
+    "lacy": {
+      "cmu": [
+        "l",
+        "ey1",
+        "s",
+        "iy0"
+      ],
+      "espeak": [
+        "l",
+        "'eI",
+        "s",
+        "i:"
+      ],
+      "ipa": [
+        "l",
+        "eɪ",
+        "s",
+        "i"
+      ],
+      "kokoro": "lˈAsi"
+    },
+    "lazy": {
+      "cmu": [
+        "l",
+        "ey1",
+        "z",
+        "iy0"
+      ],
+      "espeak": [
+        "l",
+        "'eI",
+        "z",
+        "i:"
+      ],
+      "ipa": [
+        "l",
+        "eɪ",
+        "z",
+        "i"
+      ],
+      "kokoro": "lˈAzi"
+    },
+    "loose": {
+      "cmu": [
+        "l",
+        "uw1",
+        "s"
+      ],
+      "espeak": [
+        "l",
+        "'u:",
+        "s"
+      ],
+      "ipa": [
+        "l",
+        "u",
+        "s"
+      ],
+      "kokoro": "lˈus"
+    },
+    "lose": {
+      "cmu": [
+        "l",
+        "uw1",
+        "z"
+      ],
+      "espeak": [
+        "l",
+        "'u:",
+        "z"
+      ],
+      "ipa": [
+        "l",
+        "u",
+        "z"
+      ],
+      "kokoro": "lˈuz"
+    },
+    "met": {
+      "cmu": [
+        "m",
+        "eh1",
+        "t"
+      ],
+      "espeak": [
+        "m",
+        "'E",
+        "t"
+      ],
+      "ipa": [
+        "m",
+        "ɛ",
+        "t"
+      ],
+      "kokoro": "mˈɛt"
+    },
+    "mice": {
+      "cmu": [
+        "m",
+        "ay1",
+        "s"
+      ],
+      "espeak": [
+        "m",
+        "'aI",
+        "s"
+      ],
+      "ipa": [
+        "m",
+        "aɪ",
+        "s"
+      ],
+      "kokoro": "mˈIs"
+    },
+    "mode": {
+      "cmu": [
+        "m",
+        "ow1",
+        "d"
+      ],
+      "espeak": [
+        "m",
+        "'oU",
+        "d"
+      ],
+      "ipa": [
+        "m",
+        "oʊ",
+        "d"
+      ],
+      "kokoro": "mˈOd"
+    },
+    "mope": {
+      "cmu": [
+        "m",
+        "ow1",
+        "p"
+      ],
+      "espeak": [
+        "m",
+        "'oU",
+        "p"
+      ],
+      "ipa": [
+        "m",
+        "oʊ",
+        "p"
+      ],
+      "kokoro": "mˈOp"
+    },
+    "most": {
+      "cmu": [
+        "m",
+        "ow1",
+        "s",
+        "t"
+      ],
+      "espeak": [
+        "m",
+        "'oU",
+        "s",
+        "t"
+      ],
+      "ipa": [
+        "m",
+        "oʊ",
+        "s",
+        "t"
+      ],
+      "kokoro": "mˈOst"
+    },
+    "net": {
+      "cmu": [
+        "n",
+        "eh1",
+        "t"
+      ],
+      "espeak": [
+        "n",
+        "'E",
+        "t"
+      ],
+      "ipa": [
+        "n",
+        "ɛ",
+        "t"
+      ],
+      "kokoro": "nˈɛt"
+    },
+    "next": {
+      "cmu": [
+        "n",
+        "eh1",
+        "k",
+        "s",
+        "t"
+      ],
+      "espeak": [
+        "n",
+        "'E",
+        "k",
+        "s",
+        "t"
+      ],
+      "ipa": [
+        "n",
+        "ɛ",
+        "k",
+        "s",
+        "t"
+      ],
+      "kokoro": "nˈɛkst"
+    },
+    "nice": {
+      "cmu": [
+        "n",
+        "ay1",
+        "s"
+      ],
+      "espeak": [
+        "n",
+        "'aI",
+        "s"
+      ],
+      "ipa": [
+        "n",
+        "aɪ",
+        "s"
+      ],
+      "kokoro": "nˈIs"
+    },
+    "road": {
+      "cmu": [
+        "r",
+        "ow1",
+        "d"
+      ],
+      "espeak": [
+        "r",
+        "'oU",
+        "d"
+      ],
+      "ipa": [
+        "ɹ",
+        "oʊ",
+        "d"
+      ],
+      "kokoro": "ɹˈOd"
+    },
+    "roast": {
+      "cmu": [
+        "r",
+        "ow1",
+        "s",
+        "t"
+      ],
+      "espeak": [
+        "r",
+        "'oU",
+        "s",
+        "t"
+      ],
+      "ipa": [
+        "ɹ",
+        "oʊ",
+        "s",
+        "t"
+      ],
+      "kokoro": "ɹˈOst"
+    },
+    "rope": {
+      "cmu": [
+        "r",
+        "ow1",
+        "p"
+      ],
+      "espeak": [
+        "r",
+        "'oU",
+        "p"
+      ],
+      "ipa": [
+        "ɹ",
+        "oʊ",
+        "p"
+      ],
+      "kokoro": "ɹˈOp"
+    },
+    "rose": {
+      "cmu": [
+        "r",
+        "ow1",
+        "z"
+      ],
+      "espeak": [
+        "r",
+        "'oU",
+        "z"
+      ],
+      "ipa": [
+        "ɹ",
+        "oʊ",
+        "z"
+      ],
+      "kokoro": "ɹˈOz"
+    },
+    "roses": {
+      "cmu": [
+        "r",
+        "ow1",
+        "z",
+        "ih0",
+        "z"
+      ],
+      "espeak": [
+        "r",
+        "'oU",
+        "z",
+        "I",
+        "z"
+      ],
+      "ipa": [
+        "ɹ",
+        "oʊ",
+        "z",
+        "ɪ",
+        "z"
+      ],
+      "kokoro": "ɹˈOzɪz"
+    },
+    "say": {
+      "cmu": [
+        "s",
+        "ey1"
+      ],
+      "espeak": [
+        "s",
+        "'eI"
+      ],
+      "ipa": [
+        "s",
+        "eɪ"
+      ],
+      "kokoro": "sˈA"
+    },
+    "seat": {
+      "cmu": [
+        "s",
+        "iy1",
+        "t"
+      ],
+      "espeak": [
+        "s",
+        "'i:",
+        "t"
+      ],
+      "ipa": [
+        "s",
+        "i",
+        "t"
+      ],
+      "kokoro": "sˈit"
+    },
+    "set": {
+      "cmu": [
+        "s",
+        "eh1",
+        "t"
+      ],
+      "espeak": [
+        "s",
+        "'E",
+        "t"
+      ],
+      "ipa": [
+        "s",
+        "ɛ",
+        "t"
+      ],
+      "kokoro": "sˈɛt"
+    },
+    "sum": {
+      "cmu": [
+        "s",
+        "ah1",
+        "m"
+      ],
+      "espeak": [
+        "s",
+        "'V",
+        "m"
+      ],
+      "ipa": [
+        "s",
+        "ʌ",
+        "m"
+      ],
+      "kokoro": "sˈʌm"
+    },
+    "sun": {
+      "cmu": [
+        "s",
+        "ah1",
+        "n"
+      ],
+      "espeak": [
+        "s",
+        "'V",
+        "n"
+      ],
+      "ipa": [
+        "s",
+        "ʌ",
+        "n"
+      ],
+      "kokoro": "sˈʌn"
+    },
+    "twice": {
+      "cmu": [
+        "t",
+        "w",
+        "ay1",
+        "s"
+      ],
+      "espeak": [
+        "t",
+        "w",
+        "'aI",
+        "s"
+      ],
+      "ipa": [
+        "t",
+        "w",
+        "aɪ",
+        "s"
+      ],
+      "kokoro": "twˈIs"
+    },
+    "vat": {
+      "cmu": [
+        "v",
+        "ae1",
+        "t"
+      ],
+      "espeak": [
+        "v",
+        "'a",
+        "t"
+      ],
+      "ipa": [
+        "v",
+        "æ",
+        "t"
+      ],
+      "kokoro": "vˈæt"
+    },
+    "veil": {
+      "cmu": [
+        "v",
+        "ey1",
+        "l"
+      ],
+      "espeak": [
+        "v",
+        "'eI",
+        "l"
+      ],
+      "ipa": [
+        "v",
+        "eɪ",
+        "l"
+      ],
+      "kokoro": "vˈAl"
+    },
+    "very": {
+      "cmu": [
+        "v",
+        "eh1",
+        "r",
+        "iy0"
+      ],
+      "espeak": [
+        "v",
+        "'E",
+        "r",
+        "i:"
+      ],
+      "ipa": [
+        "v",
+        "ɛ",
+        "ɹ",
+        "i"
+      ],
+      "kokoro": "vˈɛɹi"
+    }
+  },
+  "observation": "Frozen XLSR observation, development only. No formal C enrollment; no access to B blind acoustic outcomes.",
+  "output_sample_rate": 16000,
+  "paired_conditions": 396,
+  "parents": 22,
+  "plan_script_sha256": "02aa4bee3579418cfbdcdcccc05300fdcdf510eae8aa9ae0878b9b9a8841a9f8",
+  "rights": {
+    "classical": {
+      "espeak-ng-formant": {
+        "callback_source_sha256": "4857761b7e958d0f6ef94bb545d7566b581aa78c336784a7c74c77098c965443",
+        "identity": "espeakng-loader==0.2.4",
+        "language_sha256": "41534c2a22df5dd4f1052ff9e1a33a3ea7bff5a26b5c02bdad5ba8ddb7524704",
+        "library_sha256": "b15ce0803b26254e8a0d088c6b9281a2637b2b02613147cc320cfdefaf2c3ccf",
+        "rights": "GPL-3.0-or-later program and bundled voice definitions; this study distributes neither. No MBROLA or sampled voice is used.",
+        "shared_ancestry": "All selected native variant definitions share the US English phoneme inventory. They are distinct parameter sets, not human speakers or independent engines. The historical m3/f3 variants are excluded.",
+        "source": "https://github.com/espeak-ng/espeak-ng/blob/1.52.0/COPYING",
+        "weight_family": "espeak-ng US English rules",
+        "wheel_sha256": "08721baf27d13d461f6be6eed9a65277e70d68234ff484fd8b9897b222cdcb6d"
+      },
+      "flite-clustergen": {
+        "identity": "Flite 2.2, CMU US AWB/RMS/SLT",
+        "rights": "CMU permissive conditions in the upstream engine and generated voice source. All credits and redistribution notices apply.",
+        "runtime_sha256": {
+          "libflite.so.2.2": "490ffd91ee67acbe4279a6b736dafdacba7a88211985960282e27c0d2d7c6eaf",
+          "libflite_cmulex.so.2.2": "0bbf45f1cdc8f045ea04723494e6f870fe695f9926e75a4c8c2c9916e3970bb8",
+          "libflite_usenglish.so.2.2": "bd46f4507c4cfd14a470ea4775778518af55d7ce9a688c77606607c3414b0357"
+        },
+        "shared_ancestry": "Three standalone generative models of distinct CMU ARCTIC source speakers. Each registers its own CG parameter database and cg_synth. No KAL/KAL16, diphone database, residual units, WAV import, or speaker-vector conditioning.",
+        "source": "https://github.com/festvox/flite/blob/v2.2/COPYING",
+        "source_sha256": {
+          "flite-awb.c": "0433b55c153e4f1a7770ae5f441d7c8dde5fc21e1e9047eb4b97762951f27d05",
+          "flite-cg.c": "5d900a00800ab52832432e798cf4ae45f877fdba4e2ebed7f425ff97b9773a14",
+          "flite-license": "d31bceaf2823d56a8c9400f7bde3b17140e739e991eb4f203bdcf9827754ab59",
+          "flite-rms.c": "890d7b59e3823af8715fb1ed1a25ec247be5fef15a4136361c423fd11a721de8",
+          "flite-slt.c": "86904a26f803817d358bba5f7912f88dcf5f42a4a02432d09daf9fc2b4e85463"
+        },
+        "voice_source_urls": [
+          "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_awb/cmu_us_awb.c",
+          "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_rms/cmu_us_rms.c",
+          "https://github.com/festvox/flite/blob/v2.2/lang/cmu_us_slt/cmu_us_slt.c"
+        ],
+        "weight_family": "CMU Flite US ClusterGen"
+      },
+      "piper-libritts-high": {
+        "attribution": "Heiga Zen et al., LibriTTS; rhasspy/Piper contributors.",
+        "config_path": "en/en_US/libritts/high/en_US-libritts-high.onnx.json",
+        "config_sha256": "2efdc6d7f954588b8180132cbd9b8001933fdd00932c92bc92fd0d2028a9eb3d",
+        "dataset": "https://www.openslr.org/60/",
+        "identity": "rhasspy/piper-voices@de3dcfdf1912bb49726dc4aa11c26017ce2ac62a",
+        "model_card_sha256": "c478d826aae8a6332f69509271a56083b9ece014a993e16fc79cb94968106a5f",
+        "repository_license": "https://huggingface.co/rhasspy/piper-voices/blob/de3dcfdf1912bb49726dc4aa11c26017ce2ac62a/LICENSE",
+        "rights": "LibriTTS CC BY 4.0. Piper voice model repository MIT. Piper TTS runtime GPL-3.0. Each reference is recorded separately.",
+        "shared_ancestry": "One model, six distinct built-in conditional IDs mapped to different source speakers. No external embeddings or reference audio are opened.",
+        "source": "https://huggingface.co/rhasspy/piper-voices/blob/de3dcfdf1912bb49726dc4aa11c26017ce2ac62a/en/en_US/libritts/high/MODEL_CARD",
+        "weight_family": "Piper/LibriTTS-high"
+      }
+    },
+    "kokoro": "Apache-2.0 checkpoint converted to ONNX; attribution remains with upstream."
+  },
+  "role": "ordinary synthetic English phoneme supervision, development only",
+  "rows": 792,
+  "same_pair_controls": [
+    "voice parameters",
+    "speaking rate",
+    "carrier",
+    "source RNG seed",
+    "Kokoro style row"
+  ],
+  "schema": "kws-ordinary-segment-development-precommit-v1",
+  "seed": "ordinary-english-C-7158-v1",
+  "source_ledger_sha256": "2a02a2c76e8025c1185f92480b7f5a24f977e109f46f27df38a97f754462a781",
+  "source_parameters": {
+    "espeak-ng-formant": {
+      "rate_wpm": 181
+    },
+    "flite-clustergen": {
+      "duration_stretch": 0.97
+    },
+    "kokoro-82m-v1-quantized": {
+      "duration_unit_ms": 25,
+      "speed": 1.0,
+      "style_row": 32
+    }
+  },
+  "source_validation": "Native segment and stress or duration witness. Retain raw native signal and trace, audit prior and within-study PCM equality, align the measured contrast inside the target word. For absent short suffix record its end boundary.",
+  "sources": [
+    {
+      "asset_path": "cmu_us_aew.flitevox",
+      "asset_sha256": "5fd165e5ea219236e9c20e338efb140163380472f22d60c7a1f79b4997cad50c",
+      "engine": "flite-clustergen",
+      "voice": "aew",
+      "voice_family": "cmu-arctic:aew"
+    },
+    {
+      "asset_path": "cmu_us_ahw.flitevox",
+      "asset_sha256": "8bab5975c40ea64fbbc324c20ced3587e02aaa30aba6fa2631af4e2fb8e6f3f5",
+      "engine": "flite-clustergen",
+      "voice": "ahw",
+      "voice_family": "cmu-arctic:ahw"
+    },
+    {
+      "asset_path": "cmu_us_aup.flitevox",
+      "asset_sha256": "c464ce87d33fe9718d96909ecf11ebd6267c47fbca97a041fbf17356504c6cc1",
+      "engine": "flite-clustergen",
+      "voice": "aup",
+      "voice_family": "cmu-arctic:aup"
+    },
+    {
+      "asset_path": "libflite_cmu_us_awb.so.2.2",
+      "asset_sha256": "1281b5b93ff265ee733bd4ad833629c15cc024138c25edbd65593b125d8e4023",
+      "engine": "flite-clustergen",
+      "voice": "awb",
+      "voice_family": "cmu-arctic:awb"
+    },
+    {
+      "asset_path": "cmu_us_bdl.flitevox",
+      "asset_sha256": "e274b108ae41120566290ba8beb4a5141abdc9c1ae1e446c5ab2981ef4683551",
+      "engine": "flite-clustergen",
+      "voice": "bdl",
+      "voice_family": "cmu-arctic:bdl"
+    },
+    {
+      "asset_path": "cmu_us_clb.flitevox",
+      "asset_sha256": "709bd0e8acac4374e8beb704da7e31cd254385a4c73bafb6e3390a6d1281e885",
+      "engine": "flite-clustergen",
+      "voice": "clb",
+      "voice_family": "cmu-arctic:clb"
+    },
+    {
+      "asset_path": "cmu_us_jmk.flitevox",
+      "asset_sha256": "deb85a2d90cd8aef2104431cccf096cdba6485c5b83a85330a948657ae6eb5d5",
+      "engine": "flite-clustergen",
+      "voice": "jmk",
+      "voice_family": "cmu-arctic:jmk"
+    },
+    {
+      "asset_path": "libflite_cmu_us_rms.so.2.2",
+      "asset_sha256": "47d191b001ac15fa6e3b077b83c4ac2dc2e1938dd4e0ef7b66f87809eae5f903",
+      "engine": "flite-clustergen",
+      "voice": "rms",
+      "voice_family": "cmu-arctic:rms"
+    },
+    {
+      "asset_path": "libflite_cmu_us_slt.so.2.2",
+      "asset_sha256": "bc025b00db2d651a244f66e85d80a234284921e8d141d96e3189d75839a7980a",
+      "engine": "flite-clustergen",
+      "voice": "slt",
+      "voice_family": "cmu-arctic:slt"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/Alex",
+      "asset_sha256": "1cf9874567f4fa8109329f084e9ad9ed788fb2362298921d0a04a57b24f1141f",
+      "engine": "espeak-ng-formant",
+      "voice": "Alex",
+      "voice_family": "espeak-ng-definition:Alex"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/Alicia",
+      "asset_sha256": "6d3f60ec866706e9d4ab7da2a79eedb8c11b50f63620f87e58317f316ea3d58e",
+      "engine": "espeak-ng-formant",
+      "voice": "Alicia",
+      "voice_family": "espeak-ng-definition:Alicia"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/Andrea",
+      "asset_sha256": "6ca52734ec2cf7c419d2d3ad7c3449cd1a1776342c4d152ea12c5b1e72801e89",
+      "engine": "espeak-ng-formant",
+      "voice": "Andrea",
+      "voice_family": "espeak-ng-definition:Andrea"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/Andy",
+      "asset_sha256": "0e13ba1a940cd9df7e65358c36445c9740f3d75f1360c7f7c71ab9f74b45edca",
+      "engine": "espeak-ng-formant",
+      "voice": "Andy",
+      "voice_family": "espeak-ng-definition:Andy"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/Gene",
+      "asset_sha256": "06258dae680cde2122a4939dbd4f23ed4ea145b7475068bf7dd4d466090afd2a",
+      "engine": "espeak-ng-formant",
+      "voice": "Gene",
+      "voice_family": "espeak-ng-definition:Gene"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/Hugo",
+      "asset_sha256": "906acbef890dc4da67cb54b5b0ddc2cab7ee308a95d350c899f0b0cb6a83dd5f",
+      "engine": "espeak-ng-formant",
+      "voice": "Hugo",
+      "voice_family": "espeak-ng-definition:Hugo"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/Mario",
+      "asset_sha256": "a94ac65d132030df496e8aa364d5cde5f2eafa4b6b3ae361a2901d512c6029d8",
+      "engine": "espeak-ng-formant",
+      "voice": "Mario",
+      "voice_family": "espeak-ng-definition:Mario"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/john",
+      "asset_sha256": "bfbcc1cec33ef0581fdeb4955fbcd0d824a5d4be5493d731e4a2ef7f8f3ba670",
+      "engine": "espeak-ng-formant",
+      "voice": "john",
+      "voice_family": "espeak-ng-definition:john"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/marcelo",
+      "asset_sha256": "3238a933a17c40c61cdd385c0e742bf54c42c008f4110d4b0353a6ae72a5d1a0",
+      "engine": "espeak-ng-formant",
+      "voice": "marcelo",
+      "voice_family": "espeak-ng-definition:marcelo"
+    },
+    {
+      "asset_path": "af_jessica.bin",
+      "asset_sha256": "a240a5e3c15b43563d6e923bdca8ef5613a23471d9b77653694012435df23bd8",
+      "engine": "kokoro-82m-v1-quantized",
+      "voice": "af_jessica",
+      "voice_family": "kokoro:af_jessica"
+    },
+    {
+      "asset_path": "af_sky.bin",
+      "asset_sha256": "4435255c9744f3f31659e0d714ab7689bf65d9e77ec1cce060f083912614f0b9",
+      "engine": "kokoro-82m-v1-quantized",
+      "voice": "af_sky",
+      "voice_family": "kokoro:af_sky"
+    },
+    {
+      "asset_path": "am_adam.bin",
+      "asset_sha256": "162b035ed91cfc48b6046982184c645f72edcdd1b82843347f605d7bf7b15716",
+      "engine": "kokoro-82m-v1-quantized",
+      "voice": "am_adam",
+      "voice_family": "kokoro:am_adam"
+    },
+    {
+      "asset_path": "am_eric.bin",
+      "asset_sha256": "e8b5be17edd1e3636901ce7598baafe2dc8dd8ff707a0c23bf9e461add7e2832",
+      "engine": "kokoro-82m-v1-quantized",
+      "voice": "am_eric",
+      "voice_family": "kokoro:am_eric"
+    }
+  ]
+}
