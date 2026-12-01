@@ -7,6 +7,7 @@ on:
       - research/aligned-ipa-v2/**
       - research/acoustic-ipa-v3/**
       - research/contrastive-ipa-v4/**
+      - research/segmental-ipa-v5/**
       - automation/final_ipa_*
       - automation/test_final_ipa_evaluate.py
       - automation/voxcpm_native_journal.py
@@ -39,3 +40,4 @@ jobs:
       - run: python -m unittest discover -s research/aligned-ipa-v2 -v
       - run: python -m unittest discover -s research/acoustic-ipa-v3 -v
       - run: python -m unittest discover -s research/contrastive-ipa-v4 -v
+      - run: python -m unittest discover -s research/segmental-ipa-v5 -v

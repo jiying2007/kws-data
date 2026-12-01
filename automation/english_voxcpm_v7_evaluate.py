@@ -308,6 +308,10 @@ def write_report(output, report):
 
 
 def main():
+    if sys.argv[1:2] == ["segmental-ipa"]:
+        import runpy
+        entry = ROOT / "research/segmental-ipa-v5/evaluate.py"
+        raise SystemExit(runpy.run_path(str(entry))["main"](sys.argv[2:]))
     if sys.argv[1:2] == ["contrastive-ipa"]:
         import runpy
         entry = ROOT / "research/contrastive-ipa-v4/evaluate.py"
