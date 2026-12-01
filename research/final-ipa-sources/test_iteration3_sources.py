@@ -24,6 +24,18 @@ class ThirdSources(unittest.TestCase):
                 for s, z in zip(cells[left], cells[right], strict=True):
                     self.assertEqual(s.replace("s","z"), z)
 
+    def test_flite_requires_effective_phone_sequence_and_lexical_stress(self):
+        import flite_events as flite
+        phones = ["p", "ey1", "z", "ax0"]
+        parts = [dict(phone=p, stress=s) for p, s in (("pau", None), ("p", "1"), ("ey", "1"),
+                                                     ("z", "0"), ("ax", "0"), ("pau", None))]
+        flite.check_witness(phones, parts, ["1", "0"])
+        for damaged in (parts[:2] + [{"phone":"-", "stress":None}] + parts[2:],
+                        [dict(x, stress="0") for x in parts],
+                        [dict(x, phone="s") if x["phone"]=="z" else x for x in parts]):
+            with self.assertRaisesRegex(ValueError, "native Flite"):
+                flite.check_witness(phones, damaged, ["1", "0"])
+
     def test_history_and_speaker_aliases_rejected(self):
         old = study.read(study.ROOT/"iteration2/inventory.json")["sources"][0]
         leaked = copy.deepcopy(self.inventory)

@@ -21,7 +21,7 @@ from verify import AUTOMATION
 ROLES, ROWS, SHAPE = previous.ROLES, previous.ROWS, previous.SHAPE
 read, require = previous.read, previous.require
 ENGINES = ("espeak-ng-formant", "flite-clustergen", "piper-libritts-high")
-FILES = ("inventory.json", "open.json", "study.py", "espeak_events.py")
+FILES = ("inventory.json", "open.json", "study.py", "espeak_events.py", "flite_events.py")
 SEEDS = dict(zip(ROLES, (5201000, 6201000)))
 
 
@@ -74,6 +74,9 @@ def validate(inventory):
         else:
             require(row["source_parent"] == "espeak-ng-definition:" + name
                     and row["asset_path"] == f"espeak-ng-data/voices/!v/{name}", "eSpeak identity")
+    import flite_events
+    actual = {" ".join(x.rstrip("01") for x in flite_events.phones(text)) for text in flite_events.PHRASES}
+    require(actual == {cell[2] for cell in cells(ROLES[0]).values()}, "Flite addendum coverage")
     legacy_open = [read(ROOT / name) for name in ("cells.json", "iteration2/open-conditions.json")]
     all_open = [v[0] for data in [*legacy_open, read(HERE / "open.json")] for role in ROLES for v in data[role].values()]
     require(len(all_open) == len(set(all_open)) == 12, "open utterance reuse")
@@ -129,7 +132,7 @@ def render(args):
     import numpy as np
     from scipy.signal import resample_poly
     from espeak_events import formant
-    from synthesize import parameter_voices
+    from flite_events import parameter_voices
     reg = read(args.registration)
     first.checked(args.registration, args.registration_sha256)
     require(reg["source_files"] == file_pins(), "changed source registry")
@@ -157,7 +160,7 @@ def render(args):
         if engine == ENGINES[0]:
             renderers[engine] = formant(group, settings[engine], first.checked)
         elif engine == ENGINES[1]:
-            renderers[engine] = parameter_voices(group, settings[engine], args.assets)
+            renderers[engine] = parameter_voices(group, settings[engine], args.assets, first.FLITE_LIB, first.checked)
         else:
             renderers[engine] = first.piper_neural(group, settings[engine], args.assets)
     source = cells(args.role)
@@ -193,6 +196,8 @@ def render(args):
                 require(want in phones and ("z" if want == "s" else "s") not in phones,
                         "native s/z differs from registered source input")
             save(events/(ident+".json"), dict(pcm_sha256=digest, espeak_events=result[2], input=cell[1]))
+        elif engine == ENGINES[1]:
+            save(events/(ident+".json"), dict(pcm_sha256=digest, flite_events=result[2]))
         wav = blind / (ident+".wav")
         with wave.open(str(wav), "wb") as stream:
             stream.setparams((1,2,16000,0,"NONE","not compressed"))
