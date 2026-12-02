@@ -1,0 +1,137 @@
+{
+  "arpa": {
+    "bar": "B AA R",
+    "best": "B EH S T",
+    "boat": "B OW T",
+    "borrow": "B AA R OW",
+    "fair": "F EH R",
+    "hear": "HH IY R",
+    "hero": "HH IY R OW",
+    "pharaoh": "F EH R OW",
+    "say": "S EY",
+    "vest": "V EH S T",
+    "vote": "V OW T"
+  },
+  "carrier": "say",
+  "dictionary_spec": {
+    "content_sha256": "cb01cf8b6a47f5a97ed46b01e96ea8a924d07d1abfd770f787836013df8537da",
+    "stress": "IPA carries explicit stress; the bundled CMU dictionary records ARPA phones with no stress digits.",
+    "variant_select": {
+      "hero": "hero(2)"
+    },
+    "wheel": "efd1ab4a14560764b4d635f4995994e6d94d6fa70a00f5e38d08418a90ea8547"
+  },
+  "files": {
+    "english.py": "3ab9eb231259c6545c8f72b7758d47b942426d0c599dde51df1820b39282c016",
+    "lexicon.py": "1cfa6cf21798353527bf77596d6d72230c8f2beff2f066921fb2318dd6ca05ab",
+    "measure.py": "93bd6c697e9a3a276848d07ae4439230413bcabc7701007e30767917b2ef41d0",
+    "native/native20.py": "d189d78fc012e6b89145868e88058e4ee6001415cad6802302b3ef2b4fef0908",
+    "observe.py": "3e4ddce1070a3ceb3128dbaf769f11b4cba753b8888952f362534305417c2e19",
+    "recount.py": "077e0fab69d8154fc9a1e3cedc1a1c820a687ff97345ff6fda1f4b1d11a26d5f",
+    "source.py": "5e6371dcd13cc3867f438768636f9dd1442bed90357bf8387af388f21bdef485"
+  },
+  "ipa": {
+    "bar": "bˈɑɹ",
+    "best": "bˈɛst",
+    "boat": "bˈoʊt",
+    "borrow": "bˈɑɹoʊ",
+    "fair": "fˈɛɹ",
+    "hear": "hˈiɹ",
+    "hero": "hˈiɹoʊ",
+    "pharaoh": "fˈɛɹoʊ",
+    "say": "sˈeɪ",
+    "vest": "vˈɛst",
+    "vote": "vˈoʊt"
+  },
+  "key_commitment": "110b5b1f9a3edc3d4d4efa75494edf7a95ad34612a219b1b1092b078d414c3e8",
+  "pairs": [
+    [
+      "hero",
+      "hear"
+    ],
+    [
+      "borrow",
+      "bar"
+    ],
+    [
+      "pharaoh",
+      "fair"
+    ],
+    [
+      "vote",
+      "boat"
+    ],
+    [
+      "vest",
+      "best"
+    ]
+  ],
+  "parent_exclusions": "Uses the same Joe-medium and Kathleen-low provenance and omissions as OOD32. Neither protected reader 92 nor the protected G5 source is used.",
+  "private_plan_sha256": "46de8423407934e1e596af721d4f32594d0fb7909d02327cde651da10b693349",
+  "provenance": "The two already disclosed OOD32 parents are reused for a mechanism study. This is an independent generation of ordinary words. No new source identity, wake word, G1, G2 or training use.",
+  "requests": 20,
+  "return_rule": "All slots retain one attempted synthesis at neutral published default and same paired seed. Keep native float PCM, exact duration clock and canonical 16k mono PCM. Expose every failed, duplicate and success.",
+  "roots": {
+    "historical_pcm": 10443,
+    "historical_sha256": "688a4c308d9b2888b87cbd94f28688f331429ad656809fba101a2229d8312bb3",
+    "ood_source_code_sha256": "3eca941bd06b09a903284859116805b7565564f00a20818f3fa0d337b2d6ac5d",
+    "piper_model_pins": "22968da271c1bbd793919695aa991f35dababc3793415909186e415a7227cecd",
+    "source_model_registry": "a092d00f099861c492df544a019753ca2a2917f104769ecabe234a5522066e97"
+  },
+  "schema": "kws-disclosed-ood-parents-new-ordinary-probe-v1",
+  "scoring_denominators": {
+    "onset_pairs_by_parent": 2,
+    "tail_pairs_by_parent": 3,
+    "total_b": 4,
+    "total_longer": 6,
+    "total_onset_pairs": 4,
+    "total_shorter": 6,
+    "total_tail_pairs": 6,
+    "total_v": 4
+  },
+  "siblings": "R13 source experiments may share the same B96 ledger ancestor. Cross-check actual branch SHA sets after both draws before reporting independent counts; publish intersection count and union SHA. No substitution or redraw for overlap.",
+  "source_calls": 0,
+  "source_checkpoint": [
+    {
+      "checkpoint": "en_US-joe-medium",
+      "graph_with_native_ceil_sha256": "62006d2cdbf3af873570f40341a6571a09631e6fab26f0591e05d4cf71b4d3df",
+      "id_symbols": 166,
+      "native_ceil_tensor": "/Ceil_output_0",
+      "normal_scales": [
+        1.0,
+        0.5,
+        0.333
+      ],
+      "original_outputs": [
+        "output"
+      ],
+      "parent": "ohf-voice-datasets:en_US:joe",
+      "sample_rate": 22050,
+      "sources": [
+        "Nabu Casa Joe",
+        "nl_BE:rdh"
+      ]
+    },
+    {
+      "checkpoint": "en_US-kathleen-low",
+      "graph_with_native_ceil_sha256": "7aadb8d7e02d0ac48ff0a2e3fb2f6de8e14c12b6c050b7204e00c4cdf9f9c538",
+      "id_symbols": 130,
+      "native_ceil_tensor": "/Ceil_output_0",
+      "normal_scales": [
+        1.0,
+        0.667,
+        0.8
+      ],
+      "original_outputs": [
+        "output"
+      ],
+      "parent": "ohf-voice-datasets:en_US:kathleen",
+      "sample_rate": 16000,
+      "sources": [
+        "Nabu Casa Kathleen",
+        "RyanSpeech:ryan-low (trained from scratch)"
+      ]
+    }
+  ],
+  "waveforms": 0
+}
