@@ -1,0 +1,14 @@
+--- a/src/cg/cst_cg.c
++++ b/src/cg/cst_cg.c
+@@ -660,9 +660,8 @@
+             }
+ 
+             /* last coefficient is average voicing for cluster */
+-            voicing /= (float)(pm+1);
+-            voicing += unpacked_vector[cg_db->num_channels[pm]-2] / 
+-                (float)(pm+1);
++            voicing += unpacked_vector[cg_db->num_channels[pm]-2] /
++                (float)cg_db->num_param_models;
+         }
+         item_set_float(mcep,"voicing",voicing);
+         /* Apply local gain to c0 */
