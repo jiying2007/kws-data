@@ -308,6 +308,9 @@ def write_report(output, report):
 
 
 def main():
+    if sys.argv[1:2] == ["composite-ipa-v7"]:
+        from final_ipa_seventh_private_bundle import main as seventh_main
+        raise SystemExit(seventh_main(sys.argv[2:]))
     if sys.argv[1:2] == ["composite-ipa"]:
         from final_ipa_private_bundle import main as composite_main
         raise SystemExit(composite_main(sys.argv[2:]))
