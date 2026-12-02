@@ -1,0 +1,178 @@
+{
+  "candidate_bytes_sha256": "6c3172cbf2a5a8876072d460893d6dcc884d9afaf8155b7ef652efaecd29e783",
+  "candidate_ref": "77cfbcc1d9c69e590f3807c81a90f3d4bb905aeb:research/final-ipa-sources/iteration16/candidate.json",
+  "historical_pcm_count": 10706,
+  "historical_pcm_sha256": "98031db742cdfa8841339d10290c1f37ff1a6f322dec84347042a7333ac2d885",
+  "history_count": 10706,
+  "history_file_sha256": "98031db742cdfa8841339d10290c1f37ff1a6f322dec84347042a7333ac2d885",
+  "preregistered": {
+    "scorer_blind": {
+      "batch_id": "future-scorer_blind",
+      "design_sha256": "f61017b1055debeaee25789a81d7fd297ae5616f71b625d842c221c449a30d96",
+      "planned": 144
+    },
+    "scorer_calibration": {
+      "batch_id": "future-scorer_calibration",
+      "design_sha256": "9c2f11d497e88da08d9f592c9f0b52234b9c2013d4c6e7b4ea171202565541b6",
+      "planned": 72
+    }
+  },
+  "protocol_sha256": "bc87af0c0ae659ee93b7a41842708d633d33552f3e6e9df41fbd9a693d9d95f7",
+  "registered_asset_digests": {
+    "a-config": "e1f5f734e79112a650d1fe6b3fb33ff8a0401ff8c740a106a8a326ed60c10e11",
+    "a-data-utils": "a7900e9025fec8798db88a3312345b0d3831de58936ea8f6b8647b83b54bdf87",
+    "a-g2p-module": "08ccc20d6bb884117758fb7a926522a0ef2a4bc52d0a05cf1e5222f678ddfbbf",
+    "a-infer": "7f274937bdde05816c3cef47bde58045607318ca6c33adc8aecd7d16cd49cd89",
+    "a-speakers": "b9ed554ef428fcb3023d90f66367082ebedcb0f4e92980700c926261d9d5555f",
+    "a-symbol-table": "e23a14e1f09d66018a140ce03b4c54e23a90a4752d13c38916bbb4d8cbed48db",
+    "a-text-collation": "29b43df5a2e2ff927faa82f9fe1c632bd96165b52f1a061264aae7e45c6690a4",
+    "a-vocab": "8bf9e21f6655826b96ef79b363b01e044978a7191e84288bcc384aeccb23d64f",
+    "a-weights": "fd7ca5a98e57292908a7749488dfa1bee82e1f9cf560ec999906bdb72f03cce4",
+    "adapter": "71d9f957eb61766658d49c290dfcf8bb3dcc6afa0ca8966b9860690552feb727",
+    "alternate-allocation": "530310f5e2a5377736281e9ba671af8682664372d26d77c786640e70f94e3f8b",
+    "e-engine": "b15ce0803b26254e8a0d088c6b9281a2637b2b02613147cc320cfdefaf2c3ccf",
+    "e-formant-callback": "12060138fae7c705240fca837d1341b5dc6f31ba183a1d7ec56603f31e268fd0",
+    "minimum-prior-exposure": "98031db742cdfa8841339d10290c1f37ff1a6f322dec84347042a7333ac2d885",
+    "native-endpoints": "22bc4c7d5d3c9500da8d95e9e5386cd571960d6098c4fc04c8ec7ea11cd9975b",
+    "p-config": "2efdc6d7f954588b8180132cbd9b8001933fdd00932c92bc92fd0d2028a9eb3d",
+    "p-weights": "9127a559e11603f10b366d1a20ac7426826081dbc521de4c2420c57728d73f0f",
+    "source-lexicon": "72cc33c4df94c51ca85b3f707a713c1f8ce59cf73913c9b402538b3b25a26d7e"
+  },
+  "schema": "kws-g1-next-source-registration-v1",
+  "scorer_sha256": "06596f472ade5eef9527e7335558fe9d3116b435e873b136fd103997d3e7e916",
+  "secret_key_sha256": "edd61a413546203107e14dd98b41dfd7fc67cad23a0c5b5fa5234e1d71419da5",
+  "source_implementation_sha256": "0fe6fdd482e8b5ae5df151e2393a27172c7f404093169ecf09ae1e2aa6ebe0dc",
+  "source_parents": [
+    {
+      "embedding_row_sha256": "6037ba428c03ac1c8d8a4a01fc39a5e4dace1488b64fcee32ae8c54946638983",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_calibration",
+      "sid": 9,
+      "source_parent": "libri-speaker:92"
+    },
+    {
+      "embedding_row_sha256": "d088fea71c40670a1dac44130f749896c929f22b42a49f96adc475d6d9fbdbda",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_calibration",
+      "sid": 3,
+      "source_parent": "libri-speaker:6097"
+    },
+    {
+      "embedding_row_sha256": "5ca577b154385eabb3041f278ae2d5e333d2e04933693dfab1648385c55e5f39",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_calibration",
+      "sid": 4,
+      "source_parent": "libri-speaker:6670"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/mike2",
+      "asset_sha256": "274ebc5df252b3258e8996f1276137b2cf9d6e5006e1145a5172997284f1dba0",
+      "engine": "espeak-ng-formant",
+      "role": "scorer_calibration",
+      "source_parent": "espeak-ng-definition:mike2",
+      "voice": "mike2"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/steph2",
+      "asset_sha256": "ca88414b48553fed1fd409389548a94ea90cf282d6340e3cb968c8538a2ac2ec",
+      "engine": "espeak-ng-formant",
+      "role": "scorer_calibration",
+      "source_parent": "espeak-ng-definition:steph2",
+      "voice": "steph2"
+    },
+    {
+      "asset_path": "espeak-ng-data/voices/!v/edward2",
+      "asset_sha256": "59d166f7adfee4515a492993405e95432889050aaa47b6cd7eaeeb457fbca227",
+      "engine": "espeak-ng-formant",
+      "role": "scorer_calibration",
+      "source_parent": "espeak-ng-definition:edward2",
+      "voice": "edward2"
+    },
+    {
+      "embedding_row_sha256": "82a0d49cb9ab526fca9c9d125cb4d33a536bc7a8cd5c308c19461b021863014b",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_blind",
+      "sid": 5,
+      "source_parent": "libri-speaker:6671"
+    },
+    {
+      "embedding_row_sha256": "ed4f64c380075cf492e0a961bef525277dbee7734e31e63f600d716eed93a857",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_blind",
+      "sid": 7,
+      "source_parent": "libri-speaker:9017"
+    },
+    {
+      "embedding_row_sha256": "aa30f43d12199202bd8e552918744b45eea1d6e39adb83d395833cf95ae0813a",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_blind",
+      "sid": 8,
+      "source_parent": "libri-speaker:9136"
+    },
+    {
+      "embedding_row_sha256": "21da697239a31d5febe7617347ed6210ad6c4976d000f7dbac91db7e75fc9a49",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_blind",
+      "sid": 0,
+      "source_parent": "libri-speaker:11614"
+    },
+    {
+      "embedding_row_sha256": "56592446cbebc015979dff4b3847cec01118d963f45785c604235aa017910ddc",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_blind",
+      "sid": 1,
+      "source_parent": "libri-speaker:11697"
+    },
+    {
+      "embedding_row_sha256": "f075cccb42e4c3736a0c3b403e64a5fd40219f9128fbf33a3493939ce8363518",
+      "engine": "amphion-vits-hifitts",
+      "role": "scorer_blind",
+      "sid": 2,
+      "source_parent": "libri-speaker:12787"
+    },
+    {
+      "embedding_row_sha256": "4ea7fe8a9eb4ce989174c8f88a1e164af224a7207a576704bb71d321928dfbc0",
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "sid": 373,
+      "source_parent": "libri-speaker:731"
+    },
+    {
+      "embedding_row_sha256": "e568175d57746a68ed6e6055a8e41f213b1887c06af0918adc0a9aa326ab5b0e",
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "sid": 362,
+      "source_parent": "libri-speaker:4856"
+    },
+    {
+      "embedding_row_sha256": "453f3200671f38d1fca725327813058a07d5b904c55b8bcaa0a3c1e6c0b43cd3",
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "sid": 337,
+      "source_parent": "libri-speaker:6080"
+    },
+    {
+      "embedding_row_sha256": "5843c43c11e410700367030e1adb07fca4498981604a1c3b981b0b0b0a4dba76",
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "sid": 895,
+      "source_parent": "libri-speaker:4433"
+    },
+    {
+      "embedding_row_sha256": "69043de27a32504f3f463a952ea56ff85fbddb010f939efb4e50769eda767f9d",
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "sid": 390,
+      "source_parent": "libri-speaker:6499"
+    },
+    {
+      "embedding_row_sha256": "2ba158164ab55151667c1dd47b0916fbbd9eb2a0321e785001cd3a3516db104c",
+      "engine": "piper-libritts-high",
+      "role": "scorer_blind",
+      "sid": 332,
+      "source_parent": "libri-speaker:249"
+    }
+  ],
+  "training_authority": false,
+  "worker_sha256": "e2b7ec0e5524d5e5dba21062f422f0c97140964808c30085d5f52b1611cb6382"
+}
