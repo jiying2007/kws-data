@@ -1,0 +1,118 @@
+{
+  "all_phone_ids_wrong_rows": 36,
+  "amphion_rows_checked": 36,
+  "canonical_sample_rate": 16000,
+  "diagnostic_new_audio": 0,
+  "diagnostic_new_model_forwards": 0,
+  "exact_native_f32_to_saved_pcm_matches": 36,
+  "failed_calibration_sha256": "af61e3fa47ff600e88e172c99e7070b04dd3d07dfdbba7d13e32b7b0921c9a43",
+  "failed_counts": {
+    "engine_support": {
+      "amphion-vits-hifitts": 0,
+      "espeak-ng-formant": 20
+    },
+    "worst_engine_support": 0,
+    "zero_false_combinations": 6656000000
+  },
+  "failed_receipts": 288,
+  "failed_rows": 72,
+  "failure_retained": true,
+  "finite_unclipped_native_rows": 36,
+  "full_saved_source_audit_sha256": "5cf1e6812a776b5cf8a1b94cc63c35fd7afc836e43bdf6a2a760449a9b01c96e",
+  "missing_bos_eos_rows": 36,
+  "native_peak_range": [
+    0.13980765640735626,
+    0.37830185890197754
+  ],
+  "native_rms_range": [
+    0.02694496415452487,
+    0.07812119615289892
+  ],
+  "native_sample_rate": 24000,
+  "repair_scope": "Correct source frontend and preregister new acquisition while retaining the original R13 scorer, finite 20-cut selection algorithm, four observers and G1 acceptance gates.",
+  "root_cause": "The old source adapter treated raw symbols.dict IDs as trained embedding-row IDs. Upstream phoneIDCollation instead prepends pad/bos/eos, sorts the raw symbol set, remaps IDs, adds BOS/EOS, and only then intersperses zero blanks. The old adapter omitted this ABI and word-boundary tokens.",
+  "sample_mapping": {
+    "b": {
+      "file_id": 18,
+      "model_id": 21,
+      "old_id_decodes_as": "aɪʊ"
+    },
+    "eɪ": {
+      "file_id": 23,
+      "model_id": 26,
+      "old_id_decodes_as": "dʒ"
+    },
+    "h": {
+      "file_id": 26,
+      "model_id": 29,
+      "old_id_decodes_as": "eɪ"
+    },
+    "i": {
+      "file_id": 27,
+      "model_id": 30,
+      "old_id_decodes_as": "f"
+    },
+    "m": {
+      "file_id": 33,
+      "model_id": 36,
+      "old_id_decodes_as": "j"
+    },
+    "n": {
+      "file_id": 34,
+      "model_id": 37,
+      "old_id_decodes_as": "k"
+    },
+    "oʊ": {
+      "file_id": 37,
+      "model_id": 40,
+      "old_id_decodes_as": "n"
+    },
+    "s": {
+      "file_id": 42,
+      "model_id": 45,
+      "old_id_decodes_as": "oːɹ"
+    },
+    "v": {
+      "file_id": 46,
+      "model_id": 49,
+      "old_id_decodes_as": "t"
+    },
+    "z": {
+      "file_id": 48,
+      "model_id": 51,
+      "old_id_decodes_as": "uː"
+    },
+    "ə": {
+      "file_id": 61,
+      "model_id": 64,
+      "old_id_decodes_as": "ɔɪ"
+    },
+    "ɛ": {
+      "file_id": 64,
+      "model_id": 67,
+      "old_id_decodes_as": "ə"
+    },
+    "ɹ": {
+      "file_id": 71,
+      "model_id": 74,
+      "old_id_decodes_as": "ɪ"
+    }
+  },
+  "saved_acoustic_confirmation": {
+    "audit_sha256": "22f0fc84c7befcdf4865d3329767dc26fe3059fc3a3552e20accdcc240360150",
+    "english51_representable_named_rows_compared": 18,
+    "english51_representable_named_rows_supporting_wrong_effective_sequence": 18,
+    "english51_unrepresentable_wrong_sequences": 6,
+    "native392_named_rows_compared": 24,
+    "native392_named_rows_supporting_wrong_effective_sequence": 24,
+    "r13_terminal_veto_count_on_these_rows": 0
+  },
+  "schema": "kws-r15-failed-calibration-source-root-cause-v1",
+  "upstream_code_sha256": {
+    "models/tts/vits/vits_inference.py": "94960524de89386d0bc6cf586e1f6f67c3a77431f2a42d19025439566f782352",
+    "text/symbol_table.py": "e23a14e1f09d66018a140ce03b4c54e23a90a4752d13c38916bbb4d8cbed48db",
+    "text/text_token_collation.py": "29b43df5a2e2ff927faa82f9fe1c632bd96165b52f1a061264aae7e45c6690a4",
+    "utils/data_utils.py": "a7900e9025fec8798db88a3312345b0d3831de58936ea8f6b8647b83b54bdf87"
+  },
+  "upstream_commit": "26f6883110181f1dbfe95c70a7c7dbaf4de5f42a"
+}

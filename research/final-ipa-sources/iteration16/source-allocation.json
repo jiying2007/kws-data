@@ -1,0 +1,427 @@
+{
+  "blind_family_policy": "The original six Amphion and six Piper physical identities retain scorer_blind roles. Their R15 blind audio was never generated; fresh registration key/IDs/seeds are required.",
+  "blind_mother_count": 144,
+  "calibration_mother_count": 72,
+  "design_unregistered": {
+    "blind": {
+      "amphion-vits-hifitts": [
+        "6671",
+        "9017",
+        "9136",
+        "11614",
+        "11697",
+        "12787"
+      ],
+      "piper-libritts-high": [
+        "731",
+        "4856",
+        "6080",
+        "4433",
+        "6499",
+        "249"
+      ]
+    },
+    "calibration": {
+      "amphion-vits-hifitts": [
+        "92",
+        "6097",
+        "6670"
+      ],
+      "espeak-ng-formant": [
+        "mike2",
+        "steph2",
+        "edward2"
+      ]
+    }
+  },
+  "espeak_policy": "Three newly used native artificial definition files, with declared lineage to earlier profiles; neither independent human donors nor new generator families are claimed.",
+  "native_binary_sha256": "b15ce0803b26254e8a0d088c6b9281a2637b2b02613147cc320cfdefaf2c3ccf",
+  "prior_calibration_family_reuse": {
+    "families": [
+      "libri-speaker:92",
+      "libri-speaker:6097",
+      "libri-speaker:6670"
+    ],
+    "prior_failed_calibration_sha256": "af61e3fa47ff600e88e172c99e7070b04dd3d07dfdbba7d13e32b7b0921c9a43",
+    "reason": "Repair the upstream text-collator ABI error with the same frozen R13 scorer. All failed R15 native/canonical/alias evidence remains retained; no new-family claim.",
+    "same_role": true
+  },
+  "rights": {
+    "amphion": "Source and official HF checkpoint MIT; HiFiTTS CC BY 4.0, attribution and notices required.",
+    "avoided_external_fastSpeech2_blob": true,
+    "espeak_research": "Official upstream README, License Information, covers eSpeak NG under GPL-3.0-or-later. All three exact shipped voice files are tracked by that release and have no separate notice changing that license. GNU GPLv3 section 2 expressly permits running the unmodified program; conditions on conveyance and on covered output are separate. The three profiles require no permission for this internal research synthesis beyond compliance with that grant. Attribution: eSpeak NG contributors and the accompanying GPL. No commercial clearance for an entire product is claimed.",
+    "espeak_upstream_declaration": "https://github.com/espeak-ng/espeak-ng/blob/4870adfa25b1a32b4361592f1be8a40337c58d6c/README.md#license-information",
+    "espeak_upstream_license": "https://github.com/espeak-ng/espeak-ng/blob/4870adfa25b1a32b4361592f1be8a40337c58d6c/COPYING",
+    "piper": "Fixed upstream catalogue MIT; LibriTTS CC BY 4.0; Piper runtime GPL-3.0. Attribution and applicable notices required."
+  },
+  "schema": "kws-r16-source-repair-allocation-v1",
+  "shared_ancestry": "Piper and Amphion use different released checkpoints and both use VITS-lineage synthesis; previous independent-source comparison is at voice and generator-family level, not an independent training-corpus or architecture claim.",
+  "voice_data_comparison": {
+    "audit_sha256": "3a8c278758aa45c09c07faf9a64f2e568f0f311e0d164db1fafda2d988623a11",
+    "history_checked_json_files": 95,
+    "selected_set": {
+      "edward2": {
+        "all_directives_in_order": [
+          {
+            "arguments": [
+              "variant"
+            ],
+            "directive": "language"
+          },
+          {
+            "arguments": [
+              "Edward2"
+            ],
+            "directive": "name"
+          },
+          {
+            "arguments": [
+              "6"
+            ],
+            "directive": "klatt"
+          },
+          {
+            "arguments": [
+              "100"
+            ],
+            "directive": "voicing"
+          },
+          {
+            "arguments": [
+              "70",
+              "80"
+            ],
+            "directive": "consonants"
+          },
+          {
+            "arguments": [
+              "1",
+              "92",
+              "100",
+              "130"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "2",
+              "103",
+              "100",
+              "80"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "3",
+              "103",
+              "100",
+              "70"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "4",
+              "114",
+              "100",
+              "60"
+            ],
+            "directive": "formant"
+          }
+        ],
+        "asset_path": "espeak-ng-data/voices/!v/edward2",
+        "effective_control_parameters": {
+          "capitals": 0,
+          "pitch": 50,
+          "punctuation": 0,
+          "range": 50,
+          "rate": 165,
+          "volume": 100,
+          "wordgap": 0
+        },
+        "filename_sha256": "59d166f7adfee4515a492993405e95432889050aaa47b6cd7eaeeb457fbca227",
+        "historical_source_parent_literal_matches": [],
+        "lineage": "Edward2 is byte-identical to Edward apart from name and Klatt selector 6 versus 5. Same formants, voicing100 and consonants70 80; neither definition sets pitch. This is a new native definition, not a new independent voice family.",
+        "native_selector": "gmw/en-US+edward2",
+        "raw_definition": "language variant\nname Edward2\nklatt 6\nvoicing 100\nconsonants 70 80\n\nformant 1 92 100 130\nformant 2 103 100 80\nformant 3 103 100 70\nformant 4 114 100 60\n"
+      },
+      "mike2": {
+        "all_directives_in_order": [
+          {
+            "arguments": [
+              "variant"
+            ],
+            "directive": "language"
+          },
+          {
+            "arguments": [
+              "Mike2"
+            ],
+            "directive": "name"
+          },
+          {
+            "arguments": [
+              "6"
+            ],
+            "directive": "klatt"
+          },
+          {
+            "arguments": [
+              "170"
+            ],
+            "directive": "voicing"
+          },
+          {
+            "arguments": [
+              "67",
+              "107"
+            ],
+            "directive": "pitch"
+          },
+          {
+            "arguments": [
+              "1",
+              "95",
+              "100",
+              "100"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "2",
+              "95",
+              "100",
+              "100"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "3",
+              "105",
+              "100",
+              "100"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "4",
+              "115",
+              "100",
+              "100"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "5",
+              "115",
+              "100",
+              "100"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "70",
+              "150"
+            ],
+            "directive": "consonants"
+          }
+        ],
+        "asset_path": "espeak-ng-data/voices/!v/mike2",
+        "effective_control_parameters": {
+          "capitals": 0,
+          "pitch": 50,
+          "punctuation": 0,
+          "range": 50,
+          "rate": 165,
+          "volume": 100,
+          "wordgap": 0
+        },
+        "filename_sha256": "274ebc5df252b3258e8996f1276137b2cf9d6e5006e1145a5172997284f1dba0",
+        "historical_source_parent_literal_matches": [],
+        "lineage": "Mike2 shares the Mike naming lineage and pitch 67 107, but uses Klatt6, voicing170, changed F1-F5 and consonants70 150; Mike was exposed in R15.",
+        "native_selector": "gmw/en-US+mike2",
+        "raw_definition": "language variant\nname Mike2\nklatt 6\nvoicing 170\npitch 67 107\nformant 1 95 100 100\nformant 2 95 100 100\nformant 3 105 100 100\nformant 4 115 100 100\nformant 5 115 100 100\n\nconsonants 70 150\n"
+      },
+      "steph2": {
+        "all_directives_in_order": [
+          {
+            "arguments": [
+              "variant"
+            ],
+            "directive": "language"
+          },
+          {
+            "arguments": [
+              "Steph2"
+            ],
+            "directive": "name"
+          },
+          {
+            "arguments": [
+              "female"
+            ],
+            "directive": "gender"
+          },
+          {
+            "arguments": [
+              "166",
+              "200"
+            ],
+            "directive": "pitch"
+          },
+          {
+            "arguments": [
+              "1"
+            ],
+            "directive": "flutter"
+          },
+          {
+            "arguments": [
+              "0"
+            ],
+            "directive": "roughness"
+          },
+          {
+            "arguments": [
+              "100",
+              "255",
+              "600",
+              "70",
+              "1200",
+              "22",
+              "2000",
+              "66",
+              "3000",
+              "12"
+            ],
+            "directive": "tone"
+          },
+          {
+            "arguments": [
+              "0",
+              "99",
+              "100",
+              "150"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "1",
+              "120",
+              "80",
+              "160"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "2",
+              "99",
+              "90",
+              "110",
+              "150"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "3",
+              "116",
+              "97",
+              "150"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "4",
+              "9",
+              "73",
+              "116"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "5",
+              "100",
+              "70",
+              "2"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "6",
+              "104",
+              "100",
+              "150"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "7",
+              "110",
+              "90",
+              "150"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "8",
+              "110",
+              "90",
+              "150"
+            ],
+            "directive": "formant"
+          },
+          {
+            "arguments": [
+              "16",
+              "16",
+              "24",
+              "24",
+              "16",
+              "16",
+              "20",
+              "24"
+            ],
+            "directive": "stressAmp"
+          },
+          {
+            "arguments": [
+              "55",
+              "90"
+            ],
+            "directive": "consonants"
+          }
+        ],
+        "asset_path": "espeak-ng-data/voices/!v/steph2",
+        "effective_control_parameters": {
+          "capitals": 0,
+          "pitch": 50,
+          "punctuation": 0,
+          "range": 50,
+          "rate": 165,
+          "volume": 100,
+          "wordgap": 0
+        },
+        "filename_sha256": "ca88414b48553fed1fd409389548a94ea90cf282d6340e3cb968c8538a2ac2ec",
+        "historical_source_parent_literal_matches": [],
+        "lineage": "Steph2 retains Steph pitch/gender/tone/stress/consonants; changes nine formant amplitudes/width fields including F4. Distinct parameter program, shared style lineage.",
+        "native_selector": "gmw/en-US+steph2",
+        "raw_definition": "language variant\nname Steph2\ngender female\n\npitch 166 200\nflutter 1\nroughness 0\ntone 100 255 600 70 1200 22 2000 66 3000 12\n\nformant 0 99  100 150\nformant 1 120 80 160\nformant 2 99 90 110 150\nformant 3 116 97 150\nformant 4 9 73 116\nformant 5 100 70 2\nformant 6 104 100 150\nformant 7 110 90 150\nformant 8 110 90 150\n\nstressAmp 16 16 24 24 16 16 20 24\nconsonants 55 90\n"
+      }
+    }
+  },
+  "waveforms_generated_for_this_allocation": 0
+}
