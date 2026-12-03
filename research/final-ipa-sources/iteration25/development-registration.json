@@ -1,0 +1,31 @@
+{
+  "study": "R25 prospective synthetic pronunciation development comparison",
+  "protocol": {
+    "study": "R25 source-disjoint synthetic pronunciation-screen",
+    "role": "development; never formal G1, formal training, or product validation",
+    "method_families": [
+      "frozen English IPA encoder hidden-layer readout with CTC-aligned phone windows, full-word competition and learned explicit rejection",
+      "two phoneme-observer frame-sequence discriminative readout with explicit rejection"
+    ],
+    "baseline": "R22-TAIL-EVIDENCE-1, exact frozen candidate",
+    "training": "only the 672 already opened R16–R24 development records, physical parents grouped across rounds and rate pairs",
+    "selection": "Select primary of the two development candidates before predicting new samples using grouped out-of-fold accuracy, target confusions and robustness. Score both independently on identical audio; report both; neither candidate may borrow another's results.",
+    "panel": "4 new voices each for FastPitch and PaddleSpeech, 8 distinct physical VCTK IDs across both sources, 12 fixed conditions each",
+    "criteria": "each of 8 named conditions at least 7/8 and at least 3/4 from each source, MERO and VOSEN each zero false acceptances on their 88 non-targets. Report open and fragment rejections separately.",
+    "sealing": "freeze implementations and trained weights before inference. Only anonymous waveforms and observations to scorers. Seal all 3 complete prediction sets for 96 before joining truth. Retain all first returns and all outcomes. No parameter selection or backfilling on this set.",
+    "formal": "a positive screen requires a new prospective 72/144 formal registration. A failed screen cannot be promoted."
+  },
+  "primary": "latent",
+  "secondary": "sequence",
+  "baseline": "r22",
+  "scope": "development only",
+  "production_training": false,
+  "sha256": {
+    "screen-protocol.json": "576a266dd4a3d00aa384bd52066b138b26b8e4e5ba59d0b559ff96a0e4f597a1",
+    "primary-selection.json": "1a491df74581521d902cc72a4fc0096ae5f6cfb02c287ce0126af095b2ac1233",
+    "r25_holdout/cohort-freeze.json": "9f0ff4058339ec6a7e739d259ea8789bed160feff41d108145019929d1ba47d4",
+    "latent/freeze.json": "10909101904cd0a0c9491f0268b9570dcebe109f82ce2a4d778e7632555313c3",
+    "sequence/freeze.json": "057206be1164ae75ce9e5e29ee3bc48e254dc52665f7bf8128828ae81d463e51"
+  },
+  "baseline_sha256": "42e3b7623d1ee916daceda44494c0de11c96c3887fd18ca685afbe6173aaa966"
+}
