@@ -1,0 +1,441 @@
+{
+  "scope": "Independent synthetic pronunciation development on prospectively registered speakers.",
+  "fixed_comparator": "R29 refreshed",
+  "primary": "R32 reliability-gated onset scorer",
+  "distinct_fresh_physical_speakers": 8,
+  "fresh_synthetic_waveforms": 96,
+  "conditions_per_speaker": 12,
+  "primary_observer_first_returns": 384,
+  "all_four_observers_nonempty": 90,
+  "english_grid_calls": 96,
+  "independent_hidden_forwards_and_matching_english_logits": 96,
+  "scorer_first_returns": 192,
+  "attempted_cases": 96,
+  "per_engine_cases": 48,
+  "name_positives_per_engine": 4,
+  "name_positives_pooled": 8,
+  "target_nontargets_per_engine": 44,
+  "target_nontargets_pooled": 88,
+  "different_accepted_or_withheld_decisions": 2,
+  "changed_decision_counts": [
+    {
+      "engine": "paddle",
+      "truth": "BOSEN_S",
+      "baseline": "BOSEN_S",
+      "primary": "VOSEN",
+      "count": 1
+    },
+    {
+      "engine": "paddle",
+      "truth": "BOSEN_Z",
+      "baseline": "BOSEN_Z",
+      "primary": "VOZEN",
+      "count": 1
+    }
+  ],
+  "acoustic_update_enabled_per_engine": {
+    "fastpitch": 3,
+    "paddle": 5
+  },
+  "scorers": {
+    "refreshed": {
+      "screen_pass": false,
+      "names_meeting_coverage": 8,
+      "pooled": {
+        "name_hits": {
+          "BOSEN_S": 8,
+          "BOSEN_Z": 8,
+          "MEMO": 8,
+          "MERO": 8,
+          "MIRO": 7,
+          "NERO": 8,
+          "VOSEN": 7,
+          "VOZEN": 7
+        },
+        "false_accepts": {
+          "MERO": 1,
+          "VOSEN": 0
+        },
+        "controls_withheld": {
+          "HEY": 8,
+          "OPEN_HEY": 8,
+          "OPEN_PLAIN": 8,
+          "PARTIAL": 8
+        },
+        "confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 8
+          },
+          "BOSEN_Z": {
+            "BOSEN_Z": 8
+          },
+          "HEY": {
+            "OTHER": 8
+          },
+          "MEMO": {
+            "MEMO": 8
+          },
+          "MERO": {
+            "MERO": 8
+          },
+          "MIRO": {
+            "MERO": 1,
+            "MIRO": 7
+          },
+          "NERO": {
+            "NERO": 8
+          },
+          "OPEN_HEY": {
+            "OTHER": 8
+          },
+          "OPEN_PLAIN": {
+            "OTHER": 8
+          },
+          "PARTIAL": {
+            "OTHER": 8
+          },
+          "VOSEN": {
+            "OTHER": 1,
+            "VOSEN": 7
+          },
+          "VOZEN": {
+            "BOSEN_Z": 1,
+            "VOZEN": 7
+          }
+        }
+      },
+      "by_engine": {
+        "fastpitch": {
+          "name_hits": {
+            "BOSEN_S": 4,
+            "BOSEN_Z": 4,
+            "MEMO": 4,
+            "MERO": 4,
+            "MIRO": 3,
+            "NERO": 4,
+            "VOSEN": 3,
+            "VOZEN": 3
+          },
+          "false_accepts": {
+            "MERO": 1,
+            "VOSEN": 0
+          },
+          "controls_withheld": {
+            "HEY": 4,
+            "OPEN_HEY": 4,
+            "OPEN_PLAIN": 4,
+            "PARTIAL": 4
+          },
+          "confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 4
+            },
+            "BOSEN_Z": {
+              "BOSEN_Z": 4
+            },
+            "HEY": {
+              "OTHER": 4
+            },
+            "MEMO": {
+              "MEMO": 4
+            },
+            "MERO": {
+              "MERO": 4
+            },
+            "MIRO": {
+              "MERO": 1,
+              "MIRO": 3
+            },
+            "NERO": {
+              "NERO": 4
+            },
+            "OPEN_HEY": {
+              "OTHER": 4
+            },
+            "OPEN_PLAIN": {
+              "OTHER": 4
+            },
+            "PARTIAL": {
+              "OTHER": 4
+            },
+            "VOSEN": {
+              "OTHER": 1,
+              "VOSEN": 3
+            },
+            "VOZEN": {
+              "BOSEN_Z": 1,
+              "VOZEN": 3
+            }
+          }
+        },
+        "paddle": {
+          "name_hits": {
+            "BOSEN_S": 4,
+            "BOSEN_Z": 4,
+            "MEMO": 4,
+            "MERO": 4,
+            "MIRO": 4,
+            "NERO": 4,
+            "VOSEN": 4,
+            "VOZEN": 4
+          },
+          "false_accepts": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "controls_withheld": {
+            "HEY": 4,
+            "OPEN_HEY": 4,
+            "OPEN_PLAIN": 4,
+            "PARTIAL": 4
+          },
+          "confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 4
+            },
+            "BOSEN_Z": {
+              "BOSEN_Z": 4
+            },
+            "HEY": {
+              "OTHER": 4
+            },
+            "MEMO": {
+              "MEMO": 4
+            },
+            "MERO": {
+              "MERO": 4
+            },
+            "MIRO": {
+              "MIRO": 4
+            },
+            "NERO": {
+              "NERO": 4
+            },
+            "OPEN_HEY": {
+              "OTHER": 4
+            },
+            "OPEN_PLAIN": {
+              "OTHER": 4
+            },
+            "PARTIAL": {
+              "OTHER": 4
+            },
+            "VOSEN": {
+              "VOSEN": 4
+            },
+            "VOZEN": {
+              "VOZEN": 4
+            }
+          }
+        }
+      }
+    },
+    "r32": {
+      "screen_pass": false,
+      "names_meeting_coverage": 8,
+      "pooled": {
+        "name_hits": {
+          "BOSEN_S": 7,
+          "BOSEN_Z": 7,
+          "MEMO": 8,
+          "MERO": 8,
+          "MIRO": 7,
+          "NERO": 8,
+          "VOSEN": 7,
+          "VOZEN": 7
+        },
+        "false_accepts": {
+          "MERO": 1,
+          "VOSEN": 1
+        },
+        "controls_withheld": {
+          "HEY": 8,
+          "OPEN_HEY": 8,
+          "OPEN_PLAIN": 8,
+          "PARTIAL": 8
+        },
+        "confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 7,
+            "VOSEN": 1
+          },
+          "BOSEN_Z": {
+            "BOSEN_Z": 7,
+            "VOZEN": 1
+          },
+          "HEY": {
+            "OTHER": 8
+          },
+          "MEMO": {
+            "MEMO": 8
+          },
+          "MERO": {
+            "MERO": 8
+          },
+          "MIRO": {
+            "MERO": 1,
+            "MIRO": 7
+          },
+          "NERO": {
+            "NERO": 8
+          },
+          "OPEN_HEY": {
+            "OTHER": 8
+          },
+          "OPEN_PLAIN": {
+            "OTHER": 8
+          },
+          "PARTIAL": {
+            "OTHER": 8
+          },
+          "VOSEN": {
+            "OTHER": 1,
+            "VOSEN": 7
+          },
+          "VOZEN": {
+            "BOSEN_Z": 1,
+            "VOZEN": 7
+          }
+        }
+      },
+      "by_engine": {
+        "fastpitch": {
+          "name_hits": {
+            "BOSEN_S": 4,
+            "BOSEN_Z": 4,
+            "MEMO": 4,
+            "MERO": 4,
+            "MIRO": 3,
+            "NERO": 4,
+            "VOSEN": 3,
+            "VOZEN": 3
+          },
+          "false_accepts": {
+            "MERO": 1,
+            "VOSEN": 0
+          },
+          "controls_withheld": {
+            "HEY": 4,
+            "OPEN_HEY": 4,
+            "OPEN_PLAIN": 4,
+            "PARTIAL": 4
+          },
+          "confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 4
+            },
+            "BOSEN_Z": {
+              "BOSEN_Z": 4
+            },
+            "HEY": {
+              "OTHER": 4
+            },
+            "MEMO": {
+              "MEMO": 4
+            },
+            "MERO": {
+              "MERO": 4
+            },
+            "MIRO": {
+              "MERO": 1,
+              "MIRO": 3
+            },
+            "NERO": {
+              "NERO": 4
+            },
+            "OPEN_HEY": {
+              "OTHER": 4
+            },
+            "OPEN_PLAIN": {
+              "OTHER": 4
+            },
+            "PARTIAL": {
+              "OTHER": 4
+            },
+            "VOSEN": {
+              "OTHER": 1,
+              "VOSEN": 3
+            },
+            "VOZEN": {
+              "BOSEN_Z": 1,
+              "VOZEN": 3
+            }
+          }
+        },
+        "paddle": {
+          "name_hits": {
+            "BOSEN_S": 3,
+            "BOSEN_Z": 3,
+            "MEMO": 4,
+            "MERO": 4,
+            "MIRO": 4,
+            "NERO": 4,
+            "VOSEN": 4,
+            "VOZEN": 4
+          },
+          "false_accepts": {
+            "MERO": 0,
+            "VOSEN": 1
+          },
+          "controls_withheld": {
+            "HEY": 4,
+            "OPEN_HEY": 4,
+            "OPEN_PLAIN": 4,
+            "PARTIAL": 4
+          },
+          "confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 3,
+              "VOSEN": 1
+            },
+            "BOSEN_Z": {
+              "BOSEN_Z": 3,
+              "VOZEN": 1
+            },
+            "HEY": {
+              "OTHER": 4
+            },
+            "MEMO": {
+              "MEMO": 4
+            },
+            "MERO": {
+              "MERO": 4
+            },
+            "MIRO": {
+              "MIRO": 4
+            },
+            "NERO": {
+              "NERO": 4
+            },
+            "OPEN_HEY": {
+              "OTHER": 4
+            },
+            "OPEN_PLAIN": {
+              "OTHER": 4
+            },
+            "PARTIAL": {
+              "OTHER": 4
+            },
+            "VOSEN": {
+              "VOSEN": 4
+            },
+            "VOZEN": {
+              "VOZEN": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "formal_g1": false,
+  "formal_model_training": false,
+  "evidence_sha256": {
+    "registered_review": "e587c9a06dc738386aeb568fc54f8f5bdca6d5b825ba788919a103a1a691704f",
+    "cohort_freeze": "568a351f967e16423544221a21e1eb3a706d6bb016057d6721268917dd310de8",
+    "source_first_returns": "d46599494be56457e430d59c647b56bb2cb9d349654d5525b31c4d643fd56471",
+    "observer_first_returns": "a86651748064e1fc4182eb0a0c5676dc62e510822724002ddc9514fc0db58715",
+    "hidden_replay": "4ea402697428717cec85d30e8c3d9f48793155532f0800801d55c4bd31e4e2de",
+    "sealed_anonymous_decisions": "396b49a5d169261682c03a3f14be29606f693829694ca876bbfa729bab7f513b",
+    "independent_screen": "ba1bc436e956f59e476728cb13de3ec843b6607ce70579eaee1ae109bcdde96c"
+  }
+}

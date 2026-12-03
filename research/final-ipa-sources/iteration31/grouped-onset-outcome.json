@@ -1,0 +1,140 @@
+{
+  "scope": "Historical grouped out-of-fold development only.",
+  "rows": 909,
+  "physical_speakers": 54,
+  "outer_folds": 6,
+  "controls": 300,
+  "name_denominators": {
+    "MERO": 76,
+    "MIRO": 76,
+    "NERO": 80,
+    "MEMO": 78,
+    "VOSEN": 72,
+    "BOSEN_S": 77,
+    "VOZEN": 74,
+    "BOSEN_Z": 76
+  },
+  "nontarget_denominators": {
+    "MERO": 833,
+    "MIRO": 833,
+    "NERO": 829,
+    "MEMO": 831,
+    "VOSEN": 837,
+    "BOSEN_S": 832,
+    "VOZEN": 835,
+    "BOSEN_Z": 833
+  },
+  "formal_g1": false,
+  "formal_model_training": false,
+  "method": "Use a waveform onset classifier trained with speaker-grouped timing supervision and fixed blend. Arm B extends arm A with historical verified source clock labels.",
+  "protocol_sha256": "ae84e6681c9d724a90b3edf1a0c486d303b398dbe9c03f71deb805aa4dbd6279",
+  "arm_registration_sha256": "ecd09cd91eb6489d56777f68e34027d9e3f3c762920b0f04466136d68aabc56b",
+  "baseline_r29_refreshed": {
+    "exact": 849,
+    "name_hits": {
+      "MERO": 63,
+      "MIRO": 73,
+      "NERO": 76,
+      "MEMO": 75,
+      "VOSEN": 59,
+      "BOSEN_S": 75,
+      "VOZEN": 60,
+      "BOSEN_Z": 70
+    },
+    "false_accepts": {
+      "MERO": 4,
+      "MIRO": 2,
+      "NERO": 10,
+      "MEMO": 4,
+      "VOSEN": 4,
+      "BOSEN_S": 13,
+      "VOZEN": 2,
+      "BOSEN_Z": 6
+    },
+    "controls_withheld": 298,
+    "accepted_v_as_b": 12,
+    "accepted_b_as_v": 0
+  },
+  "arms": {
+    "A": {
+      "native_clock_labels": 180,
+      "measurements": {
+        "exact": 851,
+        "name_hits": {
+          "MERO": 63,
+          "MIRO": 73,
+          "NERO": 76,
+          "MEMO": 75,
+          "VOSEN": 62,
+          "BOSEN_S": 73,
+          "VOZEN": 61,
+          "BOSEN_Z": 70
+        },
+        "false_accepts": {
+          "MERO": 4,
+          "MIRO": 2,
+          "NERO": 10,
+          "MEMO": 4,
+          "VOSEN": 5,
+          "BOSEN_S": 12,
+          "VOZEN": 2,
+          "BOSEN_Z": 4
+        },
+        "controls_withheld": 298,
+        "accepted_v_as_b": 9,
+        "accepted_b_as_v": 1
+      },
+      "development_criteria": {
+        "VOSEN_increased": true,
+        "VOZEN_increased": true,
+        "VOSEN_false_accepts_nonincreasing": false,
+        "MERO_preserved": true,
+        "controls_preserved": true,
+        "B_near_rival_loss_within_limit": true,
+        "total_increased": true
+      },
+      "advanced": false,
+      "private_result_sha256": "cb27fdc123ded659787c0e67b3740170764af96f7581a124b997caa1a974c6f4"
+    },
+    "B": {
+      "native_clock_labels": 299,
+      "measurements": {
+        "exact": 842,
+        "name_hits": {
+          "MERO": 63,
+          "MIRO": 73,
+          "NERO": 76,
+          "MEMO": 75,
+          "VOSEN": 57,
+          "BOSEN_S": 73,
+          "VOZEN": 59,
+          "BOSEN_Z": 68
+        },
+        "false_accepts": {
+          "MERO": 4,
+          "MIRO": 2,
+          "NERO": 10,
+          "MEMO": 4,
+          "VOSEN": 5,
+          "BOSEN_S": 13,
+          "VOZEN": 3,
+          "BOSEN_Z": 5
+        },
+        "controls_withheld": 298,
+        "accepted_v_as_b": 12,
+        "accepted_b_as_v": 2
+      },
+      "development_criteria": {
+        "VOSEN_increased": false,
+        "VOZEN_increased": false,
+        "VOSEN_false_accepts_nonincreasing": false,
+        "MERO_preserved": true,
+        "controls_preserved": true,
+        "B_near_rival_loss_within_limit": false,
+        "total_increased": false
+      },
+      "advanced": false,
+      "private_result_sha256": "8af8a8bc133843ee1ed8059b1262d1dd88a96cfcaa4674f068e987dd23a1f23b"
+    }
+  }
+}
