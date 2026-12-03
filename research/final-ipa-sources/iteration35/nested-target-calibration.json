@@ -1,0 +1,273 @@
+{
+  "scope": "Historical, speaker-grouped synthetic development.",
+  "complete_observation_rows": 909,
+  "physical_speakers": 54,
+  "outer_speaker_folds": 6,
+  "positive_denominators": {
+    "MERO": 76,
+    "MIRO": 76,
+    "NERO": 80,
+    "MEMO": 78,
+    "VOSEN": 72,
+    "BOSEN_S": 77,
+    "VOZEN": 74,
+    "BOSEN_Z": 76
+  },
+  "nontarget_denominators": {
+    "MERO": 833,
+    "MIRO": 833,
+    "NERO": 829,
+    "MEMO": 831,
+    "VOSEN": 837,
+    "BOSEN_S": 832,
+    "VOZEN": 835,
+    "BOSEN_Z": 833
+  },
+  "control_denominator": 300,
+  "new_synthetic_utterances": 0,
+  "formal_g1": false,
+  "formal_model_training": false,
+  "method": "Fit a fixed bare dual-encoder readout and adapt its two target thresholds using five inner, whole-speaker folds per outer training fold. Each allowed false-accept count came from the English comparator on the same inner splits. The outer test speakers did not enter these decisions.",
+  "preregistered_reference": "english_gated (R32)",
+  "preregistered_primary": "dual_calibrated",
+  "arms": {
+    "english": {
+      "name_hits": {
+        "MERO": 63,
+        "MIRO": 73,
+        "NERO": 76,
+        "MEMO": 75,
+        "VOSEN": 59,
+        "BOSEN_S": 75,
+        "VOZEN": 60,
+        "BOSEN_Z": 70
+      },
+      "false_accepts": {
+        "MERO": 4,
+        "MIRO": 2,
+        "NERO": 10,
+        "MEMO": 4,
+        "VOSEN": 4,
+        "BOSEN_S": 13,
+        "VOZEN": 2,
+        "BOSEN_Z": 6
+      },
+      "controls_withheld": 298,
+      "exact": 849
+    },
+    "english_gated": {
+      "name_hits": {
+        "MERO": 63,
+        "MIRO": 73,
+        "NERO": 76,
+        "MEMO": 75,
+        "VOSEN": 61,
+        "BOSEN_S": 76,
+        "VOZEN": 61,
+        "BOSEN_Z": 70
+      },
+      "false_accepts": {
+        "MERO": 4,
+        "MIRO": 2,
+        "NERO": 10,
+        "MEMO": 4,
+        "VOSEN": 4,
+        "BOSEN_S": 11,
+        "VOZEN": 2,
+        "BOSEN_Z": 5
+      },
+      "controls_withheld": 298,
+      "exact": 853
+    },
+    "joint": {
+      "name_hits": {
+        "MERO": 68,
+        "MIRO": 74,
+        "NERO": 76,
+        "MEMO": 77,
+        "VOSEN": 64,
+        "BOSEN_S": 76,
+        "VOZEN": 64,
+        "BOSEN_Z": 71
+      },
+      "false_accepts": {
+        "MERO": 3,
+        "MIRO": 2,
+        "NERO": 4,
+        "MEMO": 2,
+        "VOSEN": 6,
+        "BOSEN_S": 10,
+        "VOZEN": 1,
+        "BOSEN_Z": 2
+      },
+      "controls_withheld": 299,
+      "exact": 869
+    },
+    "dual_calibrated": {
+      "name_hits": {
+        "MERO": 67,
+        "MIRO": 74,
+        "NERO": 76,
+        "MEMO": 77,
+        "VOSEN": 62,
+        "BOSEN_S": 76,
+        "VOZEN": 64,
+        "BOSEN_Z": 71
+      },
+      "false_accepts": {
+        "MERO": 3,
+        "MIRO": 2,
+        "NERO": 4,
+        "MEMO": 2,
+        "VOSEN": 4,
+        "BOSEN_S": 10,
+        "VOZEN": 1,
+        "BOSEN_Z": 2
+      },
+      "controls_withheld": 299,
+      "exact": 866
+    }
+  },
+  "criterion": {
+    "MERO_FA_nonincreasing": true,
+    "VOSEN_FA_nonincreasing": true,
+    "MERO_support_nondecreasing": true,
+    "VOSEN_support_nondecreasing": true,
+    "one_or_more_targets_improve": true,
+    "support_all_eight": true,
+    "controls_nondecreasing": true,
+    "total_exact_nondecreasing": true
+  },
+  "qualifies_for_previously_opened_panel_replay": true,
+  "inner_folds_per_outer": 5,
+  "outer_training_calibration": [
+    {
+      "fold": 0,
+      "thresholds_and_budgets": {
+        "MERO": {
+          "english_false_budget": 3,
+          "dual_false_at_original": 4,
+          "dual_false_at_selected": 3,
+          "cutoff": 0.2993081275084723
+        },
+        "VOSEN": {
+          "english_false_budget": 1,
+          "dual_false_at_original": 1,
+          "dual_false_at_selected": 1,
+          "cutoff": 0.15
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "thresholds_and_budgets": {
+        "MERO": {
+          "english_false_budget": 3,
+          "dual_false_at_original": 3,
+          "dual_false_at_selected": 3,
+          "cutoff": 0.15
+        },
+        "VOSEN": {
+          "english_false_budget": 2,
+          "dual_false_at_original": 4,
+          "dual_false_at_selected": 2,
+          "cutoff": 0.159891664198129
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "thresholds_and_budgets": {
+        "MERO": {
+          "english_false_budget": 4,
+          "dual_false_at_original": 2,
+          "dual_false_at_selected": 2,
+          "cutoff": 0.15
+        },
+        "VOSEN": {
+          "english_false_budget": 3,
+          "dual_false_at_original": 3,
+          "dual_false_at_selected": 3,
+          "cutoff": 0.15
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "thresholds_and_budgets": {
+        "MERO": {
+          "english_false_budget": 5,
+          "dual_false_at_original": 4,
+          "dual_false_at_selected": 4,
+          "cutoff": 0.15
+        },
+        "VOSEN": {
+          "english_false_budget": 4,
+          "dual_false_at_original": 2,
+          "dual_false_at_selected": 2,
+          "cutoff": 0.15
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "thresholds_and_budgets": {
+        "MERO": {
+          "english_false_budget": 6,
+          "dual_false_at_original": 4,
+          "dual_false_at_selected": 4,
+          "cutoff": 0.15
+        },
+        "VOSEN": {
+          "english_false_budget": 2,
+          "dual_false_at_original": 3,
+          "dual_false_at_selected": 2,
+          "cutoff": 0.2654327129861065
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "thresholds_and_budgets": {
+        "MERO": {
+          "english_false_budget": 6,
+          "dual_false_at_original": 3,
+          "dual_false_at_selected": 3,
+          "cutoff": 0.15
+        },
+        "VOSEN": {
+          "english_false_budget": 2,
+          "dual_false_at_original": 5,
+          "dual_false_at_selected": 2,
+          "cutoff": 0.22737363410136774
+        }
+      }
+    }
+  ],
+  "final_fit_calibration": {
+    "MERO": {
+      "english_false_budget": 6,
+      "dual_false_at_original": 4,
+      "dual_false_at_selected": 4,
+      "cutoff": 0.15
+    },
+    "VOSEN": {
+      "english_false_budget": 6,
+      "dual_false_at_original": 4,
+      "dual_false_at_selected": 4,
+      "cutoff": 0.15
+    }
+  },
+  "final_export_thresholds": {
+    "MERO": 0.15,
+    "VOSEN": 0.15
+  },
+  "final_fit_interpretation": "After the grouped evaluation, the model was fitted on all 909 development rows. Both final target thresholds were 0.15, exactly the original bare-dual floors. The exported target decisions therefore match the bare dual readout on identical inputs.",
+  "export_parity_rows": 909,
+  "evidence_sha256": {
+    "protocol": "bc254ebec819c17a583e11d87b2171e454a944f7625ed842cd5f49c55fe94710",
+    "grouped_recount": "89b8570fa8b879d04365310c2b7f6a0bd4ef90d731dcabdf85f5ac8329cb74a5",
+    "final_cutoff_selection": "02f18e725c7a5c3ff0f3886486ad04479a29e383b5ea77359f4acee57a33524c",
+    "frozen_implementation": "4d726f47644ea36e86e4cd6f38b408121c923717e3713942eca7579ff888f008"
+  }
+}
