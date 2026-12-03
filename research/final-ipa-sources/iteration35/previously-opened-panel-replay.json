@@ -1,0 +1,689 @@
+{
+  "scope": "Retrospective replay on previously opened R29 and R33 cohorts. Both cohorts were excluded from the historical fit; earlier errors were known when the research program chose the follow-up.",
+  "new_physical_speakers": 0,
+  "new_synthetic_waveforms": 0,
+  "previously_opened_waveforms": 192,
+  "frozen_scorers": [
+    "R29",
+    "R32",
+    "R35"
+  ],
+  "sealed_prediction_returns": 576,
+  "replayed_native_multilingual_forwards": 192,
+  "pooled_denominators": {
+    "name_positives": 16,
+    "target_nontargets": 176,
+    "controls": 64
+  },
+  "denominators_per_panel": {
+    "physical_speakers": 8,
+    "rows": 96,
+    "name_positives": 8,
+    "target_nontargets": 88,
+    "controls": 32
+  },
+  "denominators_per_panel_engine": {
+    "physical_speakers": 4,
+    "rows": 48,
+    "name_positives": 4,
+    "target_nontargets": 44,
+    "controls": 16
+  },
+  "prior_decisions_reproduced": {
+    "r29_R29": 96,
+    "r33_R29": 96,
+    "r33_R32": 96
+  },
+  "pooled": {
+    "R29": {
+      "rows": 192,
+      "name_hits": {
+        "MERO": 16,
+        "MIRO": 15,
+        "NERO": 16,
+        "MEMO": 16,
+        "VOSEN": 11,
+        "BOSEN_S": 15,
+        "VOZEN": 13,
+        "BOSEN_Z": 16
+      },
+      "target_false_accepts": {
+        "MERO": 1,
+        "VOSEN": 0
+      },
+      "target_false_accepts_by_truth": {
+        "MERO": {
+          "MIRO": 1
+        },
+        "VOSEN": {}
+      },
+      "controls_withheld": {
+        "OPEN_HEY": 16,
+        "OPEN_PLAIN": 16,
+        "HEY": 16,
+        "PARTIAL": 16
+      },
+      "exact": 182
+    },
+    "R32": {
+      "rows": 192,
+      "name_hits": {
+        "MERO": 16,
+        "MIRO": 15,
+        "NERO": 16,
+        "MEMO": 16,
+        "VOSEN": 11,
+        "BOSEN_S": 14,
+        "VOZEN": 14,
+        "BOSEN_Z": 15
+      },
+      "target_false_accepts": {
+        "MERO": 1,
+        "VOSEN": 1
+      },
+      "target_false_accepts_by_truth": {
+        "MERO": {
+          "MIRO": 1
+        },
+        "VOSEN": {
+          "BOSEN_S": 1
+        }
+      },
+      "controls_withheld": {
+        "OPEN_HEY": 16,
+        "OPEN_PLAIN": 16,
+        "HEY": 16,
+        "PARTIAL": 16
+      },
+      "exact": 181
+    },
+    "R35": {
+      "rows": 192,
+      "name_hits": {
+        "MERO": 16,
+        "MIRO": 15,
+        "NERO": 16,
+        "MEMO": 16,
+        "VOSEN": 13,
+        "BOSEN_S": 16,
+        "VOZEN": 15,
+        "BOSEN_Z": 15
+      },
+      "target_false_accepts": {
+        "MERO": 1,
+        "VOSEN": 0
+      },
+      "target_false_accepts_by_truth": {
+        "MERO": {
+          "MIRO": 1
+        },
+        "VOSEN": {}
+      },
+      "controls_withheld": {
+        "OPEN_HEY": 16,
+        "OPEN_PLAIN": 16,
+        "HEY": 16,
+        "PARTIAL": 16
+      },
+      "exact": 186
+    }
+  },
+  "panels": {
+    "r29": {
+      "R29": {
+        "pooled": {
+          "rows": 96,
+          "name_hits": {
+            "MERO": 8,
+            "MIRO": 8,
+            "NERO": 8,
+            "MEMO": 8,
+            "VOSEN": 4,
+            "BOSEN_S": 7,
+            "VOZEN": 6,
+            "BOSEN_Z": 8
+          },
+          "target_false_accepts": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "target_false_accepts_by_truth": {
+            "MERO": {},
+            "VOSEN": {}
+          },
+          "controls_withheld": {
+            "OPEN_HEY": 8,
+            "OPEN_PLAIN": 8,
+            "HEY": 8,
+            "PARTIAL": 8
+          },
+          "exact": 89
+        },
+        "by_engine": {
+          "fastpitch": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 1,
+              "BOSEN_S": 4,
+              "VOZEN": 2,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 43
+          },
+          "paddle": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 3,
+              "BOSEN_S": 3,
+              "VOZEN": 4,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 46
+          }
+        }
+      },
+      "R32": {
+        "pooled": {
+          "rows": 96,
+          "name_hits": {
+            "MERO": 8,
+            "MIRO": 8,
+            "NERO": 8,
+            "MEMO": 8,
+            "VOSEN": 4,
+            "BOSEN_S": 7,
+            "VOZEN": 7,
+            "BOSEN_Z": 8
+          },
+          "target_false_accepts": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "target_false_accepts_by_truth": {
+            "MERO": {},
+            "VOSEN": {}
+          },
+          "controls_withheld": {
+            "OPEN_HEY": 8,
+            "OPEN_PLAIN": 8,
+            "HEY": 8,
+            "PARTIAL": 8
+          },
+          "exact": 90
+        },
+        "by_engine": {
+          "fastpitch": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 1,
+              "BOSEN_S": 4,
+              "VOZEN": 3,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 44
+          },
+          "paddle": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 3,
+              "BOSEN_S": 3,
+              "VOZEN": 4,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 46
+          }
+        }
+      },
+      "R35": {
+        "pooled": {
+          "rows": 96,
+          "name_hits": {
+            "MERO": 8,
+            "MIRO": 8,
+            "NERO": 8,
+            "MEMO": 8,
+            "VOSEN": 5,
+            "BOSEN_S": 8,
+            "VOZEN": 7,
+            "BOSEN_Z": 8
+          },
+          "target_false_accepts": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "target_false_accepts_by_truth": {
+            "MERO": {},
+            "VOSEN": {}
+          },
+          "controls_withheld": {
+            "OPEN_HEY": 8,
+            "OPEN_PLAIN": 8,
+            "HEY": 8,
+            "PARTIAL": 8
+          },
+          "exact": 92
+        },
+        "by_engine": {
+          "fastpitch": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 2,
+              "BOSEN_S": 4,
+              "VOZEN": 3,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 45
+          },
+          "paddle": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 3,
+              "BOSEN_S": 4,
+              "VOZEN": 4,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 47
+          }
+        }
+      }
+    },
+    "r33": {
+      "R29": {
+        "pooled": {
+          "rows": 96,
+          "name_hits": {
+            "MERO": 8,
+            "MIRO": 7,
+            "NERO": 8,
+            "MEMO": 8,
+            "VOSEN": 7,
+            "BOSEN_S": 8,
+            "VOZEN": 7,
+            "BOSEN_Z": 8
+          },
+          "target_false_accepts": {
+            "MERO": 1,
+            "VOSEN": 0
+          },
+          "target_false_accepts_by_truth": {
+            "MERO": {
+              "MIRO": 1
+            },
+            "VOSEN": {}
+          },
+          "controls_withheld": {
+            "OPEN_HEY": 8,
+            "OPEN_PLAIN": 8,
+            "HEY": 8,
+            "PARTIAL": 8
+          },
+          "exact": 93
+        },
+        "by_engine": {
+          "fastpitch": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 3,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 3,
+              "BOSEN_S": 4,
+              "VOZEN": 3,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 1,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {
+                "MIRO": 1
+              },
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 45
+          },
+          "paddle": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 4,
+              "BOSEN_S": 4,
+              "VOZEN": 4,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 48
+          }
+        }
+      },
+      "R32": {
+        "pooled": {
+          "rows": 96,
+          "name_hits": {
+            "MERO": 8,
+            "MIRO": 7,
+            "NERO": 8,
+            "MEMO": 8,
+            "VOSEN": 7,
+            "BOSEN_S": 7,
+            "VOZEN": 7,
+            "BOSEN_Z": 7
+          },
+          "target_false_accepts": {
+            "MERO": 1,
+            "VOSEN": 1
+          },
+          "target_false_accepts_by_truth": {
+            "MERO": {
+              "MIRO": 1
+            },
+            "VOSEN": {
+              "BOSEN_S": 1
+            }
+          },
+          "controls_withheld": {
+            "OPEN_HEY": 8,
+            "OPEN_PLAIN": 8,
+            "HEY": 8,
+            "PARTIAL": 8
+          },
+          "exact": 91
+        },
+        "by_engine": {
+          "fastpitch": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 3,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 3,
+              "BOSEN_S": 4,
+              "VOZEN": 3,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 1,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {
+                "MIRO": 1
+              },
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 45
+          },
+          "paddle": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 4,
+              "BOSEN_S": 3,
+              "VOZEN": 4,
+              "BOSEN_Z": 3
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 1
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {
+                "BOSEN_S": 1
+              }
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 46
+          }
+        }
+      },
+      "R35": {
+        "pooled": {
+          "rows": 96,
+          "name_hits": {
+            "MERO": 8,
+            "MIRO": 7,
+            "NERO": 8,
+            "MEMO": 8,
+            "VOSEN": 8,
+            "BOSEN_S": 8,
+            "VOZEN": 8,
+            "BOSEN_Z": 7
+          },
+          "target_false_accepts": {
+            "MERO": 1,
+            "VOSEN": 0
+          },
+          "target_false_accepts_by_truth": {
+            "MERO": {
+              "MIRO": 1
+            },
+            "VOSEN": {}
+          },
+          "controls_withheld": {
+            "OPEN_HEY": 8,
+            "OPEN_PLAIN": 8,
+            "HEY": 8,
+            "PARTIAL": 8
+          },
+          "exact": 94
+        },
+        "by_engine": {
+          "fastpitch": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 3,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 4,
+              "BOSEN_S": 4,
+              "VOZEN": 4,
+              "BOSEN_Z": 4
+            },
+            "target_false_accepts": {
+              "MERO": 1,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {
+                "MIRO": 1
+              },
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 47
+          },
+          "paddle": {
+            "rows": 48,
+            "name_hits": {
+              "MERO": 4,
+              "MIRO": 4,
+              "NERO": 4,
+              "MEMO": 4,
+              "VOSEN": 4,
+              "BOSEN_S": 4,
+              "VOZEN": 4,
+              "BOSEN_Z": 3
+            },
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_false_accepts_by_truth": {
+              "MERO": {},
+              "VOSEN": {}
+            },
+            "controls_withheld": {
+              "OPEN_HEY": 4,
+              "OPEN_PLAIN": 4,
+              "HEY": 4,
+              "PARTIAL": 4
+            },
+            "exact": 47
+          }
+        }
+      }
+    }
+  },
+  "changes_to_formal_eligibility": false,
+  "formal_model_training": false,
+  "evidence_sha256": {
+    "protocol": "cd687a0ad5c7a0b41a5ba0a36b40f89679bed7e099117ebfc8fb3eff6c5fd469",
+    "lock": "0bf672573defe39bbc2fcd5191b7ffd89b750f16598c30298246ba1bc208be51",
+    "joint_prediction_seal": "660092bce0302e78fe20abf5eb05729c6047dc4cf6c801cf2afde99e7843f796",
+    "independent_result": "68eccb636f6393a9716844c36734ea751281e63331365fd4e1e9f91d358f3c5e"
+  }
+}

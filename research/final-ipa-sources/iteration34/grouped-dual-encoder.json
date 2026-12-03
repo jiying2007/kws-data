@@ -1,0 +1,178 @@
+{
+  "scope": "Historical, speaker-grouped synthetic development.",
+  "complete_observation_rows": 909,
+  "physical_speakers": 54,
+  "outer_speaker_folds": 6,
+  "positive_denominators": {
+    "MERO": 76,
+    "MIRO": 76,
+    "NERO": 80,
+    "MEMO": 78,
+    "VOSEN": 72,
+    "BOSEN_S": 77,
+    "VOZEN": 74,
+    "BOSEN_Z": 76
+  },
+  "nontarget_denominators": {
+    "MERO": 833,
+    "MIRO": 833,
+    "NERO": 829,
+    "MEMO": 831,
+    "VOSEN": 837,
+    "BOSEN_S": 832,
+    "VOZEN": 835,
+    "BOSEN_Z": 833
+  },
+  "control_denominator": 300,
+  "new_synthetic_utterances": 0,
+  "formal_g1": false,
+  "formal_model_training": false,
+  "method": "Combine hidden-state evidence from the frozen English phoneme encoder and multilingual XLSR encoder. The primary joint scorer retained the R32 reliability gate.",
+  "preregistered_reference": "english_gated",
+  "preregistered_primary": "joint_gated",
+  "multilingual_first_return": {
+    "forwards": 909,
+    "replayed_logits_equal": 909,
+    "total_frames": 32947,
+    "argmax_disagreements": 0
+  },
+  "arms": {
+    "english": {
+      "name_hits": {
+        "MERO": 63,
+        "MIRO": 73,
+        "NERO": 76,
+        "MEMO": 75,
+        "VOSEN": 59,
+        "BOSEN_S": 75,
+        "VOZEN": 60,
+        "BOSEN_Z": 70
+      },
+      "false_accepts": {
+        "MERO": 4,
+        "MIRO": 2,
+        "NERO": 10,
+        "MEMO": 4,
+        "VOSEN": 4,
+        "BOSEN_S": 13,
+        "VOZEN": 2,
+        "BOSEN_Z": 6
+      },
+      "controls_withheld": 298,
+      "exact": 849
+    },
+    "english_gated": {
+      "name_hits": {
+        "MERO": 63,
+        "MIRO": 73,
+        "NERO": 76,
+        "MEMO": 75,
+        "VOSEN": 61,
+        "BOSEN_S": 76,
+        "VOZEN": 61,
+        "BOSEN_Z": 70
+      },
+      "false_accepts": {
+        "MERO": 4,
+        "MIRO": 2,
+        "NERO": 10,
+        "MEMO": 4,
+        "VOSEN": 4,
+        "BOSEN_S": 11,
+        "VOZEN": 2,
+        "BOSEN_Z": 5
+      },
+      "controls_withheld": 298,
+      "exact": 853
+    },
+    "multilingual": {
+      "name_hits": {
+        "MERO": 67,
+        "MIRO": 74,
+        "NERO": 78,
+        "MEMO": 77,
+        "VOSEN": 65,
+        "BOSEN_S": 73,
+        "VOZEN": 64,
+        "BOSEN_Z": 71
+      },
+      "false_accepts": {
+        "MERO": 3,
+        "MIRO": 2,
+        "NERO": 2,
+        "MEMO": 3,
+        "VOSEN": 7,
+        "BOSEN_S": 8,
+        "VOZEN": 2,
+        "BOSEN_Z": 6
+      },
+      "controls_withheld": 298,
+      "exact": 867
+    },
+    "joint": {
+      "name_hits": {
+        "MERO": 68,
+        "MIRO": 74,
+        "NERO": 76,
+        "MEMO": 77,
+        "VOSEN": 64,
+        "BOSEN_S": 76,
+        "VOZEN": 64,
+        "BOSEN_Z": 71
+      },
+      "false_accepts": {
+        "MERO": 3,
+        "MIRO": 2,
+        "NERO": 4,
+        "MEMO": 2,
+        "VOSEN": 6,
+        "BOSEN_S": 10,
+        "VOZEN": 1,
+        "BOSEN_Z": 2
+      },
+      "controls_withheld": 299,
+      "exact": 869
+    },
+    "joint_gated": {
+      "name_hits": {
+        "MERO": 68,
+        "MIRO": 74,
+        "NERO": 76,
+        "MEMO": 77,
+        "VOSEN": 65,
+        "BOSEN_S": 77,
+        "VOZEN": 65,
+        "BOSEN_Z": 71
+      },
+      "false_accepts": {
+        "MERO": 3,
+        "MIRO": 2,
+        "NERO": 4,
+        "MEMO": 2,
+        "VOSEN": 5,
+        "BOSEN_S": 8,
+        "VOZEN": 1,
+        "BOSEN_Z": 1
+      },
+      "controls_withheld": 299,
+      "exact": 872
+    }
+  },
+  "criterion": {
+    "MERO_FA_nonincreasing": true,
+    "VOSEN_FA_nonincreasing": false,
+    "MERO_support_non_decreasing": true,
+    "VOSEN_support_non_decreasing": true,
+    "one_or_more_targets_increased": true,
+    "all_eight_have_positive_support": true,
+    "control_rejection_nondecreasing": true,
+    "exact_nondecreasing": true
+  },
+  "qualified": false,
+  "evidence_sha256": {
+    "protocol": "f06720690ca24e4bf5cc9bc86b2e220d3b43e1b03143d662a564d545ec09c93a",
+    "grouped_recount": "942150e5521223cce519e0bb3a8edff0d7eed3428f1d96d97cb5c0879fb39a9f",
+    "encoder_replay": "215cceb2f37d6383eb0742b7d2dea7c03c001773ef331f5371f31276001c12b2",
+    "frozen_implementation": "51a9f471d07cdd462bf0068729facd29f5849c2906fed70a95578492529dc5ab"
+  }
+}
