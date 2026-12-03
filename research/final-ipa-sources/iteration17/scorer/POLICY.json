@@ -1,0 +1,37 @@
+{
+  "schema": "kws-r17-corroborated-reject-only-policy-v1",
+  "status": "development draft; unregistered",
+  "base_model_sha256": "06596f472ade5eef9527e7335558fe9d3116b435e873b136fd103997d3e7e916",
+  "english_checkpoint_sha256": "433893a6b1e92b1b1cea383c616a7b58e82b6947c91bf7270896ca61237ce49e",
+  "names": ["MERO", "MIRO", "NERO", "MEMO", "VOSEN", "BOSEN_S", "VOZEN", "BOSEN_Z"],
+  "grid": [-100, -6, -4, -3, -2, -1, -0.5, 0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 12, 20, 1000000],
+  "mn": {
+    "mero_template": "heɪmɛroʊ",
+    "nero_template": "heɪnɛroʊ",
+    "english_blank_id": 47,
+    "english_output_columns": 51,
+    "inherited_vocabulary_entries": 49,
+    "unmapped_columns_preserved_as_empty": [49, 50],
+    "ratio_threshold": 2,
+    "required_complete_z12_label": "NERO",
+    "operation": "Reject an existing MERO path only when the same-context English complete-path N/M CTC likelihood ratio is at least 2 and the existing complete z12 acoustic label is NERO.",
+    "interpretation": "The inherited log(2) reference is applied to a distinct full-path statistic; it is not an absolute calibrated probability. z12 is an acoustic classifier, not an external ASR transcript."
+  },
+  "sz": {
+    "operation": "Reject an existing VOSEN path only when the existing local fricative argmax is z and the complete word12 path is exactly hey plus a frozen-lexicon word containing phone Z.",
+    "numeric_thresholds_added": 0,
+    "observer_dependence": "The local frication head and z12 complete-label head share an encoder. The word12 PCM HMM is a separate decoder; statistical independence is not claimed."
+  },
+  "v_family": {
+    "operation": "Extend each unchanged R13 full-form and local-onset adverse gate to an existing VOZEN path. Keep the two reasons separate.",
+    "full_form_cut": 1.1468558303365723,
+    "local_onset_cut": 0.4085102955062489,
+    "full_form_interpretation": "S/Z-marginalized complete-word contrasts and waveform cues; not pure onset evidence.",
+    "local_onset_interpretation": "Cropped vowel-v-onset evidence and within-wave constriction. The outer locator remains S-suffix-conditioned, although suffix likelihood is excluded from the local score."
+  },
+  "original_weights_and_thresholds_unchanged": true,
+  "source_labels_or_ids_or_speaker_exceptions": false,
+  "unknown_promotion": false,
+  "formal_gate_authority": false,
+  "training_authority": false
+}
