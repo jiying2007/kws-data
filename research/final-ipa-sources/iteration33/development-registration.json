@@ -1,0 +1,50 @@
+{
+  "scope": "Prospective, source-disjoint synthetic pronunciation development.",
+  "preselected_primary": "R32 reliability-gated onset scorer",
+  "fixed_comparator": "R29 refreshed",
+  "sources": [
+    "FastPitch",
+    "PaddleSpeech"
+  ],
+  "fresh_physical_speakers_per_source": 4,
+  "total_distinct_physical_speakers": 8,
+  "conditions_per_speaker": 12,
+  "planned_audio": 96,
+  "planned_observer_returns": 384,
+  "planned_english_grids": 96,
+  "planned_scoring_first_returns": 192,
+  "source_audio_exclusion_hashes": 13383,
+  "formal_and_entire_engine_reserves": [
+    "G1",
+    "G5"
+  ],
+  "eligible_after": "A fixed reliability gate applied to R31A cleared the registered grouped criteria. Its additional VOSEN/VOZEN hits occurred in one of six development folds.",
+  "name_coverage": {
+    "total_positives_per_class": 8,
+    "minimum_correct_total_per_class": 7,
+    "positives_per_engine_per_class": 4,
+    "minimum_correct_per_engine_per_class": 3,
+    "classes": 8
+  },
+  "false_accepts": {
+    "targets": [
+      "MERO",
+      "VOSEN"
+    ],
+    "allowed_per_target": 0,
+    "nontargets_per_target": 88
+  },
+  "first_return_policy": "Retain all 96 planned rows and seal all 192 decisions before linking the registered private designs. No retries, candidate changes or threshold adaptation.",
+  "formal_g1": false,
+  "formal_model_training": false,
+  "evidence_sha256": {
+    "scorer_freezes": {
+      "R29": "3811552ec28518e08092cf615878b9f1d1108f18e730e4a9295c550f599ae526",
+      "R32": "758a70f8179f35c76d2d67a72c466f057216928e56e3d2fac5fb78a0c35f50eb"
+    },
+    "eligibility": "ebebe1587dca1f3a47528d266b0f5f76d58cb9c2340675171fe4e4549d47baee",
+    "pre_generation_cohort": "568a351f967e16423544221a21e1eb3a706d6bb016057d6721268917dd310de8",
+    "scorer_review_spec": "e587c9a06dc738386aeb568fc54f8f5bdca6d5b825ba788919a103a1a691704f",
+    "cold_guard": "1e33561654edea226d0fb5ea043f98775312e1c068a22f904594b60a99ec9e9f"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "scope": "Matched synthetic-source substitution on four previously opened physical speakers. Source realization includes the synthesizer, accent, timing and vocoder together.",
+  "formal_g1": false,
+  "formal_model_training": false,
+  "held_constant": [
+    "four physical speakers",
+    "all 12 conditions per speaker",
+    "partial subtype within speaker",
+    "anonymous observer and scorer specifications"
+  ],
+  "changed": "FastPitch to British-English Piper VCTK with the published default synthesis settings.",
+  "fresh_physical_speakers": 0,
+  "new_synthetic_utterances": 48,
+  "prior_exclusion_audio_hashes": 13259,
+  "observed_audio_hash_pool_after_followup": 13383,
+  "primary_observer_returns": 192,
+  "nonempty_primary_observer_returns": 192,
+  "english_phoneme_grids": 48,
+  "hidden_forwards_matching_independent_english_logits": 48,
+  "fixed_scorers": [
+    "R25 latent",
+    "R29 refreshed (primary)"
+  ],
+  "anonymous_first_return_decisions": 96,
+  "scorer_agreement": "Both scorers produced the same accepted class or withheld decision for each waveform in each engine.",
+  "denominators_per_engine": {
+    "positives_per_name": 4,
+    "all_named": 32,
+    "controls_per_kind": 4,
+    "all_controls": 16,
+    "nontargets_per_target": 44
+  },
+  "original_fastpitch": {
+    "name_hits": {
+      "BOSEN_S": 4,
+      "BOSEN_Z": 4,
+      "MEMO": 4,
+      "MERO": 4,
+      "MIRO": 4,
+      "NERO": 4,
+      "VOSEN": 1,
+      "VOZEN": 2
+    },
+    "all_named_correct": 27,
+    "false_accepts": {
+      "MERO": 0,
+      "VOSEN": 0
+    },
+    "controls_withheld": {
+      "HEY": 4,
+      "OPEN_HEY": 4,
+      "OPEN_PLAIN": 4,
+      "PARTIAL": 4
+    }
+  },
+  "matched_piper": {
+    "name_hits": {
+      "BOSEN_S": 4,
+      "BOSEN_Z": 3,
+      "MEMO": 4,
+      "MERO": 4,
+      "MIRO": 4,
+      "NERO": 4,
+      "VOSEN": 4,
+      "VOZEN": 3
+    },
+    "all_named_correct": 30,
+    "false_accepts": {
+      "MERO": 0,
+      "VOSEN": 1
+    },
+    "controls_withheld": {
+      "HEY": 4,
+      "OPEN_HEY": 4,
+      "OPEN_PLAIN": 4,
+      "PARTIAL": 4
+    }
+  },
+  "paired_correctness": {
+    "BOSEN_S": {
+      "both_correct": 4
+    },
+    "BOSEN_Z": {
+      "both_correct": 3,
+      "loss": 1
+    },
+    "HEY": {
+      "both_correct": 4
+    },
+    "MEMO": {
+      "both_correct": 4
+    },
+    "MERO": {
+      "both_correct": 4
+    },
+    "MIRO": {
+      "both_correct": 4
+    },
+    "NERO": {
+      "both_correct": 4
+    },
+    "OPEN_HEY": {
+      "both_correct": 4
+    },
+    "OPEN_PLAIN": {
+      "both_correct": 4
+    },
+    "PARTIAL": {
+      "both_correct": 4
+    },
+    "VOSEN": {
+      "both_correct": 1,
+      "gain": 3
+    },
+    "VOZEN": {
+      "both_correct": 2,
+      "both_incorrect": 1,
+      "gain": 1
+    }
+  },
+  "piper_false_accepts_by_true_class": {
+    "VOSEN": {
+      "VOZEN": 1
+    },
+    "MERO": {}
+  },
+  "interpretation": "VOSEN gained three matched hits and VOZEN gained one. One VOZEN was accepted as VOSEN in Piper. These four previously opened speakers support a chain-dependent pronunciation finding with limited scope.",
+  "evidence_sha256": {
+    "prospective_source_registration": "0e240c522c35676f3a2db8673146363f556719db6a8ed3517ed05983b7944344",
+    "acquisition": "57853bd692e5b1dfd490c9dcc519b5d15e448e72e0c76487736da01e15b01ad4",
+    "scoring_commitment": "4bdfb8cef79ef38d8ac0c55da26c472db48646fbfcb53e8a24eb2372d4d89a8e",
+    "sealed_anonymous_predictions": "a288569d5dcbac4fa1aaa5d49ca81454499706a7c5161f2747e41dbf3af8648d",
+    "paired_recount": "2c21496e56472dea131e45653c336104c7da91e58d3c689805ed8cf23140dfce"
+  }
+}
