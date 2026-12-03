@@ -1,0 +1,56 @@
+{
+  "automatic_subsequent_restart": false,
+  "budget_definition_sha256": "df81c479ea2c89b4714bec943bb7d7aa09f8e751571035fc976960cb7fb2d607",
+  "budget_ledger_sha256": "eb4e63293df7705af2419bf69f31169fce45227cd78a6906073ba48656b73143",
+  "candidate_model_sha256": "ccbc4c64392814009219731f3c0234ed1a20af471183cfb3916fce40dd50f291",
+  "concurrency": {
+    "actual_threads_per_primary_observer_max": 4,
+    "new_Codex_CLI_or_Cloud_jobs": 0,
+    "primary_observer_processes_max": 2,
+    "scorer_workers_max": 2,
+    "source_utterances": 1
+  },
+  "counting_unit": "One complete per-waveform provider inference or encoder entry. Qwen/Whisper may have many token/layer torch.forward calls internally. This unit is separate from the KWS-training-forward accounting.",
+  "execution_started": false,
+  "history_sha256": "038780b5e617cfa2ea9342e885fef4abab5a8ba59fda54eac3169e460337a707",
+  "intake_sha256": "c1c1b415613181fad624232ca756db258fa6b131db7d0612e09b308b4019124c",
+  "maxima": {
+    "KWS_training_forwards": 0,
+    "additional_validation_encoder_entries": 2664,
+    "combined_source_provider_encoder_entries_including_one_intake": 3816,
+    "logical_source_calls": 216,
+    "new_blind_rows": 144,
+    "new_calibration_rows": 72,
+    "paid_API_calls": 0,
+    "primary_four_provider_entries": 864,
+    "provider_and_encoder_entries_including_one_intake": 3528,
+    "retries": 0,
+    "source_component_entries": 288,
+    "whole_scorer_row_executions_separately_recorded": 720
+  },
+  "on_partial_failure": "Preserve original bytes and attempted/known-completed counts. If exact partial completed count is unknown, conservatively charge the recorded whole stage cap. Do not retry or deduct failed calls.",
+  "original_gate_unchanged": {
+    "each_of_eight_names_total_support_min": 10,
+    "each_target_false_accepts_max": 0,
+    "each_target_non_target_planned": 132,
+    "per_engine_support_min": 4,
+    "per_name_per_engine_planned": 6,
+    "per_name_planned": 12
+  },
+  "paid_api_calls_allowed": 0,
+  "protocol_sha256": "536974f7578873aa1179d021050b1d84233dac276d7d52e34727a70df839ffdf",
+  "schema": "kws-r17-bounded-execution-commitment-v1",
+  "scope": "One fresh R17 G1 only. Source enrollment follows protected-main candidate publication and successful exact runtime restoration.",
+  "source_implementation_sha256": "356ed6520d4ee0ab1b56371ad350590320a03a521cdf1d707c67b56250e097b0",
+  "stop_conditions": [
+    "invalid source transport or untraceable original return",
+    "wrong hash/role/history/candidate",
+    "calibration no usable threshold",
+    "blind gate fails or blinding broken",
+    "any reserved G5 model would need loading",
+    "execution cap or external resource boundary reached"
+  ],
+  "thread_count_correction": "Frozen worker sets up to 4 threads internally; prior proposal outer environment value 2 did not enforce the actual worker limit. No worker source or inference-count change.",
+  "training_authority": false,
+  "whole_scorer_row_count_note": "720 is a separate count of complete scorer-row executions. Their conditional z12 and other encoder entries are included in the encoder envelope, but numerical alignment and learned-readout operations are not themselves counted as an encoder invocation."
+}
