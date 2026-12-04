@@ -1,0 +1,170 @@
+{
+  "CTC_descriptive_support": {
+    "V_family": {
+      "n": 24,
+      "registered_SZ_contrast_positive": 24,
+      "registered_VB_contrast_positive": 22
+    },
+    "all_OPEN_HEY": {
+      "complete_control_plus_HEY_beats_removed_HEY": 6,
+      "complete_control_program_beats_every_named_program": 6,
+      "n": 6
+    },
+    "complete_HEY_vs_removed_HEY": {
+      "expected_absent": 6,
+      "expected_present": 66,
+      "negative": 6,
+      "positive": 53
+    },
+    "counterexamples_to_CTC_as_truth": [
+      {
+        "CTC_name": "BOSEN_S",
+        "engine": "FastPitch",
+        "formal_R35_correct": 1,
+        "registered_name": "VOSEN"
+      },
+      {
+        "CTC_name": "MIRO",
+        "engine": "Paddle",
+        "formal_R35_correct": 1,
+        "registered_name": "MERO"
+      }
+    ],
+    "declared_actual_program_set": {
+      "control_denominator": 24,
+      "control_matching": 24,
+      "denominator": 72,
+      "matching_registered_program": 59,
+      "named_denominator": 48,
+      "named_matching": 35
+    },
+    "named_closed_set": {
+      "denominator": 48,
+      "matching_registered_name": 45
+    },
+    "native_CTC_shares_native_encoder_with_R35": true,
+    "unreachable_sequence_comparisons_retained_as_zero_probability": 90
+  },
+  "by_engine": {
+    "FastPitch": {
+      "ctc_actual_program_top1_support": 26,
+      "ctc_named48_closed_set_support": 22,
+      "expected_HEY_present_n": 33,
+      "expected_HEY_present_positive_full_minus_bare": 25,
+      "formal_correct_named": 23,
+      "formal_wrong_named_acceptances": 3,
+      "n": 36,
+      "named_n": 24
+    },
+    "Paddle": {
+      "ctc_actual_program_top1_support": 33,
+      "ctc_named48_closed_set_support": 23,
+      "expected_HEY_present_n": 33,
+      "expected_HEY_present_positive_full_minus_bare": 28,
+      "formal_correct_named": 23,
+      "formal_wrong_named_acceptances": 0,
+      "n": 36,
+      "named_n": 24
+    }
+  },
+  "evidence_sha256": {
+    "diagnostic_code": "b2007dc1caa3ec5f0dd7e85d06073c4d58931f07820473da7815f1c7b0bc855d",
+    "diagnostic_completion": "20b3ca635152b8a9335d870c6d27e21aa6f9b16805f1c61fe6d84ccfed548325",
+    "diagnostic_plan": "e7c778b4646b3bdcef51fb4a4c7fbe8dab5db65b77fdfad2345d34420edf8061",
+    "duration_completion": "f7cc5487f1d8f336e3236df35457e2f6690f1d8f43b4191a281d382b5fb855f3",
+    "duration_plan": "cdfb0bb18078fe02d8301dfc9c975b612a28c0e0dc49e9166987757207d9c0ae",
+    "failed_attempt1": "0f736672a38a4241b9434b45704d040ecf237b4fef0d577202a94be5a439a61d",
+    "full_private_diagnostic": "37ded4dadbccf0aed8693216b24f116c87159b09c2e7f106df73a6e969010f0c",
+    "hypotheses": "60536011866d322c4f108c0065b00ea671474a9069422ad3cd3eb3701283dd5e"
+  },
+  "formal": {
+    "initial_plus_planned_CAL_cold_R35_component_returns": 432,
+    "no_BLIND_execution": true,
+    "original_observer_returns": 288,
+    "original_source_network_forwards": 144,
+    "original_source_utterances": 72,
+    "own_support": {
+      "BOSEN_S": 6,
+      "BOSEN_Z": 6,
+      "MEMO": 6,
+      "MERO": 6,
+      "MIRO": 6,
+      "NERO": 6,
+      "VOSEN": 4,
+      "VOZEN": 6
+    },
+    "own_support_per_engine_minimum_gate": 1,
+    "passed": false,
+    "rows": 72,
+    "target_false_accepts": {
+      "MERO": 0,
+      "VOSEN": 0
+    },
+    "wrong_named_acceptances": 3,
+    "wrong_named_limit": 0,
+    "wrong_named_mappings": {
+      "OPEN_HEY -> VOZEN": 2,
+      "VOSEN -> BOSEN_S": 1
+    }
+  },
+  "interpretation": {
+    "OPEN_HEY_wrong_nearname": "Both false accepts retain stronger complete registered control-sequence evidence, including the HEY prefix. Their original global route has an English contribution toward controls, but native affine terms plus the fixed bias make the V family win. The existing within-family margin then does not test full utterance completeness.",
+    "VOSEN_wrong_nearname": "The single VOSEN-to-BOSEN_S error also has native CTC evidence favoring B. Its fixed affine terms disagree: English and bias favor B while the native affine term favors V. The observed disagreement lies in the V/B comparison and the frozen affine combination; it does not establish that S/Z or a missing HEY explains the error.",
+    "no_CTC_rescue": "Raw CTC rankings also disagree with correct R35 cases and often prefer shorter programs. No CTC threshold, new decision, fit, or qualification is performed.",
+    "no_source_fix_selected": "All native input/duration bindings hold. Short V allocations correlate with the small VOSEN subset, but same-length VOZEN cases work; no causal source repair or new numeric floor is established."
+  },
+  "offline_scope": {
+    "complete_original_decision_reproduction": true,
+    "cumulative_counts_including_preserved_failed_attempt": {
+      "audio_decodes": 0,
+      "different_view_decisions": 0,
+      "new_encoder_calls": 0,
+      "new_fits": 0,
+      "new_formal_readout_calls": 0,
+      "new_source_calls": 0,
+      "offline_CTC_hypothesis_logmeans": 2262,
+      "offline_exact_CTC_sequence_calculations": 12876,
+      "offline_original_formula_reconstructions": 87
+    },
+    "distinct_phone_sequences": 148,
+    "failed_attempt_reason": "A finite-logP assertion failed on mathematically unreachable long hypotheses in short HEY. The first attempt was retained; v2 explicitly preserves zero probability and undefined differences.",
+    "hypothesis_groups": 26,
+    "maximum_original_margin_difference": 4.884981308350689e-15,
+    "maximum_window_additivity_difference": 7.993605777301127e-15,
+    "original_audio_decodes": 0,
+    "rows": 72,
+    "saved_duration_arrays_decoded": 72,
+    "successful_pass_counts": {
+      "audio_decodes": 0,
+      "different_view_decisions": 0,
+      "new_encoder_calls": 0,
+      "new_fits": 0,
+      "new_formal_readout_calls": 0,
+      "new_source_calls": 0,
+      "offline_CTC_hypothesis_logmeans": 1872,
+      "offline_exact_CTC_sequence_calculations": 10656,
+      "offline_original_formula_reconstructions": 72
+    }
+  },
+  "public_privacy": "No per-row or voice identities, transcript, local path or individual margin.",
+  "schema": "kws-r40-failed-CAL-stored-diagnostic-compact-public-v1",
+  "source_duration": {
+    "FastPitch_VOSEN_onset_frame_counts": {
+      "2": 2,
+      "3": 1
+    },
+    "FastPitch_VOZEN_onset_frame_counts": {
+      "2": 3
+    },
+    "all_request_tensor_boundary_length_bindings_passed": true,
+    "duration_is_native_allocation_not_independent_acoustic_boundary": true,
+    "expected_HEY_input_prefix_denominator": 66,
+    "expected_HEY_input_prefixes_present": 66,
+    "rows": 72,
+    "sufficient_basis_for_source_duration_multiplier_or_floor": false,
+    "supports_zero_frame_or_missing_prefix_mechanism": false,
+    "zero_duration_tokens": 0
+  },
+  "status": "POST_EXECUTION_EXPLORATORY_DIAGNOSTIC_ONLY; FORMAL_CAL_REMAINS_REJECTED",
+  "study_id": "r40-g1-fixed-r35-phoneme-terminator-20261204"
+}
