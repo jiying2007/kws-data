@@ -1,0 +1,197 @@
+{
+  "actual_attempt_started_at_utc": "2026-12-04T07:33:26.798820+00:00",
+  "automatic_promotion": false,
+  "automatic_retry": false,
+  "checkpoint_policy": "After all six complete folds, always fit/save the full1053 development checkpoint even if qualification is false. Any technical failure stops with no later fit/retry.",
+  "cold_replay": "Fresh sourceenv process loads only checkpoint features/scales/duals, computes all1053 scores and requires max abs difference from first dual return <1e-8. Prediction/raw identities must match exactly; margin and recomputed bias audit differences must each be <the same1e-8 bound. Saved bias bytes are never changed. No label/feature-bank inputs or fitted scales are loaded.",
+  "design": {
+    "both_generator_families_held_with_each_person": true,
+    "canonical_voice_groups": 60,
+    "complete_held144_exactly_once": true,
+    "controls": 48,
+    "current_protected_canonical_groups_excluded": {
+      "BLIND": 12,
+      "G5": 12,
+      "future_CAL": 6
+    },
+    "folds": 6,
+    "held_rows_per_fold": 24,
+    "names": 96,
+    "new_held_canonical_VCTK_people": 6,
+    "opened_rounds": {
+      "R36": 72,
+      "R37": 72
+    },
+    "opened_rows": 144,
+    "original_canonical_voice_groups": 54,
+    "original_espeak_definitions": 3,
+    "original_opened_role_provenance": {
+      "PREVIOUSLY_OPENED_old_blind": 279,
+      "old_calibration": 139,
+      "opened_development": 491
+    },
+    "original_rows": 909,
+    "rows_per_new_person": 24,
+    "total_final_fit_rows": 1053,
+    "train_rows_per_fold": 1029,
+    "verified_distinct_human_count_claimed": false
+  },
+  "development_readout_fit_authorized": true,
+  "export_contract": "Self-contained compressed NPZ: exact float32 English/native1053supports; support IDs; original13x45 weights; per-head indices, bandwidth, alpha, bias, train column means, grand mean, target mean, linear support norms; frozen cuts and model/provenance/runtime metadata.",
+  "fixed_call_limits": {
+    "conceptual_fits": 7,
+    "head_solves": 91,
+    "held_people": 6,
+    "held_rows_each": 24,
+    "helper_invocations": 7,
+    "new_encoder_calls": 0,
+    "new_observer_calls": 0,
+    "new_source_calls": 0,
+    "opened_rows": 144,
+    "original_rows": 909,
+    "parent_seconds": 6000,
+    "total_rows": 1053,
+    "train_rows_each": 1029
+  },
+  "focused_tests_passed": 12,
+  "focused_tests_sha256": "c5620ca048d72c767fc3b03bead08b7d793f33d2e48e7bea01726a75885cd2b8",
+  "formal_g1_authority": false,
+  "formal_training_authority": false,
+  "hypothesis": "A nonlinear boundary may better separate full-word/partial controls in the global13 head and interactions in S/Z pair comparisons. Existing normalized aligned windows retain some acoustic interactions that a weighted linear score may not separate. This does not add absent phonetic information or guarantee repair of source/native-encoder ambiguities.",
+  "incumbent": {
+    "already_formal_G1_qualified": false,
+    "identity": "frozen R35 offline pronunciation scorer",
+    "weights_sha256": "8234b75c1ac3dbc7f4b70fbcb9690eacccb6b00790cd0564fa84ee267b78a146"
+  },
+  "independent_final_preregistration_review_sha256": "6cd4132108af31259c9955306a4d6958d09fb7289be87717b0e45d36f726e66b",
+  "limitations": [
+    "1053 rows/60 canonical voice groups; old54 include3 eSpeak definitions, not60 verified distinct people.",
+    "Six new VCTK people are held whole across both engines. Cross-corpus physical overlap remains unknown beyond known canonical mappings.",
+    "Old909 retain139 old calibration,279 PREVIOUSLY OPENED old blind and491 development rows. Current12 BLIND,12 G5 and6 future CAL identities stay excluded.",
+    "New144 contain all openedR36/R37 rows and controls. R36 native input is the complete separate72-row numerical cohort, never a selection from the failed9-row formal run.",
+    "R36/R37 terminal stops and R38/R39 failed qualifications remain intact. Paused R40 is neither registered nor executed by this experiment.",
+    "Both ARU panels are entirely report-only after fitting; unknown cross-corpus identity overlap forbids using them in fit, bandwidth, qualification or row selection.",
+    "High-dimensional distances may be dominated by voice/generator factors or concentration. Fixed ridge and cuts may worsen recall or false accepts. No fallback bandwidth/model or post-result retuning is authorized.",
+    "This is a larger offline pronunciation classifier with a new dual checkpoint ABI, not the43,876-parameter SSC305 product model or a formal G1 pass."
+  ],
+  "method": {
+    "bias": "original unpenalized train-centering solve and literal bias = target_mean - train_kernel_mean @ alpha",
+    "cold_bias_identity_max_absolute_error_strictly_below": 1e-08,
+    "cold_decisions": "prediction and raw identity exact; margin difference strictly below1e-8",
+    "cold_replay_max_absolute_error_strictly_below": 1e-08,
+    "comparison": "strict >",
+    "cutoffs": [
+      0.15,
+      0.0,
+      0.0,
+      0.0,
+      0.15,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "decision_mix": 0.75,
+    "english_kernel_weight": 0.5,
+    "feature_normalization_fit": false,
+    "kernel": "exp(-joint_squared_distance / (2 * head_training_median_squared_distance))",
+    "linear_weight_abi_preserved": false,
+    "model_type": "offline-dual-encoder-gaussian-pronunciation-readout-v1",
+    "native_kernel_weight": 0.5,
+    "negative_distance_absolute_tolerance": 1e-10,
+    "negative_distance_policy": "reject below -tolerance before clipping only roundoff-negative values to zero",
+    "nonpositive_or_nonfinite_scale": "terminal technical failure; no fallback or retry",
+    "representation": "unchanged raw R35 English/native 45-window float32 features",
+    "ridge": 0.025,
+    "row_selection": false,
+    "scale": "median of all upper-triangle off-diagonal distances including zero, on this head TRAIN subset only",
+    "threshold_search": false
+  },
+  "named_class_order": [
+    "MERO",
+    "MIRO",
+    "NERO",
+    "MEMO",
+    "VOSEN",
+    "BOSEN_S",
+    "VOZEN",
+    "BOSEN_Z"
+  ],
+  "plan_preparer_sha256": "02135252be3cc8cb7a7eeabbe332912d9bb9fbb8ff9b1540a231928f78f46823",
+  "preexecution_corrections": {
+    "actual_fits_before_corrections": 0,
+    "description": "Before execution, bias recomputation and decision-margin audits were aligned to the already declared strict1e-8 bound. Saved bias bytes and exact prediction/raw identities remain required; the strict25-score cold bound and all performance gates are unchanged.",
+    "superseded_preparation_preserved": true
+  },
+  "private_inputs_package": {
+    "bytes": 43701567,
+    "name": "KWS-R38-Development-Inputs-20261204.zip",
+    "payload_files": 15,
+    "persistence_readback_receipt_sha256": "52a64e2a8898f1abc2d16fe692bfbcf72ccb1ce8f186d1300477daf5bd9e9bbf",
+    "reused_without_new_bank_copies": true,
+    "sha256": "acfdea2159f06ec817f7eedc770105def086922ce12af9741aef3a3fe14a58f1"
+  },
+  "private_plan_persisted_and_independently_read_back_before_execution": true,
+  "private_plan_sha256": "40a356387b678e750fbc0fe867b62f60fd2e8dad0272e02010442809272ad717",
+  "private_preregistration_package": {
+    "all_payloads_independently_downloaded_and_hash_verified": true,
+    "bytes": 251695,
+    "name": "KWS-Gaussian-Readout-Preregistration-20261204.zip",
+    "payload_files": 26,
+    "persistence_readback_receipt_sha256": "b96287ac226d03f40baf572c54bbdf561b49a2a89b941038074af1705ac6fe63",
+    "sha256": "9205af970551804a5fc46d5424af8ff7b39bc47eae19269ced2d5e201e3986d9"
+  },
+  "private_preregistration_readback_at_utc": "2026-12-04T07:32:16.835024+00:00",
+  "product_qualification": false,
+  "public_summary_precedes_execution": false,
+  "publication_timing": "Public aggregate written after the actual result; exact private plan, code and final independent review were saved and independently downloaded before the sole fit. This is not prospective public Git registration.",
+  "qualification": {
+    "all_required": [
+      "all144 scored",
+      "zero wrong named",
+      "zero MERO and VOSEN false accepts",
+      "each target has132 non-targets",
+      "all8 own support>=10/12",
+      "each of2 engines each name>=4/6",
+      "all48 controls rejected",
+      "all8 supports nondecreasing versus frozen R35"
+    ],
+    "and_improvement": "any of8 own supports strictly increases OR total wrong-named strictly decreases",
+    "authority": "development only; never a formal G1 pass"
+  },
+  "qualification_reference": "frozen R35",
+  "report_only": {
+    "ARU12_rows": 12,
+    "ARU24_rows": 24,
+    "ARU_physical_cross_corpus_overlap": "UNKNOWN",
+    "ARU_used_in_bandwidth": false,
+    "ARU_used_in_fit": false,
+    "ARU_used_in_qualification": false,
+    "R38": true,
+    "R39": true,
+    "new_paired_ARU_source_excluded": true
+  },
+  "runner_sha256": "dbc4513344ca35c7c5b4ca1950dbf3ccf05ecdd34cdb644ca67134e100b6dade",
+  "runtime": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "executable_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "packages": {
+      "numpy": {
+        "record_sha256": "183b4c277c2d79745ae735660c7b06141bf222540d7af015b64e92afaa672e1d",
+        "version": "2.3.5"
+      },
+      "scipy": {
+        "record_sha256": "94900eedcc86c473afe4836110d54baef222f0c57218d725902c9aa6ab10ff73",
+        "version": "1.17.0"
+      }
+    },
+    "parent_hard_timeout_seconds": 6000,
+    "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "schema": "kws-gaussian-development-plan-public-summary-v1",
+  "single_factor": "Replace all13 original weighted linear kernels by the declared Gaussian kernel. Use raw original saved windows, with no R39 centering, no new features and no threshold change.",
+  "source_evidence_motivation": "Full144 audit identifies one Paddle S/Z readout disagreement and two FastPitch V/B ambiguities. FullARU24 reports14/16 own names,7/8 controls and1/22 false accepts for each target: intended Z errors favor S in CTC, and accepted M partial lacks final O in greedy CTC. These are complete opened diagnostic observations, not acoustic truth or training labels for this arm.",
+  "study_id": "fixed-gaussian-readout-20261204",
+  "training_delta": "Head selection, targets, training-only centering, ridge .025, solve(assume_a=pos), literal bias and score expression preserve original train(). Only head-local Gaussian construction and explicit dual state export are added."
+}
