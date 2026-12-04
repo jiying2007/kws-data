@@ -3467,8 +3467,8 @@
       "status": "included"
     }
   ],
-  "expected_retained_files": 2011,
-  "expected_tracked_files": 4865,
+  "expected_retained_files": 2013,
+  "expected_tracked_files": 4869,
   "integration_files": [
     ".github/research-v4/background-continuation-request.template.json",
     ".github/research-v4/native-c-librispeech-request.template.json",
@@ -6144,8 +6144,10 @@
     "research/final-ipa-sources/iteration4/source-preflight.json",
     "research/final-ipa-sources/iteration4/study.py",
     "research/final-ipa-sources/iteration40/README.zh-CN.md",
-    "research/final-ipa-sources/iteration40/registration.json",
-    "research/final-ipa-sources/iteration40/source-method.json",
+    "research/final-ipa-sources/iteration40/cal-result.json",
+    "research/final-ipa-sources/iteration40/independent-audit.json",
+    "research/final-ipa-sources/iteration40/project_cal_public.py",
+    "research/final-ipa-sources/iteration40/terminal-stop.json",
     "research/final-ipa-sources/iteration4b/README.md",
     "research/final-ipa-sources/iteration4b/blind-result.json",
     "research/final-ipa-sources/iteration4b/calibration-result.json",
@@ -6325,7 +6327,7 @@
     "tools/b27_replication_continuation.py",
     "tools/verify_branch_retention.py"
   ],
-  "new_retained_paths": 1288,
+  "new_retained_paths": 1290,
   "recorded_at_utc": "2026-11-25T16:49:12.667294+00:00",
   "repository": "jiying2007/kws-data",
   "retained_files": [
@@ -24225,6 +24227,20 @@
       "mode": "100644",
       "path": "research/workflow-history/20261116/english63-gigaspeech-vendor-canary.yml",
       "source_commit": "ff66c1e1f72b749e0ad363ee998fe7a7d1e30785"
+    },
+    {
+      "path": "research/final-ipa-sources/iteration40/registration.json",
+      "mode": "100644",
+      "bytes": 726,
+      "git_blob_sha1": "2c4cb00873e6f207b33c1236454e0a118041d7fb",
+      "source_commit": "8dc33a5b95972bb2af7eeeebf23f87cf090d29b8"
+    },
+    {
+      "path": "research/final-ipa-sources/iteration40/source-method.json",
+      "mode": "100644",
+      "bytes": 8714,
+      "git_blob_sha1": "3399f865765cceb798fc6ed4545f5b663866b8bb",
+      "source_commit": "8dc33a5b95972bb2af7eeeebf23f87cf090d29b8"
     }
   ],
   "schema": "kws-public-branch-retention-v1",
@@ -34752,6 +34768,24 @@
       "previous_manifest_sha256": "0475eb6fc8a2c128d149b8001c160cb55dd99b44ec7eb5b9adc0704f3cb6674d",
       "scope": "Union the exact merged PR388 preparation and both complete retention histories. Register seven actual local original B27 NO_PROMOTION terminal readback files and twelve independently reviewed inert B28 engineering/delivery files. No runtime activation, model, source, observer, optimizer, compilation, installation or promotion occurs; no future panel or catalog-origin metadata is added. Every original retained byte and baseline field remains unchanged.",
       "source_commit": "c92557192f246d3a4e54d204f3114acf3f692289"
+    },
+    {
+      "campaign": "r40-complete-cal-scientific-rejection-public-aggregate-20261204",
+      "source_commit": "8dc33a5b95972bb2af7eeeebf23f87cf090d29b8",
+      "source_tree": "f3e1e19e122f42db56fd58f42afb4ed26a61b42f",
+      "previous_manifest_sha256": "8d474541e8c89e64bda7c4089d93c7061d1a3d69538a9d17ba08fd25a5f9287d",
+      "paths": [
+        "research/final-ipa-sources/iteration40/README.zh-CN.md",
+        "research/final-ipa-sources/iteration40/cal-result.json",
+        "research/final-ipa-sources/iteration40/independent-audit.json",
+        "research/final-ipa-sources/iteration40/project_cal_public.py",
+        "research/final-ipa-sources/iteration40/terminal-stop.json"
+      ],
+      "newly_protected_original_paths": [
+        "research/final-ipa-sources/iteration40/registration.json",
+        "research/final-ipa-sources/iteration40/source-method.json"
+      ],
+      "scope": "Publish only explicit aggregate fields and hashes from complete saved R40 CAL evidence. The three wrong named acceptances fail the unchanged zero-error gate. No retry, resume, BLIND, training or new model/source/audio execution. Preserve exact original registration/source-method bytes and all pre-existing retained evidence."
     }
   ]
 }
