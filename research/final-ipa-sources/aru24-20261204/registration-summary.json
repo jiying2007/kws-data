@@ -1,0 +1,152 @@
+{
+  "boundaries": {
+    "candidate_promotion": false,
+    "formal_g1": false,
+    "formal_gate_authority": false,
+    "human_recording_files_imported": 0,
+    "int8_product_export": false,
+    "known_reserved_formal_vctk_groups_used": 0,
+    "ssc305_board_runs": 0,
+    "training_authority": false
+  },
+  "design": {
+    "automatic_retries": 0,
+    "conditions_per_preset": 12,
+    "control_conditions_per_preset": 4,
+    "control_total": 8,
+    "intended_program_reference": "Source intentions, not human labels, independently established acoustic truth, or ASR consensus.",
+    "maximum_source_calls_per_row": 1,
+    "named_conditions_per_preset": 8,
+    "named_programs_include_hey": true,
+    "named_total": 16,
+    "new_canary_calls": 0,
+    "partial_family_alternates_by_preset": true,
+    "row_selection_after_results": false,
+    "total_rows": 24
+  },
+  "first_source_supervisor_started_at": "2026-12-04T14:52:08.646286+08:00",
+  "fixed_candidate": {
+    "acceptance": "margin > cutoff",
+    "english_encoder_torch_threads": {
+      "inter_op": 1,
+      "intra_op": 1
+    },
+    "freeze_sha256": "4d726f47644ea36e86e4cd6f38b408121c923717e3713942eca7579ff888f008",
+    "native_encoder_torch_threads": {
+      "inter_op": 1,
+      "intra_op": 4
+    },
+    "native_original_tolerances": {
+      "maximum_absolute_error": 0.001,
+      "mean_absolute_error": 0.0001,
+      "minimum_argmax_agreement": 0.999
+    },
+    "other_named_cutoffs": 0.0,
+    "readout_model_sha256": "8234b75c1ac3dbc7f4b70fbcb9690eacccb6b00790cd0564fa84ee267b78a146",
+    "readout_refit": false,
+    "target_cutoffs": {
+      "MERO": 0.15,
+      "VOSEN": 0.15
+    },
+    "threshold_refit": false
+  },
+  "historical_deduplication": {
+    "aliases": [
+      "original native float32 bytes",
+      "canonical float64-resampled PCM16",
+      "alternate float32-resampled PCM16"
+    ],
+    "entries_before": 14007,
+    "prior_aru_distinct_native_or_pcm_aliases_covered": 30,
+    "prior_aru_native_returns_covered": 14,
+    "prior_history_sha256": "19495edec776d9f49e0f28857fb35a9d789368799d414bc39edec9e5bf151cef"
+  },
+  "planned_calls": {
+    "english_encoder": 24,
+    "fits": 0,
+    "native_encoder": 24,
+    "observer_total": 96,
+    "observers": 4,
+    "observers_each": 24,
+    "readout": 24,
+    "source": 24
+  },
+  "private_archive_commitments": {
+    "complete_144_row_source_scorer_diagnostic_dependency": {
+      "bytes": 140897,
+      "payloads": 8,
+      "readback_receipt_sha256": "3a14478756415e2e88283e97e8c4311180284af4170874c448b6c9a3255fea4d",
+      "sha256": "79bc54f88acbd41a9a0aaa71e237e5d903541a1ab93572ab94a4de54830c7d7b"
+    },
+    "complete_execution_and_independent_diagnostic": {
+      "bytes": 127914972,
+      "payloads": 1582,
+      "readback_receipt_sha256": "57711613a64dc22cef09724e4eb2f6a925499f8e8a77253d691335f5b8683371",
+      "saved_version_readback": true,
+      "sha256": "2a6eb8872b5b925d4de0748e48e8aae64de2b7c96b91a1b6beca47317fc8ab13"
+    },
+    "prior_aru_asset_and_execution_dependency": {
+      "bytes": 104961855,
+      "sha256": "80ba4198a00f166a1968471271257fa8810a6ab16ab47462ca8a9f58e851c44d"
+    },
+    "private_preregistration": {
+      "bytes": 629406,
+      "payloads": 35,
+      "readback_receipt_sha256": "3658b7274c9b13891ae7967351f357308499384b66b8196b7ef64a6dece62501",
+      "saved_version_readback": true,
+      "sha256": "a892c12e6124f05aae247acdb5129114d8f5e41a0edf428b99f44bb67feb0565"
+    },
+    "source_first_returns_and_history": {
+      "bytes": 4580740,
+      "payloads": 388,
+      "readback_receipt_sha256": "42cbe3df2011c85b85c0be913ac608bfbb170e1523c2c205124b97a14b1cd85d",
+      "saved_version_readback": true,
+      "sha256": "f0548362862e5dab7fab4f49a50b73e0183e56dc9c445063158dd72dfa81ef01"
+    }
+  },
+  "private_commitments": {
+    "anonymous_evaluation_plan_sha256": "75e02615571354fc1faf81b4d2536ecdefea9cd243b4949c20467e1368d81d95",
+    "complete_private_design_sha256": "7b65badcd1ceff476421260c9961fda0e3f11cba02d44e555b5e10a4ef59d255",
+    "evaluation_supervisor_sha256": "0b260fdd0590003ea21adaf65d2c89e734fd761548cfe58f0353aa386fe62567",
+    "independent_evaluation_preregistration_review_sha256": "0c688bac069df2fdf2da82eb25ebd911e365411344530b2a32d550248772d98c",
+    "independent_source_preregistration_review_sha256": "9b34af2c85d4ea187bd41678abb23053103f417fefff73071efeff3ab53dbf86",
+    "observer_launcher_sha256": "f675a7d56528849664f4ff940483d1b4da6ef981b7743849ccf2a4c9122de521",
+    "prior_aru_history_coverage_sha256": "eae0420da56f1de6e5a6108d15e105c4f5e2d5c9a1865402d40d334d33bedd06",
+    "program_correspondence_sha256": "1ce7cb4f50485056a12475827e570856c8b8b1b391b21fcedc797a89a7069879",
+    "scorer_launcher_sha256": "a6b6981b38b36adca7e924adac2f7573c71419904028cbc3db9f5e235bb45d6b",
+    "source_implementation_sha256": "933206c27069ddf607d9a7d12ba2b0d24e526f6033db731537d6007ce1f446c5",
+    "source_implementation_tests_sha256": "56a216217b3c8b2048a15a7af4cd9b06e67efaa458f9ad91ca6e6d8286d8db3e",
+    "source_metadata_preflight_sha256": "de9360ed0cc220c9d5e70f84ba220ac764fde935d424f8e24637ea9af6c247ef",
+    "source_plan_sha256": "76473e82824de93026f67de573b15178f4c3b4c131ffd5b1951c71ac78eab622",
+    "source_supervisor_sha256": "f4d326bb2eee2c5d52074ed41da038fad8a85e5a7f266f35b468492fedffa777"
+  },
+  "private_preregistration_saved_at": "2026-12-04T14:51:22.349157+08:00",
+  "public_summary_timing": "Written after execution; the exact private plan, code and reviews were saved and independently downloaded before the sole source attempt. This is not prospective public Git registration.",
+  "schema": "kws-aru24-public-registration-summary-v1",
+  "scope": "Two previously unused released presets in the known ARU source ledger, complete condition panel, fixed R35 source-domain engineering probe.",
+  "source": {
+    "architecture": "Piper VITS",
+    "config_sha256": "00529fabf0e79f29a9cb10fda5b60f9b7cf80671faac2b316e13af20e7816d5e",
+    "cross_corpus_physical_donor_nonoverlap": "UNKNOWN",
+    "distinct_engine_families": 1,
+    "fine_tuned_from": "Piper Lessac medium",
+    "model": "en/en_GB/aru/medium/en_GB-aru-medium.onnx",
+    "model_bytes": 76754097,
+    "model_card_sha256": "b9a880778b6cc58330e78f862ba3554836f4ac9194f613533dbfdf28fce0a7ff",
+    "native_embedding_shape": [
+      12,
+      512
+    ],
+    "native_sample_rate": 22050,
+    "new_independent_engine": false,
+    "original_onnx_sha256": "9e74d089a8563f8b2446426d01becb046cd3c3bfbafe1a20fd03a9a79bd82619",
+    "physical_holdout_qualification": false,
+    "repository": "rhasspy/piper-voices",
+    "revision": "217ddc79818708b078d0d14a8fae9608b9d77141",
+    "selected_distinct_native_embedding_rows": 2,
+    "selected_presets": 2,
+    "source_model_card_url": "https://huggingface.co/rhasspy/piper-voices/blob/217ddc79818708b078d0d14a8fae9608b9d77141/en/en_GB/aru/medium/MODEL_CARD"
+  },
+  "study_id": "aru24-source-expansion-20261204",
+  "time_zone": "Asia/Shanghai"
+}
