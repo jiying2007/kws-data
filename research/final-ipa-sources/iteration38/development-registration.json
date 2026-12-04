@@ -1,0 +1,133 @@
+{
+  "actual_attempt_started_at_utc": "2026-12-04T06:16:12.341606+00:00",
+  "aru12_regression": {
+    "already_opened_report_only": true,
+    "physical_donor_cross_corpus_overlap": "UNKNOWN",
+    "rows": 12,
+    "used_in_fit": false,
+    "used_in_qualification": false
+  },
+  "automatic_promotion": false,
+  "automatic_retry": false,
+  "checkpoint_policy": "Always perform the declared full1053 fit and retain its checkpoint after complete six-fold evaluation, even if development qualification is false. Any technical failure stops without further fitting or retries.",
+  "design": {
+    "both_engines_and_source_rounds_held_with_person": true,
+    "combined_canonical_voice_groups": 60,
+    "complete_held_row_cover": 144,
+    "full_fit_rows": 1053,
+    "held_person_folds": 6,
+    "held_rows_per_engine_per_person": 12,
+    "held_rows_per_person": 24,
+    "label_scope": "Opened synthetic program-intent development labels; neither human phonetic truth nor ASR consensus.",
+    "new_known_canonical_vctk_people": 6,
+    "newly_opened_development_rows": 144,
+    "opened_control_rows": 48,
+    "opened_named_rows": 96,
+    "opened_rows_in_every_training_fold": 120,
+    "opened_sources": {
+      "R36": 72,
+      "R37": 72
+    },
+    "original_canonical_voice_groups": 54,
+    "original_development_rows": 909,
+    "original_rows_in_every_training_fold": 909,
+    "original_synthetic_espeak_voice_definitions": 3,
+    "protected_BLIND_G5_and_future_CAL_identity_overlap": 0,
+    "row_selection": false,
+    "training_rows_per_fold": 1029
+  },
+  "development_weight_fit_authorized": true,
+  "fixed_call_limits": {
+    "conceptual_fits": 7,
+    "equivalent_full_data_export_calls": 2,
+    "final_checkpoints": 1,
+    "held_person_helper_calls": 6,
+    "helper_invocations": 8,
+    "new_encoder_calls": 0,
+    "new_observer_calls": 0,
+    "new_source_calls": 0,
+    "parent_seconds": 6000
+  },
+  "formal_g1_authority": false,
+  "formal_training_authority": false,
+  "incumbent": "Original frozen R35 development scorer",
+  "independent_preregistration_review_sha256": "482bdbb563e75474939a4c327947077469b33c942b96118694776073a19f98f3",
+  "limitations": [
+    "The 60 canonical voice groups include three eSpeak definitions and do not establish 60 independently verified humans.",
+    "Known canonical identities are grouped and reserved identities excluded; unknown cross-corpus physical identity overlap is not resolved.",
+    "The original 909 rows retain 139 historical calibration, 279 previously opened historical blind and 491 opened-development provenance; this is a development fit.",
+    "The experiment updates a dual-encoder scorer readout, not the 43,876-parameter SSC305 product model.",
+    "R36 and R37 formal failures remain unchanged, and no unopened BLIND audio is generated."
+  ],
+  "method": {
+    "comparison": "strict >",
+    "cutoffs": [
+      0.15,
+      0.0,
+      0.0,
+      0.0,
+      0.15,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "decision_mix": 0.75,
+    "english_kernel_weight": 0.5,
+    "native_kernel_weight": 0.5,
+    "normalization_fit": false,
+    "ridge": 0.025,
+    "row_selection": false,
+    "threshold_search": false
+  },
+  "named_class_order": [
+    "MERO",
+    "MIRO",
+    "NERO",
+    "MEMO",
+    "VOSEN",
+    "BOSEN_S",
+    "VOZEN",
+    "BOSEN_Z"
+  ],
+  "private_inputs_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 43701567,
+    "independently_read_back": true,
+    "payload_bytes": 45532717,
+    "payload_files": 15,
+    "readback_verified_at_utc": "2026-12-04T06:10:10.606011+00:00",
+    "sha256": "acfdea2159f06ec817f7eedc770105def086922ce12af9741aef3a3fe14a58f1"
+  },
+  "private_plan_persisted_and_independently_read_back_before_execution": true,
+  "private_plan_sha256": "57312f057355dce037de33f0e474f00447ccb67d340ede92abbfdcd50708ee43",
+  "private_preregistration_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 30594,
+    "independently_read_back": true,
+    "payload_bytes": 91803,
+    "payload_files": 8,
+    "readback_verified_at_utc": "2026-12-04T06:15:35.995100+00:00",
+    "sha256": "d0ed22bf7c02493c0410274b9f4174cd93003a3fb36b0472a40050fa6dcacec0"
+  },
+  "private_preregistration_readback_at_utc": "2026-12-04T06:15:35.995100+00:00",
+  "product_qualification": false,
+  "public_summary_precedes_execution": false,
+  "publication_timing": "Public summary written after execution of an independently preserved pre-execution private plan; this is not a prospective public Git registration.",
+  "qualification": {
+    "all_required": [
+      "all144 scored",
+      "zero wrong named",
+      "zero MERO and VOSEN false accepts",
+      "each target has132 non-targets",
+      "all8 own support>=10/12",
+      "each of2 engines each name>=4/6",
+      "all48 controls rejected",
+      "all8 supports nondecreasing versus frozen R35"
+    ],
+    "and_improvement": "any of8 own supports strictly increases OR total wrong-named strictly decreases",
+    "authority": "development only; never a formal G1 pass"
+  },
+  "runner_sha256": "41ea3cf7d7ab897358a1a3cdbf8ab8528c3fe00b33622bd153d91e8a97d5f68c",
+  "schema": "kws-r38-development-plan-public-summary-v1",
+  "study_id": "r38-fixed-weight-augmentation-20261204"
+}
