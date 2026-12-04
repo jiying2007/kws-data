@@ -1,0 +1,203 @@
+{
+  "automatic_promotion": false,
+  "code": {
+    "adapter.py": {
+      "bytes": 2180,
+      "sha256": "680955bdfe05f0aa0a956611ebbf1e20d8fe4551ad36f4aefb4b2240d3a74d3d"
+    },
+    "method.py": {
+      "bytes": 7619,
+      "sha256": "b266e35b75d45284bb0dd485c4dfa50fcb8825b3bea44a4dd9dcc4ccbec6e0ea"
+    },
+    "prepare_plan.py": {
+      "bytes": 8053,
+      "sha256": "aa641a533b61d6bca7e56d7f4cc27fa7b61d844b96b1139108fc719f5865e277"
+    },
+    "run.py": {
+      "bytes": 16160,
+      "sha256": "2ab8501210299ff199fcd3427d32e03acb7f08772f9142cdfec6d767dfe40ac4"
+    },
+    "test_method.py": {
+      "bytes": 6647,
+      "sha256": "31e6d2d6d8840b09d06744975912b532f69c6f92e04fd2085bde3d0838f6e7ba"
+    }
+  },
+  "ctc_path_metadata": {
+    "difference": "20 additional broad-template variant paths were diagnostic-only; the new view uses all115 exact fullword/proper-prefix paths",
+    "feature_unique_sequences": 115,
+    "maximum_required_frames": 7,
+    "previous_diagnostic_sequences_including_broad_templates": 135,
+    "primary_frame_range_scope": "All1053 training-pool records, not only the144 OOF evaluation records.",
+    "primary_max_frames": 78,
+    "primary_min_frames": 9,
+    "secondary_frame_ranges": {
+      "ARU_acoustic_zero": [
+        17,
+        71
+      ],
+      "ARU_duration_zero": [
+        16,
+        72
+      ],
+      "ARU_original": [
+        17,
+        71
+      ]
+    }
+  },
+  "data": {
+    "all_144_scored_once_out_of_fold": true,
+    "canonical_groups": 60,
+    "evaluation_scope": "This experiment reuses only the already-opened CAL development material from R36/R37. It does not evaluate the original R37 BLIND cohort or determine whether that original design meets engine isolation. Formal G1 requirements remain those of the approved plan.",
+    "final_train_rows": 1053,
+    "folds": 6,
+    "group_limit": "historical 54 canonical voice/source groups include 3 eSpeak definitions; six held groups are known VCTK people",
+    "held_per_fold": 24,
+    "historical": 909,
+    "label_limit": "synthetic program intention, not independently verified acoustic truth",
+    "opened": 144,
+    "row_selection_or_relabeling": false,
+    "train_per_fold": 1029,
+    "train_pool": 1053
+  },
+  "execution": {
+    "conceptual_fits": 7,
+    "final_checkpoint": "one portable model with 16 explicit CTC feature names, definitions, scaler, and three sets of linear weights",
+    "first_solve_returns_preserved": true,
+    "fold_checkpoints": "13 dual returns and fold scaler; primal export checked in memory",
+    "fresh_process": "recompute raw CTC features from all1053+72 exact saved logits; recheck144 dual OOF, final1053 portable, and each24 secondary",
+    "linear_solves": 91,
+    "maximum_seconds": 1800,
+    "new_neural_calls": 0,
+    "quality_failure": "complete fixed final full1053 checkpoint and all secondary reports; no promotion",
+    "retries": 0,
+    "technical_failure_stops_all_work": true
+  },
+  "feature_names": [
+    "full_vs_own_prefix_mixture:BOSEN_S",
+    "full_vs_own_prefix_mixture:BOSEN_Z",
+    "full_vs_own_prefix_mixture:MEMO",
+    "full_vs_own_prefix_mixture:MERO",
+    "full_vs_own_prefix_mixture:MIRO",
+    "full_vs_own_prefix_mixture:NERO",
+    "full_vs_own_prefix_mixture:VOSEN",
+    "full_vs_own_prefix_mixture:VOZEN",
+    "full_vs_fullword_mixture:BOSEN_S",
+    "full_vs_fullword_mixture:BOSEN_Z",
+    "full_vs_fullword_mixture:MEMO",
+    "full_vs_fullword_mixture:MERO",
+    "full_vs_fullword_mixture:MIRO",
+    "full_vs_fullword_mixture:NERO",
+    "full_vs_fullword_mixture:VOSEN",
+    "full_vs_fullword_mixture:VOZEN"
+  ],
+  "formal_G1": false,
+  "method": {
+    "automatic_retry": false,
+    "class_score": "logmeanexp exact CTC probabilities over deduplicated phone variants; uniform within-class variant prior",
+    "cold_absolute_limit": 1e-10,
+    "comparison": "strict >",
+    "cutoffs": [
+      0.15,
+      0.0,
+      0.0,
+      0.0,
+      0.15,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "decision_mix": 0.75,
+    "feature_clipping": false,
+    "frame_length_normalization": false,
+    "fullword_mixture": "logmeanexp over all eight complete classes, including the numerator class; uniform class prior",
+    "head_centering": "this head training class subset only",
+    "hyperparameter_or_threshold_search": false,
+    "infeasible_or_nonfinite_policy": "technical failure of the entire fixed run; no clipping, imputation, row exclusion, or retry",
+    "kernel": "(original English head kernel + original native head kernel + Z Z.T / 16) / 3",
+    "linear_solve_relative_residual_limit": 1e-08,
+    "new_neural_calls": 0,
+    "objective": "sum_i ||target_i - prediction_i||^2 + 0.025 * ||W||^2; original one-hot global and -1/+1 pair targets",
+    "prefix_mixture": "logmeanexp over all own proper-prefix classes including empty/H/HEY; uniform prefix-class prior",
+    "primal_dual_absolute_limit": 1e-07,
+    "raw_feature_order": "8 full-minus-own-proper-prefix-mixture, then 8 full-minus-fullword-mixture, both in sorted complete-word name order explicitly saved in PLAN",
+    "ridge": 0.025,
+    "row_l2_normalization": false,
+    "sample_reweighting": false,
+    "scale_floor": 1.4901161193847656e-08,
+    "standardization": "column mean and population standard deviation (ddof=0) from this fold full training subset only; shared by its 13 heads",
+    "unpenalized_bias": true
+  },
+  "plan_bytes": 89951,
+  "plan_sha256": "e8bb4c1f1410539d1248e7f97667adde379be3d24fce312f7b3a525ad0efdeb9",
+  "preexecution_independent_review_sha256": "d2434aa9763ce8ecfc572b5c33ab31dc16eb4a470e734e9c007091f622576a10",
+  "preregistration_archive": {
+    "bytes": 698975,
+    "filename": "KWS-CTC-Completeness-Preregistration-20261204.zip",
+    "payloads": 28,
+    "sha256": "f6f4c79903d59100d004d0bf3dd8e7e9366ef69bf5d8e5b09b6000c7d156a70e"
+  },
+  "product_qualified": false,
+  "qualification": {
+    "additional_development_progress_checks": {
+      "all_eight_own_supports": "each nondecreasing relative to frozen R35 on the same 144 rows",
+      "controls_rejected": "nondecreasing relative to frozen R35 (48/48)",
+      "strict_improvement": "at least one own support increases OR wrong_named_acceptances decreases",
+      "wrong_named_acceptances": "nonincreasing relative to frozen R35 (3); this development experiment does not require zero wrong-named acceptances; it does not determine the formal G1 interpretation"
+    },
+    "after_development_progress": "Development progress would require a separately registered formal CAL/BLIND study under the approved plan, including at least one complete BLIND engine not used in calibration. This opened-CAL reuse does not establish formal G1 qualification or reopen the original stopped studies.",
+    "formal_G1_qualification": false,
+    "numeric_checks_on_opened_development_only_not_formal_G1": {
+      "all_eight_names": "at least 10/12 each",
+      "per_engine": "at least 4/6 for every name on each of two engines",
+      "target_false_accepts": "MERO 0/132 and VOSEN 0/132"
+    },
+    "prior_experiments_unchanged": true
+  },
+  "root_preexecution_review_sha256": "6d8a073fb09a9283a7129ca5cb830afb3653cbd81ee7f1568ba07c8b11c0c202",
+  "saved_before_execution": true,
+  "schema": "kws-ctc-completeness-public-registration-v1",
+  "secondary_cohorts": [
+    {
+      "cohort": "ARU_original",
+      "controls": 8,
+      "named_rows": 16,
+      "rows": 24,
+      "target_non_target_denominators": {
+        "MERO": 22,
+        "VOSEN": 22
+      }
+    },
+    {
+      "cohort": "ARU_acoustic_zero",
+      "controls": 8,
+      "named_rows": 16,
+      "rows": 24,
+      "target_non_target_denominators": {
+        "MERO": 22,
+        "VOSEN": 22
+      }
+    },
+    {
+      "cohort": "ARU_duration_zero",
+      "controls": 8,
+      "named_rows": 16,
+      "rows": 24,
+      "target_non_target_denominators": {
+        "MERO": 22,
+        "VOSEN": 22
+      }
+    }
+  ],
+  "secondary_policy": "all three already-opened 24-row cohorts; report each as 16 names/8 controls and two target non-target denominators22; never pool72 as independent samples; no training/scaling/qualification use or further tuning",
+  "word_order": [
+    "BOSEN_S",
+    "BOSEN_Z",
+    "MEMO",
+    "MERO",
+    "MIRO",
+    "NERO",
+    "VOSEN",
+    "VOZEN"
+  ]
+}
