@@ -51,3 +51,26 @@ may share VITS ancestry, and the held engine rule is relative to this calibratio
 
 Even a passing synthetic G1 would not establish dual KWS training completion,
 real-user or far-field performance, INT8 parity, or SSC305 product acceptance.
+
+## Actual execution: stopped before readout
+
+`execution.json` records the single registered attempt. All 72 source WAVs and
+288 original observer returns were retained and independently read back. Empty
+returns remain in the full denominator: Qwen 0, Whisper 0, Parakeet 3 and phoneme 2.
+The English encoder completed 72 rows. The native encoder returned 9 rows and
+stopped on the ninth: maximum absolute logit difference `0.0010156631469726562`
+exceeded the frozen `0.001` limit. Its mean difference remained within the original
+bound and argmax agreement was 1.0; neither fact authorizes relaxing the limit.
+No readout or blind call was made, and calibration accuracy remains unevaluated.
+
+The complete stopped study is preserved in a private 367,297,141-byte package,
+SHA-256 `658865448fc60c98a5a0b27dd6eba0945afd43f54de299e00076ee1e6131e799`.
+All 3,666 payloads were independently downloaded and verified. The original
+failure and first-return counters remain unchanged.
+
+`numerical-repair.json` describes separate, predeclared engineering diagnostics.
+Keeping weights, original encoder functions, preprocessing and inputs unchanged,
+matching the original observer's four intra-op threads produced byte-identical
+logits for the failing example and then for every one of the original 72 inputs.
+These 73 additional encoder calls had no source generation, readout, labels or
+formal gate authority. They do not turn R36 into a passing study.
