@@ -1,0 +1,195 @@
+{
+  "actual_calls": {
+    "R35_readouts": 24,
+    "acoustic": 24,
+    "automatic_retries": 0,
+    "encoders": 48,
+    "new_fits": 0,
+    "observers": 96,
+    "vocoder": 24
+  },
+  "actual_evidence_archive": {
+    "all_payloads_read_back": true,
+    "archive_members": 1603,
+    "bytes": 127223437,
+    "filename": "KWS-Native-Terminator-Complete-Evidence-20261204.zip",
+    "original_files_unchanged": true,
+    "payload_files": 1602,
+    "sha256": "82dfb0ba3e63f4411dbdd5aa9c681e5046308e7f422c25e62a973ac9c38d231a",
+    "uncompressed_payload_bytes": 140411992
+  },
+  "artifacts": {
+    "EXECUTION_SUMMARY.json": {
+      "bytes": 3971,
+      "sha256": "f5f01756d41356d55df7a7cf2851d4d25d0cdb13a884d71c754cf7e0abb9ff5c"
+    },
+    "PAIRED_DEVELOPMENT_REPORT.json": {
+      "bytes": 80228,
+      "sha256": "e75febc2bf092596a2f7a5b6c5682799b7ad9c421bfefbb4cbd33737ab870b33"
+    },
+    "evaluation/COMPLETED.json": {
+      "bytes": 684,
+      "sha256": "6e75106547af7630932bf2075a90474fa3b3cf46111696235666f2603ed823b2"
+    },
+    "source/SOURCE_COMPLETED.json": {
+      "bytes": 1028,
+      "sha256": "e225a07026f18c21bc610eca81802820f267c8c4cb730bf0e9e896bc8f73bb7a"
+    },
+    "source/SOURCE_SUPERVISOR_COMPLETED.json": {
+      "bytes": 1007,
+      "sha256": "6632621e50c3a061b3e3e3e2b15bb41dde0d3c06eea81beeda2d4c296f8eab14"
+    }
+  },
+  "automatic_promotion": false,
+  "auxiliary_limit": "Native CTC shares the phoneme model used by R35. Its22/24 four-way correspondence is correlated evidence, not independent pronunciation truth. Two BOSEN_Z rows are correct in R35 but choose BOSEN_S under that CTC comparison.",
+  "baseline": {
+    "MERO_false_accepts": 0,
+    "MERO_non_targets": 24,
+    "R35_own_by_condition": {
+      "BOSEN_S": 6,
+      "BOSEN_Z": 6,
+      "VOSEN": 5,
+      "VOZEN": 3
+    },
+    "R35_own_total": 20,
+    "VOSEN_false_accepts": 0,
+    "VOSEN_non_targets": 18,
+    "native_SZ_positive": 19,
+    "native_VB_positive": 21,
+    "native_four_way_own_by_condition": {
+      "BOSEN_S": 6,
+      "BOSEN_Z": 3,
+      "VOSEN": 5,
+      "VOZEN": 2
+    },
+    "native_four_way_own_total": 16,
+    "native_is_independent_truth": false,
+    "rejected": 2,
+    "wrong_named": 2
+  },
+  "candidate": {
+    "MERO_false_accepts": 0,
+    "MERO_non_targets": 24,
+    "R35_own_by_condition": {
+      "BOSEN_S": 6,
+      "BOSEN_Z": 6,
+      "VOSEN": 3,
+      "VOZEN": 6
+    },
+    "R35_own_total": 21,
+    "VOSEN_false_accepts": 0,
+    "VOSEN_non_targets": 18,
+    "native_SZ_positive": 22,
+    "native_VB_positive": 24,
+    "native_four_way_own_by_condition": {
+      "BOSEN_S": 6,
+      "BOSEN_Z": 4,
+      "VOSEN": 6,
+      "VOZEN": 6
+    },
+    "native_four_way_own_total": 22,
+    "rejected": 1,
+    "wrong_named": 2
+  },
+  "criteria": {
+    "MERO_FA_zero_of24": true,
+    "R35_own_at_least21_of24": true,
+    "VOSEN_FA_zero_of18": true,
+    "each_V_class_at_least4_of6": false,
+    "every_class_R35_support_nondecreasing": false,
+    "whole24_and96_and48_and24_sealed": true,
+    "wrong_named_at_most_baseline2_of24": true
+  },
+  "explanation": "Total R35 own support increases from20 to21, but VOSEN drops from5/6 to3/6 and fails both the4/6 class floor and nondecreasing-class requirement. VOZEN improves from3/6 to6/6. The candidate is not promoted.",
+  "formal_G1": false,
+  "formal_G2": false,
+  "independent_acoustic_truth": false,
+  "independent_custody_review": {
+    "audit_status": "PASS_ARTIFACT_CUSTODY_AND_FIXED_FAIL_REPRODUCTION",
+    "max_scalar_CTC_difference": 7.105427357601002e-15,
+    "receipt": {
+      "bytes": 42512,
+      "sha256": "fccce79d8ce7dc7d4dc4264a56795be6b49703588d3589f923be229d0bc302bf"
+    },
+    "reviewed_dependency_files": 673,
+    "scientific_result": "FAIL_PREREGISTERED_PRIMARY_CRITERIA"
+  },
+  "independent_scalar_review": {
+    "CTC_max_abs_log_probability_error": 1.4210854715202004e-14,
+    "first_return_files_unchanged": 1556,
+    "independently_scored_CTC_sequences": 576,
+    "new_R35_readouts": 0,
+    "new_fits": 0,
+    "new_neural_calls": 0,
+    "receipt": {
+      "bytes": 1610,
+      "sha256": "c7b12a7ec89f73ce73ce8ae479d3acc9abb41aca40b948443121d91bc62b780c"
+    }
+  },
+  "product_qualified": false,
+  "quality_status": "FAIL_NO_ADVANCE",
+  "schema": "kws-native-terminator-public-result-v1",
+  "scope": "Full fixed V/B x S/Z only; correlated native CTC plus unchanged R35. All4 observer returns retained without consensus labeling. No M/open qualification or source expansion authority.",
+  "source_change_scope": "All24 original prefixes preserve tokens but change duration-log, formatted duration and pitch. The native suffix affects the whole acoustic prediction; it is not only trailing silence.",
+  "source_control": {
+    "acoustic_calls": 24,
+    "encoder_rows": 48,
+    "native_observer_exact_replay_rows": 24,
+    "observer_counts": {
+      "parakeet": {
+        "attempted": 24,
+        "completed": 24,
+        "empty": 0,
+        "nonempty": 24,
+        "returned": 24
+      },
+      "phoneme": {
+        "attempted": 24,
+        "completed": 24,
+        "empty": 0,
+        "nonempty": 24,
+        "returned": 24
+      },
+      "qwen": {
+        "attempted": 24,
+        "completed": 24,
+        "empty": 0,
+        "nonempty": 24,
+        "returned": 24
+      },
+      "whisper": {
+        "attempted": 24,
+        "completed": 24,
+        "empty": 0,
+        "nonempty": 24,
+        "returned": 24
+      }
+    },
+    "readout_rows": 24,
+    "source_pair_counts": {
+      "paired_pcm_byte_exact_rows": 0,
+      "paired_prefix_duration_frames_byte_exact_rows": 0,
+      "paired_prefix_duration_log_byte_exact_rows": 0,
+      "paired_prefix_pitch_byte_exact_rows": 0,
+      "paired_waveform_byte_exact_rows": 0,
+      "paired_waveform_length_exact_rows": 0
+    },
+    "source_rows": 24,
+    "vocoder_calls": 24
+  },
+  "source_plan": {
+    "bytes": 1244372,
+    "sha256": "8a0f3d9a6e40bde0a54eaf8cb4ced4fd47ea3c0878330d22d507451a4c24e5bf"
+  },
+  "technical_complete": true,
+  "timings_seconds": {
+    "evaluation": 164.41776604099869,
+    "source_supervisor": 17.72072664600273
+  },
+  "training_authority": false,
+  "transition_counts": {
+    "decisions_unchanged": 17,
+    "paired_own_gained": 4,
+    "paired_own_lost": 3
+  }
+}

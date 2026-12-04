@@ -1,0 +1,172 @@
+{
+  "automatic_promotion": false,
+  "auxiliary_policy": "Retain full V/B and S/Z native CTC diagnostics and every gain/loss; these are auxiliary and cannot rescue failed R35 primary.",
+  "budgets": {
+    "acoustic_forwards": 24,
+    "baseline_reruns": 0,
+    "encoder_forwards": 48,
+    "observer_forwards": 96,
+    "readouts": 24,
+    "source_utterances": 24,
+    "vocoder_forwards": 24
+  },
+  "code": {
+    "analyze.py": {
+      "bytes": 6918,
+      "sha256": "47de1befe905d9e9536b94d9f28d97e8b4503f67fb1d319b0bf057ad68a01641"
+    },
+    "preflight_native.py": {
+      "bytes": 3367,
+      "sha256": "b1660a32788a8d4289f2d70233a2ee53f0ba2de9d32cc6bbc86920660a5de410"
+    },
+    "prepare_execution.py": {
+      "bytes": 6123,
+      "sha256": "7133437418b9243ceed1a3cac0fe58a16e4e621f6c02d87e6c2e3400f81984ab"
+    },
+    "prepare_proposal.py": {
+      "bytes": 9463,
+      "sha256": "aa69c055b41534230f1a84f6b4887d94d38a7fe57a87f0f3e13d86a7c8cdbd83"
+    },
+    "run_evaluation.py": {
+      "bytes": 11165,
+      "sha256": "215e2da43bdc158b4723a445a834faafbb03ff96731997bd35c127fffecd9505"
+    },
+    "run_source.py": {
+      "bytes": 4053,
+      "sha256": "bb59a41c8b4bf1b13bdac06788c050642fe467dbc2fc00914fbf721314e0a6d1"
+    },
+    "source.py": {
+      "bytes": 23703,
+      "sha256": "9f457af81d8fe4738276ffe3ef9f687ad17a5b321abd071c9b41f09cff871f7f"
+    },
+    "test_controls.py": {
+      "bytes": 5925,
+      "sha256": "c50508f922326acacdd8f8e48a01cf521666b4f135d01dcc5fe8f20dce12b55d"
+    }
+  },
+  "criteria_scope": "New prospective sentence-terminator development criteria. The prior length2 failure is preserved without reevaluation. Native CTC and individual preserved/gained/lost rows are fully reported auxiliary evidence.",
+  "evaluation_plan": {
+    "bytes": 10381,
+    "sha256": "3596b87033c382b6b1635a2dbebbeff126f42b4920e7f6eb47170d048a7b0ac7"
+  },
+  "first_return_policy": {
+    "acoustic_forwards": 24,
+    "canaries": 0,
+    "failure_denominator": "Always24, including unstarted/missing/invalid.",
+    "other_history_collision": "Stop; retain first return; no retry.",
+    "own_baseline_collision": "Keep and report no-effect.",
+    "retries": 0,
+    "save_acoustic_before_vocoder": true,
+    "save_vocoder_before_validation": true,
+    "source_utterances": 24,
+    "vocoder_forwards": 24
+  },
+  "fixed_R35": {
+    "near_cuts": 0,
+    "new_fits": 0,
+    "strict_comparison": ">",
+    "target_cuts": {
+      "MERO": 0.15,
+      "VOSEN": 0.15
+    },
+    "weights_changed": false
+  },
+  "formal_G1": false,
+  "formal_G2": false,
+  "hypothesis": "The original native English frontend retains a space and a period at sentence end. Add the same native tokens to every unchanged explicit IPA request to test source correspondence; this is not a proven root cause.",
+  "independent_acoustic_truth": false,
+  "independent_preexecution_review": {
+    "bytes": 1941,
+    "sha256": "865d893bfa6da07bcfaf574103061ec76e2a3de06ea7d53e47bad01b23c5f2aa"
+  },
+  "intervention": {
+    "forbidden": [
+      "new pitch/duration multiplier",
+      "waveform crop/repair/stretch",
+      "best-of or replacements",
+      "new scorer fit or threshold change"
+    ],
+    "length_scale": 1.0,
+    "native_suffix_ids": [
+      129,
+      125
+    ],
+    "only_change": "Append native gruut sentence terminator (space then period) to every unchanged explicit IPA sequence.",
+    "permitted_variable_first_returns": [
+      "duration-log",
+      "formatted duration",
+      "pitch",
+      "alignment",
+      "mel",
+      "native waveform",
+      "canonical PCM"
+    ],
+    "suffix": " .",
+    "unchanged": [
+      "Every original phoneme and order",
+      "speaker ID and learned conditioning",
+      "paired seed",
+      "source/acoustic/vocoder weights and code",
+      "inference controls including native pitch path",
+      "canonical resampling/PCM conversion",
+      "complete four observers and fixed R35"
+    ]
+  },
+  "panel": {
+    "MERO_non_target_denominator": 24,
+    "VOSEN_non_target_denominator": 18,
+    "complete_two_by_two_per_parent": true,
+    "conditions": [
+      "VOSEN",
+      "VOZEN",
+      "BOSEN_S",
+      "BOSEN_Z"
+    ],
+    "controls": 0,
+    "new_audio_seeds": 0,
+    "per_condition": 6,
+    "physical_donor_cross_corpus_overlap": "UNKNOWN",
+    "previously_opened_parents": 6,
+    "rows": 24,
+    "scope": "Only source correspondence of the complete V/B x S/Z panel. Neither G1, G2, an all12-condition qualification, nor permission to expand a source cohort.",
+    "selection": "All six already opened FastPitch parents and all four V/B x S/Z cells; no failure-only selection."
+  },
+  "primary_requires_all": [
+    "Complete24 source plus96 observer plus48 encoder plus24 unchanged R35 first returns.",
+    "Each class has at least4/6, with no class lower than original baseline: VOSEN>=5, VOZEN>=4, BOSEN_S>=6, BOSEN_Z>=6.",
+    "Own support at least21/24 versus original20/24; wrong named accepts at most2/24 versus baseline2.",
+    "VOSEN false accepts0/18 and MERO false accepts0/24."
+  ],
+  "primary_support_floors": {
+    "BOSEN_S": 6,
+    "BOSEN_Z": 6,
+    "VOSEN": 5,
+    "VOZEN": 4
+  },
+  "product_qualified": false,
+  "prospective_archive": {
+    "bytes": 1277496,
+    "filename": "KWS-Native-Terminator-Preregistration-20261204.zip",
+    "payload_files": 36,
+    "saved_before_first_source_call": true,
+    "sha256": "d26907aeea189e1d750bf741db98091197ea48f635a70017200330a85cf2f13a"
+  },
+  "registration_index": {
+    "bytes": 3522,
+    "sha256": "772354ba983bb5c988df0cde7fc2fca6fddc0ebca3b064b3e9b79aae6dccaab1"
+  },
+  "schema": "kws-native-terminator-public-registration-v1",
+  "source_plan": {
+    "bytes": 1244372,
+    "sha256": "8a0f3d9a6e40bde0a54eaf8cb4ced4fd47ea3c0878330d22d507451a4c24e5bf"
+  },
+  "source_runtime": {
+    "actual_torch_inter_op": 9,
+    "comparison_limit": "Original prior host inter-op/environment was incompletely recorded. Preserve actual new settings and exact code/weights/seeds; do not claim complete historical host equivalence.",
+    "effective_package_lock_distributions": 93,
+    "historical_inter_op_and_inherited_environment_complete": false,
+    "torch_intra_op": 2
+  },
+  "timing": "This public projection is post-execution. The private complete plan/code/queue archive below was saved before the first source call.",
+  "training_authority": false
+}
