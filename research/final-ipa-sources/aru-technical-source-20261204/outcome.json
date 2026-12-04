@@ -1,0 +1,150 @@
+{
+  "all_four_nonempty_rows": 12,
+  "evidence_commitments": {
+    "anonymous_wav_manifest_sha256": "21ecada034eb779f07d1a11fba8e3e5bfffed48af23b02aa34a619f8f09c5559",
+    "final_independent_readback_sha256": "410834e435983afc0eb7fff40dd0c91fe6b1c497b00fbec2cca6f03379105155",
+    "frozen_r35_predictions_sha256": "9d1267ec5bad0c6e9f12f3ef8ddc7383cf7c1dd64391effc145ecb3ece711f55",
+    "observer_seal_sha256": {
+      "parakeet": "f59134a457de749b4694edfa128a9c85cb5e2452b7c89189beb652a90c64915c",
+      "phoneme": "3392c268d9c657b30407c62be810324867d1b3d9c8ef9ff9d89c423d08514c80",
+      "qwen": "9a52560b4bc1a99078c7a4a4a528f1efb5c7180d728c1ee016f774039f775274",
+      "whisper": "b2301cbb6d70f2ea5ac29924f6dfa0e22e48ea7c55d84c409e4525445f2334d8"
+    },
+    "private_registration_sha256": "1ba3463ecf7e931ad2dfb3e58f5f8c74e9cec3beb744238f49e7bff172041b58",
+    "source_independent_readback_sha256": "a573bfc019a718f0d60a09f3425dcfc0efc76f0d6049e04e171f7e1266cd17a9",
+    "source_result_sha256": "87cb0d3c1be3cbe31407f360884c4df6532b6bcac653d846f46742ed965811ea"
+  },
+  "four_observers": {
+    "parakeet": {
+      "attempted": 12,
+      "failed": 0,
+      "nonempty": 12,
+      "planned": 12,
+      "returned": 12
+    },
+    "phoneme": {
+      "attempted": 12,
+      "failed": 0,
+      "nonempty": 12,
+      "planned": 12,
+      "returned": 12
+    },
+    "qwen": {
+      "attempted": 12,
+      "failed": 0,
+      "nonempty": 12,
+      "planned": 12,
+      "returned": 12
+    },
+    "whisper": {
+      "attempted": 12,
+      "failed": 0,
+      "nonempty": 12,
+      "planned": 12,
+      "returned": 12
+    }
+  },
+  "frozen_r35": {
+    "adapter_sha256": "8e6454313ca914c401c7f5fecd10201ccea1bcefcb59eee99c816bc652d0b7b4",
+    "english_encoder_entries": 12,
+    "freeze_sha256": "4d726f47644ea36e86e4cd6f38b408121c923717e3713942eca7579ff888f008",
+    "multilingual_encoder_entries": 12,
+    "readout_sha256": "8234b75c1ac3dbc7f4b70fbcb9690eacccb6b00790cd0564fa84ee267b78a146",
+    "sealed_readout_decisions": 12,
+    "target_cutoffs": {
+      "MERO": 0.15,
+      "VOSEN": 0.15
+    },
+    "threshold_refit": false
+  },
+  "intended_program_comparison": {
+    "control_programs": 4,
+    "controls_withheld": 4,
+    "named_matches": 8,
+    "named_programs": 8,
+    "reference": "Prespecified source phoneme program, not independently established acoustic truth. These counts are not product FRR/FAR or a formal gate.",
+    "target_matches": {
+      "MERO": {
+        "denominator": 1,
+        "matches": 1
+      },
+      "VOSEN": {
+        "denominator": 1,
+        "matches": 1
+      }
+    },
+    "wrong_target_acceptances_against_intended_program": {
+      "MERO": {
+        "accepts": 0,
+        "denominator": 11
+      },
+      "VOSEN": {
+        "accepts": 0,
+        "denominator": 11
+      }
+    }
+  },
+  "multilingual_native_observer_replay": {
+    "bit_exact_rows": 0,
+    "frozen_tolerances": {
+      "maximum_absolute_error": 0.001,
+      "mean_absolute_error": 0.0001,
+      "minimum_argmax_agreement": 0.999
+    },
+    "max_absolute_error": 0.0005484819412231445,
+    "max_per_row_mean_absolute_error": 5.778606065382055e-05,
+    "minimum_frame_argmax_agreement": 1.0,
+    "rows": 12,
+    "within_frozen_tolerance_rows": 12
+  },
+  "schema": "kws-aru-actual-technical-source-result-v1",
+  "scope": "One ARU preset, one Piper engine, technical development. R35 frozen before the first source waveform. No formal G1 or R36 claim.",
+  "source_asset": {
+    "config_sha256": "00529fabf0e79f29a9cb10fda5b60f9b7cf80671faac2b316e13af20e7816d5e",
+    "cross_corpus_physical_donor_nonoverlap": "UNKNOWN",
+    "fine_tuned_from": "Piper Lessac medium",
+    "model": "rhasspy/piper-voices/en/en_GB/aru/medium",
+    "model_card_sha256": "b9a880778b6cc58330e78f862ba3554836f4ac9194f613533dbfdf28fce0a7ff",
+    "native_sample_rate": 22050,
+    "native_speaker_rows": 12,
+    "original_onnx_sha256": "9e74d089a8563f8b2446426d01becb046cd3c3bfbafe1a20fd03a9a79bd82619",
+    "revision": "217ddc79818708b078d0d14a8fae9608b9d77141",
+    "unique_finite_native_speaker_rows": 12
+  },
+  "source_execution": {
+    "automatic_retries": 0,
+    "canary_same_seed_float32_byte_identical": true,
+    "canonical_format": "mono PCM16",
+    "canonical_sample_rate": 16000,
+    "canonical_wavs_including_canary": 13,
+    "distinct_tts_engines": 1,
+    "duration_observed_graph_calls": 13,
+    "existing_reserved_preset_ids_selected": 0,
+    "failed": 0,
+    "original_graph_calls": 1,
+    "registered_panel_wavs": 12,
+    "returned": 14,
+    "returned_panel_wavs": 12,
+    "source_presets_used": 1,
+    "started": 14
+  },
+  "source_notices": {
+    "corpus_metadata": "https://datacat.liverpool.ac.uk/681/",
+    "model_card": "https://huggingface.co/rhasspy/piper-voices/blob/217ddc79818708b078d0d14a8fae9608b9d77141/en/en_GB/aru/medium/MODEL_CARD",
+    "notice_readback": "Piper card identifies CC BY 4.0; Liverpool lists CC BY 3.0 for the corpus archive and CC BY 4.0 for its README. Both original notices are retained; no human recording archive was downloaded."
+  },
+  "unchanged_boundaries": {
+    "formal_g1_passed": false,
+    "formal_github_custody_ingress": "UNBOUND",
+    "formal_training_artifact_bindings": "UNBOUND",
+    "formal_training_runs": 0,
+    "fresh_physical_speaker_qualification": false,
+    "human_recording_files_imported": 0,
+    "int8_product_export": false,
+    "new_product_checkpoints": 0,
+    "r36_formal_experiment": false,
+    "real_user_far_field_metrics_established": false,
+    "ssc305_board_runs": 0,
+    "two_engine_independent_screen": false
+  }
+}
