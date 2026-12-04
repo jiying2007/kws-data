@@ -65,3 +65,46 @@ and failures are retained; there are no automatic retries or threshold refits.
 
 This pre-registration grants no G1 result, optimizer training authority, INT8
 deployment result, SSC305 qualification or real-user performance claim.
+
+## Actual execution: terminal verifier stop
+
+`execution.json` records the registered attempt. All 72 new source WAVs and 288
+original observer returns completed and were independently read back. Empty
+returns remain in the full denominator: Qwen 0, Whisper 0, Parakeet 2 and phoneme 3.
+The original English encoder, native encoder and fixed R35 readout each completed
+72 rows. With the registered runtime settings, all 72 native logit arrays matched
+the original observer byte for byte: maximum and mean differences were zero.
+
+The formal verifier then stopped with `ModuleNotFoundError: No module named
+'scipy'` during source verification. Its selected outer interpreter was the
+phoneme observer environment, which did not contain SciPy. This happened before
+any formal cold replay or calibration adjudication. The canonical failure is
+retained, and R37 is terminally stopped. No blind audio was generated.
+
+The complete stopped study is preserved in a private 392,740,014-byte package,
+SHA-256 `ba34e8c2893e6c0bcbdfa06a9b985feee0881c7604c24faf9511ac82ad628841`.
+All 4,184 payload hashes were independently downloaded and verified, and all
+4,178 original study files remain unchanged.
+
+## Separate engineering calibration: fixed criteria failed
+
+`engineering-calibration.json` records a separately declared diagnosis using the
+existing source environment with SciPy as the outer verifier and the original
+frozen phoneme environment for the encoder child. The complete existing cohort
+received exactly one cold replay: 72 English encoder returns, 72 native encoder
+returns and 72 readout returns. All cold features and predictions matched the
+originals exactly. No new source or observer calls, weight changes or threshold
+fits were made.
+
+The unchanged criteria failed: 44 of 48 named rows had own-name support, two were
+accepted as another name, and two returned OTHER. All 24 controls returned OTHER.
+MERO and VOSEN each had 0 false accepts among 66 non-target rows, but the two wrong
+named acceptances exceed the required zero. No diagnostic threshold lock was
+created. These cohort counts are not a product false-alarm-rate measurement.
+
+The separate 47,713,867-byte engineering package has SHA-256
+`2bf2a519828fe1a33f750f557df0917615c1f8dbb33c26f6cb9f1e3c44cfa5b0`.
+All 904 payload hashes were independently verified. It also preserves the exact
+future exclusion union of 13,828 historical hashes and 179 new aliases, totaling
+14,007. The diagnosis leaves the original R37 STOP unchanged and grants no formal
+G1, optimizer training, deployment or SSC305 acceptance authority.

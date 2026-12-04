@@ -1,0 +1,115 @@
+{
+  "automatic_retry": false,
+  "blind_source_calls": 0,
+  "calibration_accuracy_evaluated": false,
+  "calibration_adjudication_performed": false,
+  "calibration_complete": false,
+  "calibration_passed": false,
+  "formal_g1_passed": false,
+  "formal_verifier_failure": {
+    "assessment_stop_sha256": "acdc956edcc120472628a9a34ff7f64bb5fbb9e846188b0096f589e75fecc788",
+    "error": "No module named 'scipy'",
+    "error_type": "ModuleNotFoundError",
+    "invocation_sha256": "ef367f21c4761ec6b506c60466bdc91af85f85d5a395f64ccbd8fe6c05c38391",
+    "missing_module": "scipy",
+    "parent_environment": "frozen phoneme observer environment",
+    "stage": "source verification in the outer verifier before cold replay or adjudication",
+    "stderr_sha256": "fa46313a5e94a7f59d417744e227df13e427d963f27f94a4dcb46f6b47aec562"
+  },
+  "limitations": [
+    "The registered formal attempt stopped before cold replay and calibration adjudication; its frozen readout outputs do not constitute a passing formal gate.",
+    "Empty original observer returns remain in all 72 planned rows.",
+    "The separate engineering diagnosis does not resume or promote this terminally stopped formal study.",
+    "No blind audio, threshold refit, optimizer training, deployment weight or hardware acceptance was produced by R37."
+  ],
+  "observer_independent_readback_sha256": "4d9a8f270902787d553c4b3436e532c67c9cf7209c51ee03457e9e06e5c6ea0a",
+  "observers": {
+    "parakeet": {
+      "attempted": 72,
+      "empty": 2,
+      "nonempty": 70,
+      "returned": 72
+    },
+    "phoneme": {
+      "attempted": 72,
+      "empty": 3,
+      "nonempty": 69,
+      "returned": 72
+    },
+    "qwen": {
+      "attempted": 72,
+      "empty": 0,
+      "nonempty": 72,
+      "returned": 72
+    },
+    "whisper": {
+      "attempted": 72,
+      "empty": 0,
+      "nonempty": 72,
+      "returned": 72
+    }
+  },
+  "original_observer_returns": 288,
+  "private_execution_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 392740014,
+    "independently_read_back": true,
+    "payload_bytes": 428149863,
+    "payload_files": 4184,
+    "sha256": "ba34e8c2893e6c0bcbdfa06a9b985feee0881c7604c24faf9511ac82ad628841"
+  },
+  "product_qualification": false,
+  "protocol_sha256": "4e3568277d0c027291f66a25e59bb83e12e102c004fcfb7e9baa9f2bfecb8830",
+  "r35": {
+    "cold_encoder_returns": 0,
+    "cold_readout_returns": 0,
+    "english_actual_threads": {
+      "interop": 1,
+      "intraop": 1
+    },
+    "english_encoder_attempted": 72,
+    "english_encoder_completed": 72,
+    "english_encoder_returned": 72,
+    "frozen_readout_attempted": 72,
+    "frozen_readout_completed": 72,
+    "frozen_readout_returns": 72,
+    "independent_readback_sha256": "2f5f5d45bf813f8870947df4d6f8e79ecacdc642c634442cac38df23581b1138",
+    "maximum_absolute_error": 0.0,
+    "maximum_mean_absolute_error": 0.0,
+    "minimum_argmax_agreement": 1.0,
+    "native_actual_threads": {
+      "interop": 1,
+      "intraop": 4
+    },
+    "native_byte_identical_rows": 72,
+    "native_encoder_attempted": 72,
+    "native_encoder_completed": 72,
+    "native_encoder_returned": 72
+  },
+  "registration_ref": "88b1de8490e687a6c94cb623566a5cd6d2e586a6:research/final-ipa-sources/iteration37/registration.json",
+  "registration_sha256": "0204b419a1483deaaa48664407aa5d28cc4b2cb324e4ef7f6547938322673765",
+  "schema": "kws-r37-actual-execution-summary-v1",
+  "source": {
+    "attempted": 72,
+    "canonical_wavs": 72,
+    "generator_families": {
+      "coqui-fastpitch-vctk-hifigan-v2": 36,
+      "paddlespeech-fastspeech2-vctk-pwgan": 36
+    },
+    "historical_exclusion_hashes": 13828,
+    "historical_or_within_role_collisions": 0,
+    "independent_readback_sha256": "e036659c38b66ea6d7e5ee845cc71333e7cc7e85538b84ff7000bd022c6ac636",
+    "new_source_exclusion_hashes": 179,
+    "physical_parents": 6,
+    "planned": 72,
+    "post_execution_exclusion_hashes": 14007,
+    "retry_attempts": 0,
+    "returned": 72,
+    "unique_pcm": 72
+  },
+  "status": "stopped_verifier_parent_missing_scipy_before_cold_and_adjudication",
+  "study_id": "r37-g1-fixed-r35-threadmatched-20261204",
+  "terminal_receipt_sha256": "3c10e970913b2e152403996457fcbde39b851dcd579546f29cb06545e772f8fe",
+  "training_authority": false,
+  "weights_or_cutoffs_changed": false
+}

@@ -1,0 +1,73 @@
+{
+  "automatic_retry": false,
+  "cold_replay": {
+    "all_features_byte_identical": true,
+    "all_predictions_identical": true,
+    "english_encoder_returns": 72,
+    "frozen_readout_returns": 72,
+    "native_encoder_returns": 72,
+    "native_logits_byte_identical_to_original_observer": 72
+  },
+  "diagnostic_threshold_lock_created": false,
+  "fixed_calibration": {
+    "control_named_false_acceptances": 0,
+    "control_rows": 24,
+    "controls_OTHER": 24,
+    "criteria_passed": false,
+    "evaluated_rows": 72,
+    "named_OTHER": 2,
+    "named_own_supported": 44,
+    "named_rows": 48,
+    "original_observer_returns": 288,
+    "planned_rows": 72,
+    "target_false_accepts": {
+      "MERO": {
+        "false_accepts": 0,
+        "non_target_rows": 66
+      },
+      "VOSEN": {
+        "false_accepts": 0,
+        "non_target_rows": 66
+      }
+    },
+    "wrong_named_acceptances": 2,
+    "wrong_named_acceptances_allowed": 0
+  },
+  "formal_g1_authority": false,
+  "independent_readback_sha256": "01008b3987b9d33fef22da89fdee740a91f4eb4b95a053a4ad8cf222c1787202",
+  "interpretation": "Exact cold replay establishes numerical reproducibility on these existing inputs. The unchanged calibration criteria still fail because two wrong named acceptances exceed the allowed zero; 0/66 false accepts for each target does not override that failure or demonstrate product FAR.",
+  "new_observer_calls": 0,
+  "new_source_calls": 0,
+  "original_R37_remains_terminally_stopped": true,
+  "original_study_files_verified_unchanged": 4178,
+  "original_study_id": "r37-g1-fixed-r35-threadmatched-20261204",
+  "original_terminal_package_sha256": "ba34e8c2893e6c0bcbdfa06a9b985feee0881c7604c24faf9511ac82ad628841",
+  "original_terminal_receipt_sha256": "3c10e970913b2e152403996457fcbde39b851dcd579546f29cb06545e772f8fe",
+  "plan_sha256": "6b6c1b478e924588ea7b5159036f09c628ef8be63d634a49ba06f751a6baa653",
+  "post_execution_history": {
+    "exact_set_union_verified": true,
+    "history_sha256": "19495edec776d9f49e0f28857fb35a9d789368799d414bc39edec9e5bf151cef",
+    "new_unique_aliases": 179,
+    "prior_hashes": 13828,
+    "union_hashes": 14007
+  },
+  "private_engineering_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 47713867,
+    "independently_read_back": true,
+    "payload_bytes": 52233672,
+    "payload_files": 904,
+    "sha256": "2bf2a519828fe1a33f750f557df0917615c1f8dbb33c26f6cb9f1e3c44cfa5b0"
+  },
+  "product_qualification": false,
+  "raw_diagnostic_calibration_sha256": "9ff35b7379e964abb63e46a02a2e6baf9596fbd1a23b1e38f2d20aa786185081",
+  "result_sha256": "4162831cd2eecf2120b9373bce4046c0229c39b18222ad3dc05444ba769f11b6",
+  "runner_sha256": "1ec6fe2c24647629846ba5893795c77ea77da8ed26290db57f879dc9b30f50d0",
+  "runtime_change": "Use the already preserved source environment with SciPy for the outer verifier and retain the original frozen phoneme environment for the encoder child.",
+  "schema": "kws-r37-separate-engineering-calibration-summary-v1",
+  "scope": "One separately declared cold replay and fixed-criteria diagnosis on the complete existing 72-row cohort; no new source or observer calls.",
+  "status": "complete_engineering_only",
+  "threshold_fit_performed": false,
+  "training_authority": false,
+  "weights_changed": false
+}
