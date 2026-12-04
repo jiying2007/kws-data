@@ -1,0 +1,183 @@
+{
+  "actual_attempt_started_at_utc": "2026-12-04T06:39:02.466330+00:00",
+  "aru12_regression": {
+    "already_opened_report_only": true,
+    "physical_donor_cross_corpus_overlap": "UNKNOWN",
+    "rows": 12,
+    "used_in_fit": false,
+    "used_in_qualification": false
+  },
+  "automatic_promotion": false,
+  "automatic_retry": false,
+  "checkpoint_policy": "Always perform the declared full1053 fit and retain its checkpoint after complete six-fold evaluation, even if development qualification is false. Any technical failure stops without further fitting or retries.",
+  "design": {
+    "both_engines_and_source_rounds_held_with_person": true,
+    "combined_canonical_voice_groups": 60,
+    "complete_held_row_cover": 144,
+    "full_fit_rows": 1053,
+    "held_person_folds": 6,
+    "held_rows_per_engine_per_person": 12,
+    "held_rows_per_person": 24,
+    "label_scope": "Opened synthetic program-intent development labels; neither human phonetic truth nor ASR consensus.",
+    "new_known_canonical_vctk_people": 6,
+    "newly_opened_development_rows": 144,
+    "opened_control_rows": 48,
+    "opened_named_rows": 96,
+    "opened_rows_in_every_training_fold": 120,
+    "opened_sources": {
+      "R36": 72,
+      "R37": 72
+    },
+    "original_canonical_voice_groups": 54,
+    "original_development_rows": 909,
+    "original_rows_in_every_training_fold": 909,
+    "original_synthetic_espeak_voice_definitions": 3,
+    "protected_known_canonical_identity_overlap": 0,
+    "row_selection": false,
+    "training_rows_per_fold": 1029
+  },
+  "development_weight_fit_authorized": true,
+  "export_identity": "For each encoder/layer, original-feature coefficient = raw_beta + centered_beta - q*sum_windows(centered_beta), q=(1/6 for first6 global windows,0 for remaining9). No residual renormalization or fitted scale. Folded-vs-transformed score max error <1e-10 and both primal-vs-dual max errors <1e-5.",
+  "fixed_call_limits": {
+    "conceptual_fits": 7,
+    "equivalent_full_data_export_calls": 2,
+    "final_checkpoints": 1,
+    "held_person_helper_calls": 6,
+    "helper_invocations": 8,
+    "new_encoder_calls": 0,
+    "new_observer_calls": 0,
+    "new_source_calls": 0,
+    "parent_seconds": 6000,
+    "single_representation_arms": 1
+  },
+  "focused_tests_passed": 11,
+  "focused_tests_sha256": "6898868aeaa3186afc89846c461d73de24a5c61a565410f280e189f6f3947cea",
+  "formal_g1_authority": false,
+  "formal_training_authority": false,
+  "incumbent": "Original frozen R35 development scorer",
+  "independent_preregistration_review_sha256": "ca01535c3deeaad6de7bd20e29663e51e077c170a641c022321b4919cbe1ce56",
+  "limitations": [
+    "1053 rows /60 canonical voice groups; original54 include3 eSpeak definitions, not54 verified distinct humans.",
+    "Six new held groups are canonical VCTK people, grouped across both generators; cross-corpus physical identity overlap remains unknown beyond known canonical mappings.",
+    "Original909 preserve139 old calibration,279 previously opened old blind,491 opened-development roles. Current unopened BLIND/G5/future CAL identities are excluded.",
+    "New144 are complete opened R36/R37 synthetic program-intent labels; R36 native features come from the separate complete72 numerical engineering cohort, not its failed9-row stage.",
+    "R36 and R37 formal stops remain terminal; R38 failed development qualification remains sealed. No source, observer, encoder, human recording, threshold fitting, row selection or fitted normalization occurs.",
+    "All R38 actual numerical runtime thread pins stay1. The sole changed experimental factor is the pair-head representation; no nonlinear RBF or waveform timing gate is introduced.",
+    "The branch projection removes any window-common direction, including useful phonetic content if present; fixed ridge and fixed margin cuts can therefore reduce recall. The global branch remains original and the complete frozen qualification checks apply.",
+    "This fits a dual-encoder scorer readout; it is not the43,876-parameter SSC305 product model."
+  ],
+  "method": {
+    "comparison": "strict >",
+    "cutoffs": [
+      0.15,
+      0.0,
+      0.0,
+      0.0,
+      0.15,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "decision_mix": 0.75,
+    "english_kernel_weight": 0.5,
+    "native_kernel_weight": 0.5,
+    "normalization_fit": false,
+    "representation": {
+      "export": "raw_beta + centered_beta - q * sum_windows(centered_beta); q=(1/6 times6,0 times9)",
+      "global13": "original windows",
+      "learned_scale": false,
+      "pair12": "per-layer windows minus mean of first6 global windows",
+      "residual_normalization": false,
+      "training_layout": "raw45 followed by centered45"
+    },
+    "ridge": 0.025,
+    "row_selection": false,
+    "threshold_search": false
+  },
+  "named_class_order": [
+    "MERO",
+    "MIRO",
+    "NERO",
+    "MEMO",
+    "VOSEN",
+    "BOSEN_S",
+    "VOZEN",
+    "BOSEN_Z"
+  ],
+  "plan_preparer_sha256": "3dc69d84cdedbc7d50d81638936416acdda57f93b5166435488f8dc090c979be",
+  "private_full144_source_diagnostic_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 140897,
+    "independently_read_back": true,
+    "payload_files": 8,
+    "readback_receipt_sha256": "3a14478756415e2e88283e97e8c4311180284af4170874c448b6c9a3255fea4d",
+    "sha256": "79bc54f88acbd41a9a0aaa71e237e5d903541a1ab93572ab94a4de54830c7d7b"
+  },
+  "private_inputs_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 43701567,
+    "independently_read_back": true,
+    "payload_bytes": 45532717,
+    "payload_files": 15,
+    "readback_receipt_sha256": "52a64e2a8898f1abc2d16fe692bfbcf72ccb1ce8f186d1300477daf5bd9e9bbf",
+    "readback_verified_at_utc": "2026-12-04T06:10:10.606011+00:00",
+    "sha256": "acfdea2159f06ec817f7eedc770105def086922ce12af9741aef3a3fe14a58f1"
+  },
+  "private_plan_persisted_and_independently_read_back_before_execution": true,
+  "private_plan_sha256": "088a1443cc0878279536b0bd4c845da7c36782505658c3c290a6f48542404bc4",
+  "private_preregistration_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 45677,
+    "independently_read_back": true,
+    "payload_bytes": 134716,
+    "payload_files": 12,
+    "readback_receipt_sha256": "bbcae90eba28ef169955e22e261e41a1676bdd6c1c468ffebe44b9aa3f705963",
+    "readback_verified_at_utc": "2026-12-04T06:38:16.002788+00:00",
+    "sha256": "0d170c36f1bef49ee3b3e8256b2217d5abd7e57c4c404c97b021c41bbc573370"
+  },
+  "private_preregistration_readback_at_utc": "2026-12-04T06:38:16.002788+00:00",
+  "private_r38_report_only_execution_package": {
+    "all_payload_hashes_verified": true,
+    "bytes": 31802587,
+    "independently_read_back": true,
+    "payload_bytes": 32836764,
+    "payload_files": 63,
+    "readback_receipt_sha256": "2bbe791399138218ddb719de602ae19ab010b2fe06e6fae77a241d247b96d84b",
+    "readback_verified_at_utc": "2026-12-04T06:20:23.780647+00:00",
+    "sha256": "1f26c3c75eff0d59e5968246531cb5658f2c3ea85e0aa9de02de0a53aae98fa3"
+  },
+  "product_qualification": false,
+  "public_summary_precedes_execution": false,
+  "publication_timing": "Public summary written after execution of an independently preserved pre-execution private plan; this is not a prospective public Git registration.",
+  "qualification": {
+    "all_required": [
+      "all144 scored",
+      "zero wrong named",
+      "zero MERO and VOSEN false accepts",
+      "each target has132 non-targets",
+      "all8 own support>=10/12",
+      "each of2 engines each name>=4/6",
+      "all48 controls rejected",
+      "all8 supports nondecreasing versus frozen R35"
+    ],
+    "and_improvement": "any of8 own supports strictly increases OR total wrong-named strictly decreases",
+    "authority": "development only; never a formal G1 pass"
+  },
+  "qualification_reference": "Original frozen R35 development scorer",
+  "r38_comparison": "Sealed R38 scores are report-only; exact global13 equality checks unchanged-kernel implementation identity and does not confer performance qualification.",
+  "r38_reference_inventory_sha256": "d1a143cfdce3d935a3ddd845ea99b10a48a7df92c37ad9f64b4d226e539e626c",
+  "representation_hypothesis": "The pair branch may overuse a within-utterance common component. Remove the mean of the six fixed global windows separately in each layer for all twelve pair heads; keep the global13 kernel original. This is a fixed invariance/regularization constraint, not new phonetic information or proven speaker removal.",
+  "runner_sha256": "e553fb5dde63c8d4081c37a7a133a9429a0a447a0e4c0fd426d3f7738bfec79c",
+  "runtime": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "same_as_r38": true,
+    "scipy": "1.17.0"
+  },
+  "schema": "kws-r39-development-window-contrast-plan-public-summary-v1",
+  "source_evidence_motivation": "The full144 preserved-phone audit distinguishes one Paddle VOSEN/S-Z readout disagreement from two FastPitch V-B source/native-encoder ambiguities. This single arm tests a hidden-readout mechanism; it does not presume the ambiguous sources are correct or repaired and changes no source-intent label.",
+  "study_id": "r39-fixed-window-contrast-20261204"
+}
