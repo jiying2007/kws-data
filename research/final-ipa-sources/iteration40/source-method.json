@@ -1,0 +1,279 @@
+{
+  "actual_observer_encoder_readout_calls_at_publication": 0,
+  "actual_source_calls_at_publication": 0,
+  "candidate_model_sha256": "99dc95eb05a36dcfabbaa005e33a6d5180cb391a38699ee724f5fe9c6e6d7c39",
+  "custody_receipt": {
+    "bytes": 5714,
+    "sha256": "7a5c83cab17e8c456440db0454e9552160ab66f3a4b491becdf8c546a33292bb"
+  },
+  "execution_budget": {
+    "automatic_retry": false,
+    "blind_evaluation_cold": {
+      "english": 216,
+      "native": 216,
+      "score": 216
+    },
+    "calibration_cold": {
+      "english": 72,
+      "native": 72,
+      "score": 72
+    },
+    "initial_r35": {
+      "english": 216,
+      "native": 216,
+      "score": 216
+    },
+    "intake_cold": {
+      "english": 216,
+      "native": 216,
+      "score": 216
+    },
+    "observer_per_provider": {
+      "parakeet": 216,
+      "phoneme": 216,
+      "qwen": 216,
+      "whisper": 216
+    },
+    "observer_total": 864,
+    "r35_total": 2160,
+    "r35_total_per_component": 720,
+    "source_by_role": {
+      "scorer_blind": 144,
+      "scorer_calibration": 72
+    },
+    "source_calls_during_cold": 0,
+    "source_forward_total": 360,
+    "source_forwards_by_engine": {
+      "FastPitch": {
+        "acoustic": 36,
+        "vocoder": 36
+      },
+      "Paddle": {
+        "acoustic": 108,
+        "vocoder": 108
+      },
+      "Piper": {
+        "onnx": 72
+      }
+    },
+    "source_forwards_by_role": {
+      "scorer_blind": 216,
+      "scorer_calibration": 144
+    },
+    "source_total": 216,
+    "source_utterances_by_engine": {
+      "FastPitch": 36,
+      "Paddle": 108,
+      "Piper": 72
+    }
+  },
+  "execution_controller": {
+    "code_sha256": "8a2451f4065f460e814543ca0602aa4409ca09382b7b1c949160c618f52c87c9",
+    "plan_sha256": "624bdb9ddf68d7bbb9858685e76299dec0913cc5e285c665cd91e71541ea9f4c",
+    "scope": "Only the complete CAL72 first execution and its already registered cold replay. No BLIND command or retry.",
+    "template_sha256": "3f0e89316195fbcb25c9bf088c43bab7b0011f7f6304e0788e0fdf18f2db4330"
+  },
+  "first_return_policy": {
+    "BLIND_requires_published_actual_passing_CAL": true,
+    "any_failure_or_collision_stops_role": true,
+    "automatic_retry": false,
+    "persist_before_validation": true,
+    "row_or_voice_or_seed_replacement": false,
+    "threshold_relaxation": false,
+    "whole_denominators_required": true
+  },
+  "fixed_readout_budget": 720,
+  "formal_G1_passed": false,
+  "formal_G2_passed": false,
+  "formal_runtime_preflight": {
+    "bytes": 1341,
+    "sha256": "cddc4892c87c86e84bb8d808444a838d3fdb59425f7db64281bb1cf1a96dcac1"
+  },
+  "gates": {
+    "UNKNOWN_as_negative_allowed": false,
+    "acceptance_comparison": "strictly_greater_than",
+    "blind": {
+      "own_support_per_name_denominator": 12,
+      "own_support_per_name_min": 10,
+      "own_support_per_name_per_engine_denominator": 6,
+      "own_support_per_name_per_engine_min": 4,
+      "target_false_acceptances_max": 0,
+      "target_non_target_denominator": 132
+    },
+    "calibration": {
+      "fit_thresholds": false,
+      "own_support_per_engine_min": 1,
+      "wrong_named_acceptances_max": 0
+    },
+    "fixed_near_cutoff": 0,
+    "fixed_target_cutoffs": {
+      "MERO": 0.15,
+      "VOSEN": 0.15
+    },
+    "observer_consensus_is_truth": false
+  },
+  "hypothesis": {
+    "all_other_requests_unchanged": true,
+    "append_native_tokens": [
+      129,
+      125
+    ],
+    "append_symbols": [
+      " ",
+      "."
+    ],
+    "current_CAL_changed_requests": 6,
+    "current_CAL_unchanged_requests": 66,
+    "decision_input_fields": [
+      "engine",
+      "native_input_ids"
+    ],
+    "duration_shortcut_excluded": false,
+    "engine": "coqui-fastpitch-vctk-hifigan-v2",
+    "matching_controls_receive_identical_rule": true,
+    "old_new_mixed_24_counts_are_validation": false,
+    "post_hoc_from_exposed_development_evidence": true,
+    "prior_uniform_24_status": "FAIL_NO_ADVANCE",
+    "trigger_native_suffix": [
+      27,
+      48,
+      15
+    ],
+    "trigger_symbols": [
+      "z",
+      "ə",
+      "n"
+    ],
+    "waveform_pitch_and_timing_may_change_from_native_acoustic_prediction": true
+  },
+  "independent_final_review": {
+    "bytes": 19201,
+    "sha256": "2403059a8a427b7d3c8d5f29b043f72f86f5e92f7472047a0906ef9375f1e9f5"
+  },
+  "limits": [
+    "The new policy is a post-hoc hypothesis requiring the complete fresh prospective gates.",
+    "The suffix can alter whole-utterance timing and pitch. A duration shortcut is not excluded.",
+    "Native CTC shares a speech model with the fixed scorer and is not independent phonetic truth.",
+    "No trained deployment model, fresh G5 acceptance or actual SSC305 replay is claimed."
+  ],
+  "metadata_checks": {
+    "OPEN_blind_utterances": 24,
+    "OPEN_calibration_utterances": 12,
+    "actual_first_PCM_novelty_yet_measured": false,
+    "historical_ID_hash_count": 1236,
+    "historical_metadata_files": 572,
+    "historical_seed_hash_count": 1327,
+    "new_ID_seed_history_or_cross_role_intersections": 0,
+    "shared_engine_OPEN_ID_or_token_sequence_overlap": 0,
+    "shared_engine_OPEN_condition_comparisons": 2,
+    "shared_engine_OPEN_row_pair_comparisons": 36,
+    "waveform_history_hash_count": 14299
+  },
+  "metadata_invocation_correction": {
+    "corrected_direct_finalizer_calls": 1,
+    "corrected_direct_formal_prepare_calls": 1,
+    "initial_bad_hash_rejected_before_finalizer_or_prepare": true,
+    "original_failed_attempt_preserved": true,
+    "source_or_model_retry_count": 0
+  },
+  "neural_encoder_forward_budget": 1440,
+  "observer_launcher": {
+    "bytes": 25343,
+    "sha256": "5f4bb217598880443a637ba3b4f42c00731bceea5f0d24ae85d4ac3442cf9be2"
+  },
+  "open_isolation_receipt": {
+    "bytes": 2547,
+    "sha256": "1e90162c75e7183157d2c87d3b3a5140fa44ec070e00867e07d10f7216c9d26e"
+  },
+  "product_qualified": false,
+  "prospective_archive": {
+    "all_payloads_read_back": true,
+    "bytes": 16984410,
+    "filename": "KWS-R40-Complete-Preregistration-20261204.zip",
+    "payload_files": 177,
+    "saved_before_first_source_call": true,
+    "sha256": "2c83aa9c5c480333e6e75a922631844f3e35923f24a3c744fa053795a4ef2d65"
+  },
+  "protocol_sha256": "a1de1bd8bf6625074caf767518e6c8c49cdd920ce0c227746c21568de8b1fcd9",
+  "registration_sha256": "5200b7be7d312b727571f58fb376a3376d5ac1c40718e27c01c23e1dbe6af44f",
+  "request_bridge": {
+    "bytes": 1203,
+    "sha256": "c7fc039f45f1f2df0a524264d54c9a7980943658f69c7c6d79a5edb9746ea0dc"
+  },
+  "reviewed_public_code_commit": "3ad3f40dcf7557f01f376f025ad1327c81b90c44",
+  "role_geometry": {
+    "BLIND_complete_previously_unexecuted_roster_retained": true,
+    "CAL_all_parents_historically_unseen_claim": false,
+    "G5_identity_and_script_parses_in_new_custody": 0,
+    "at_least_one_blind_engine_absent_from_this_CAL": true,
+    "blind": {
+      "conditions_per_parent": 12,
+      "engines": 2,
+      "physical_parents_per_engine": 6,
+      "utterances": 144
+    },
+    "calibration": {
+      "conditions_per_parent": 12,
+      "engines": 2,
+      "physical_parents_per_engine": 3,
+      "utterances": 72
+    },
+    "new_study_envelope_IDs_and_seeds": true
+  },
+  "root_CAL_review": {
+    "bytes": 2695,
+    "sha256": "2fdbb153e6e89ef8f22f2a1bb04beb63b574938836cae2e7eb53538301cf4558"
+  },
+  "root_visible_draft_review": {
+    "bytes": 1567,
+    "sha256": "217aecce436aa771522c76adcbc8ea21fa4976968f656cd90002032892ffcc54"
+  },
+  "schema": "kws-r40-source-method-v1",
+  "source_implementation": {
+    "bytes": 41356,
+    "sha256": "fa5f31a39c18654a15224ed33c9058190a62ffc67d549f2e0265c184e57b44be"
+  },
+  "source_import_preflight": {
+    "bytes": 4004,
+    "sha256": "8161692dfac2c003ac5a0ce6aa386e19fe1a70a50f4a40871646fac80efe86f5"
+  },
+  "source_plan": {
+    "bytes": 77786,
+    "sha256": "37f69ae26e9e43429e41a02e38e1de69fdca90abec2fc27e5b670182dcafdc94"
+  },
+  "source_policy": {
+    "bytes": 2786,
+    "sha256": "54df7e5c4b5c2503f91ab31e8854db45e143804a093f66314d671e19a3cb9568"
+  },
+  "source_supervisor": {
+    "bytes": 9942,
+    "sha256": "fe5181fb2d05b6b3576eec9de5cac5db5accb11af099e27d97ae06a71d8c0109"
+  },
+  "status": "PROSPECTIVE_REGISTRATION_BEFORE_FIRST_SOURCE_CALL",
+  "study_id": "r40-g1-fixed-r35-phoneme-terminator-20261204",
+  "timeouts_seconds": {
+    "cancellation_grace": {
+      "cold_stage_parent": 5,
+      "entry_intake": 13,
+      "intake_verifier": 9,
+      "stage_child": 1
+    },
+    "cold_intake": 10800,
+    "encoder_stage": 1800,
+    "observer_phases": {
+      "forward": 180,
+      "initialize": 600,
+      "materialize": 120,
+      "preflight": 300,
+      "prepare": 120,
+      "seal": 120
+    },
+    "runtime_import": 45,
+    "source": {
+      "initialization": 600,
+      "role": 1800,
+      "row": 180
+    }
+  },
+  "training_authority": false
+}
