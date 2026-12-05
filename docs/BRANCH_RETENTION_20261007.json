@@ -3468,7 +3468,7 @@
     }
   ],
   "expected_retained_files": 2017,
-  "expected_tracked_files": 4871,
+  "expected_tracked_files": 4881,
   "integration_files": [
     ".github/research-v4/background-continuation-request.template.json",
     ".github/research-v4/native-c-librispeech-request.template.json",
@@ -6192,6 +6192,16 @@
     "research/final-ipa-sources/native-terminator-20261204/graph-diagnostic.json",
     "research/final-ipa-sources/native-terminator-20261204/source-registration.json",
     "research/final-ipa-sources/native-terminator-20261204/source-result.json",
+    "research/final-ipa-sources/ordered-posterior-20261205/README.zh-CN.md",
+    "research/final-ipa-sources/ordered-posterior-20261205/audit_saved_numeric.py",
+    "research/final-ipa-sources/ordered-posterior-20261205/development-result.json",
+    "research/final-ipa-sources/ordered-posterior-20261205/evidence-archive.json",
+    "research/final-ipa-sources/ordered-posterior-20261205/preregistration-commitment.json",
+    "research/final-ipa-sources/ordered-posterior-20261205/project_ordered_results.py",
+    "research/final-ipa-sources/ordered-posterior-20261205/saved-numeric-audit.json",
+    "research/final-ipa-sources/ordered-posterior-20261205/source-request-audit.json",
+    "research/final-ipa-sources/ordered-posterior-20261205/source-request-limits.zh-CN.md",
+    "research/final-ipa-sources/ordered-posterior-20261205/test_project_ordered_results.py",
     "research/final-ipa-sources/r33-current-version-20261204/README.md",
     "research/final-ipa-sources/r33-current-version-20261204/execution-result.json",
     "research/final-ipa-sources/r33-current-version-20261204/registration-summary.json",
@@ -34830,6 +34840,26 @@
         "research/final-ipa-sources/iteration40/terminal-stop.json"
       ],
       "scope": "Publish compact whole-CAL stored-data exploratory diagnostics and explicit limitations. Preserve the formal failed result and all original registrations. No new source, model, formal score, fit, audio decode, protected BLIND/G5 access, or qualification. Preserve the first diagnostic technical failure and separately count offline operations."
+    },
+    {
+      "campaign": "ordered-posterior-fixed-budget-development-20261205",
+      "source_commit": "888f818a6e6a74620d836db5821cf06d9f509a42",
+      "source_tree": "e428949a447165c0a8fcbf5e98240f42257d666e",
+      "previous_manifest_sha256": "f3b56fac6f64659d5b41c6cb1ab3f0195f9c3d1e3c4eb6d4178c0427f6f8a687",
+      "paths": [
+        "research/final-ipa-sources/ordered-posterior-20261205/README.zh-CN.md",
+        "research/final-ipa-sources/ordered-posterior-20261205/audit_saved_numeric.py",
+        "research/final-ipa-sources/ordered-posterior-20261205/development-result.json",
+        "research/final-ipa-sources/ordered-posterior-20261205/evidence-archive.json",
+        "research/final-ipa-sources/ordered-posterior-20261205/preregistration-commitment.json",
+        "research/final-ipa-sources/ordered-posterior-20261205/project_ordered_results.py",
+        "research/final-ipa-sources/ordered-posterior-20261205/saved-numeric-audit.json",
+        "research/final-ipa-sources/ordered-posterior-20261205/source-request-audit.json",
+        "research/final-ipa-sources/ordered-posterior-20261205/source-request-limits.zh-CN.md",
+        "research/final-ipa-sources/ordered-posterior-20261205/test_project_ordered_results.py"
+      ],
+      "newly_protected_original_paths": [],
+      "scope": "Publish aggregate evidence for a pre-registered nine-head ordered-posterior development experiment that failed all primary criteria, plus original-request control audit and private portable-archive identity. Preserve every prior retained/baseline/integration row and the terminal R40 rejection. No raw private rows, speech, logits, model weights, or storage identifiers. No formal G1, product training admission, automatic promotion, or deployment qualification. The later optimization audit is a separate study and cannot overwrite this first terminal."
     }
   ]
 }
