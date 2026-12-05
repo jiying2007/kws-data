@@ -1,0 +1,4477 @@
+{
+  "automatic_promotion": false,
+  "cold_replay": {
+    "invocation_history": {
+      "additional_invocation_note_present": true,
+      "initial_command_exit_code": 1,
+      "initial_command_fits": 0,
+      "initial_command_model_predictions": 0,
+      "initial_failure_stage": "PID guard, before reading input arrays or models",
+      "note_sha256": "62d82c4e9c28931e9515217f060f380d10cd420cca4778197580ed18feb82512",
+      "original_error_preserved": true,
+      "original_stderr_sha256": "141a3e48c172f0e1ae6eb355bcf9606cc18e16e19382e1eb098216248c5188ed",
+      "plan_source_models_and_metrics_changed": false,
+      "subsequent_action": "Unchanged preregistered cold code ran in an explicitly spawned child process."
+    },
+    "meaning": "Numerical reproducibility, not scientific or deployment qualification.",
+    "models": [
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 1,
+        "rows": 24
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 2,
+        "rows": 24
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 3,
+        "rows": 24
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 4,
+        "rows": 24
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 5,
+        "rows": 24
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 6,
+        "rows": 24
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 7,
+        "rows": 72
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 8,
+        "rows": 72
+      },
+      {
+        "decisions_equal": true,
+        "max_normalized_score_error": 0.0,
+        "max_sequence_score_error": 0.0,
+        "model_number": 9,
+        "rows": 72
+      }
+    ],
+    "new_fits": 0,
+    "passed": true
+  },
+  "evidence": {
+    "code": [
+      {
+        "bytes": 19986,
+        "filename": "ordered_posterior.py",
+        "sha256": "1ccaaa4ccb9fecef2f1c7d17555e87bae5e1cab5f580ba056efe4fa73643ef2a"
+      },
+      {
+        "bytes": 23761,
+        "filename": "run_development.py",
+        "sha256": "a4586b12a35cb2bb743e890890cd18de2f564f1428fc15ce54c8150412d1281b"
+      }
+    ],
+    "input_vocabulary_sha256": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0",
+    "original_inputs": {
+      "ctc_archive_sha256": "e2ac643f0933805b7b4951e9209e075bb3c2a41c86c9a388792ae7bb971abd0b",
+      "ctc_verified_payloads": 1740,
+      "r40_full_manifest_sha256": "373c84877abde789bd833c4f1c95d00a601a2182f5b2aac07b8f9934aac70d32",
+      "r40_restored_members": 5389
+    },
+    "plan_sha256": "4e96490e0d6555ac374d637d26ba591f2f497d21cc7eb816d6fdc2687451cd47",
+    "preregistration_archive": {
+      "archive_bytes": 184484,
+      "archive_sha256": "ef1b262c86cf7491009bef1fa4e55f3deec3b4da16c65ae82429072c40c24dfe",
+      "payload_files": 9,
+      "plan_sha256": "4e96490e0d6555ac374d637d26ba591f2f497d21cc7eb816d6fdc2687451cd47",
+      "saved_before_first_fit": true,
+      "status": "ROOT_COMMITMENT_ATTACHED"
+    },
+    "saved_results": {
+      "cold_replay_sha256": "9bc3eb4fbf6396843ec3a357168f894487a9ffb66aa680d0f33d26a8afb3047f",
+      "completed_sha256": "6ebec75a05898d6db2645dc3cf7caeeb52f13563e25190c115797ac54dcd3383",
+      "split_return_sha256": [
+        {
+          "model_number": 1,
+          "sha256": "d364fb315084b47cb6fa646e484ff685643eca9ab946d3ec045ab778005d6a03"
+        },
+        {
+          "model_number": 2,
+          "sha256": "f20741aca59d505b4fbff1d2b2178297dabb109de080d476ac420538eab0d225"
+        },
+        {
+          "model_number": 3,
+          "sha256": "e5278046a3003473fc5ab7a0b16f5a77fe6a72d04fcf2f114e177d329d933c4d"
+        },
+        {
+          "model_number": 4,
+          "sha256": "94db5fa9eadd355f54cf762c9ba22e47c7b767dc00960d69e476889ac1867112"
+        },
+        {
+          "model_number": 5,
+          "sha256": "6666d0f5263fd8d55dae22440c93bdcce975564d7dc73cd35a6b81a4244fd80c"
+        },
+        {
+          "model_number": 6,
+          "sha256": "f16ef416ae46706f90ff1ce036378f9188549e8f17134e506576c2ccd1901e40"
+        },
+        {
+          "model_number": 7,
+          "sha256": "bef90463353f46902c526df7d8040f73b7836772604c9dfa3a43add4d2fd99a3"
+        },
+        {
+          "model_number": 8,
+          "sha256": "9de35ed53c03670944aa3c4595e5819dd383bdfdb43ca12f05c368385ede9456"
+        },
+        {
+          "model_number": 9,
+          "sha256": "0ef7c3a9530e4d35fb5cd5f9f841c228ff38d56d887a19bf2912bc1f1c6419fc"
+        }
+      ]
+    },
+    "snapshot_sha256": "d372b35b18a4068a74e5562657de7dc4bf10e00da000a955b7b1ff091911115e"
+  },
+  "execution": {
+    "actual_trained_heads": 9,
+    "additional_fits_for_public_projection": 0,
+    "automatic_retry": false,
+    "count_scope": "Registered nine-fit execution and first successful cold replay only; later independent readbacks are accounted separately.",
+    "initial_head_prediction_rows": 360,
+    "model_predictions_for_public_projection": 0,
+    "new_ASR_calls": 0,
+    "new_TTS_calls": 0,
+    "new_neural_encoder_calls": 0,
+    "optimizer_converged_heads": 0,
+    "optimizer_not_converged_heads": 9,
+    "registered_cold_head_prediction_rows": 360
+  },
+  "fixed_secondary_reports": {
+    "held_FastPitch": {
+      "candidate": {
+        "accepted_confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "BOSEN_Z": {
+            "BOSEN_S": 3,
+            "BOSEN_Z": 3,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MEMO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 5,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 1,
+            "MEMO": 3,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 1,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MIRO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 1,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 2,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "NERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 3,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_PLAIN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_M": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_V": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 1,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 2,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "VOSEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 3,
+            "VOZEN": 0
+          },
+          "VOZEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 2,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 2,
+            "VOSEN": 0,
+            "VOZEN": 2
+          }
+        },
+        "by_engine": {
+          "FastPitch": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 6,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 3,
+                "BOSEN_Z": 3,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 5,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 1,
+                "MEMO": 3,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 1,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 1,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 2,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 3,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 1,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 2,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 3,
+                "VOZEN": 0
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 2,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 2,
+                "VOSEN": 0,
+                "VOZEN": 2
+              }
+            },
+            "controls": 24,
+            "controls_rejected": 23,
+            "named_rejected": 13,
+            "named_rows": 48,
+            "own_denominators": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 6,
+              "MEMO": 6,
+              "MERO": 6,
+              "MIRO": 6,
+              "NERO": 6,
+              "VOSEN": 6,
+              "VOZEN": 6
+            },
+            "own_supported": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 3,
+              "MEMO": 5,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 3,
+              "VOSEN": 3,
+              "VOZEN": 2
+            },
+            "own_total": 22,
+            "raw_13_class_correct": 45,
+            "raw_definition": "class_argmax",
+            "raw_named_top1_correct": 23,
+            "rows": 72,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 66,
+              "VOSEN": 66
+            },
+            "wrong_named_acceptances": 14
+          }
+        },
+        "controls": 24,
+        "controls_rejected": 23,
+        "named_rejected": 13,
+        "named_rows": 48,
+        "own_denominators": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 6,
+          "VOZEN": 6
+        },
+        "own_supported": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 3,
+          "MEMO": 5,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 3,
+          "VOSEN": 3,
+          "VOZEN": 2
+        },
+        "own_total": 22,
+        "raw_13_class_correct": 45,
+        "raw_definition": "class_argmax",
+        "raw_named_top1_correct": 23,
+        "rows": 72,
+        "target_false_accepts": {
+          "MERO": 0,
+          "VOSEN": 0
+        },
+        "target_non_target_denominators": {
+          "MERO": 66,
+          "VOSEN": 66
+        },
+        "wrong_named_acceptances": 14
+      },
+      "fixed_R35": {
+        "accepted_confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "BOSEN_Z": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 6,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MEMO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 6,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 6,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MIRO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 6,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "NERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 6,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_PLAIN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_M": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_V": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "VOSEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 5,
+            "VOZEN": 0
+          },
+          "VOZEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 2,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 3
+          }
+        },
+        "by_engine": {
+          "FastPitch": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 6,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 6,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 6,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 6,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 6,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 6,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 5,
+                "VOZEN": 0
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 2,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 3
+              }
+            },
+            "controls": 24,
+            "controls_rejected": 24,
+            "named_rejected": 2,
+            "named_rows": 48,
+            "own_denominators": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 6,
+              "MEMO": 6,
+              "MERO": 6,
+              "MIRO": 6,
+              "NERO": 6,
+              "VOSEN": 6,
+              "VOZEN": 6
+            },
+            "own_supported": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 6,
+              "MEMO": 6,
+              "MERO": 6,
+              "MIRO": 6,
+              "NERO": 6,
+              "VOSEN": 5,
+              "VOZEN": 3
+            },
+            "own_total": 44,
+            "raw_definition": "r35_family_readout",
+            "raw_family_readout_label_matches": 45,
+            "raw_family_readout_named_matches": 45,
+            "rows": 72,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 66,
+              "VOSEN": 66
+            },
+            "wrong_named_acceptances": 2
+          }
+        },
+        "controls": 24,
+        "controls_rejected": 24,
+        "named_rejected": 2,
+        "named_rows": 48,
+        "own_denominators": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 6,
+          "VOZEN": 6
+        },
+        "own_supported": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 5,
+          "VOZEN": 3
+        },
+        "own_total": 44,
+        "raw_definition": "r35_family_readout",
+        "raw_family_readout_label_matches": 45,
+        "raw_family_readout_named_matches": 45,
+        "rows": 72,
+        "target_false_accepts": {
+          "MERO": 0,
+          "VOSEN": 0
+        },
+        "target_non_target_denominators": {
+          "MERO": 66,
+          "VOSEN": 66
+        },
+        "wrong_named_acceptances": 2
+      },
+      "scope": "opened_development_report_only"
+    },
+    "held_Paddle": {
+      "candidate": {
+        "accepted_confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "BOSEN_Z": {
+            "BOSEN_S": 2,
+            "BOSEN_Z": 3,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MEMO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 5,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 1,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 5,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MIRO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 3,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "NERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 5,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_PLAIN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_M": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_V": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "VOSEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 5,
+            "VOZEN": 0
+          },
+          "VOZEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 5
+          }
+        },
+        "by_engine": {
+          "Paddle": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 6,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 2,
+                "BOSEN_Z": 3,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 5,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 1,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 5,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 3,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 5,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 5,
+                "VOZEN": 0
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 5
+              }
+            },
+            "controls": 24,
+            "controls_rejected": 24,
+            "named_rejected": 13,
+            "named_rows": 48,
+            "own_denominators": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 6,
+              "MEMO": 6,
+              "MERO": 6,
+              "MIRO": 6,
+              "NERO": 6,
+              "VOSEN": 6,
+              "VOZEN": 6
+            },
+            "own_supported": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 3,
+              "MEMO": 5,
+              "MERO": 1,
+              "MIRO": 3,
+              "NERO": 5,
+              "VOSEN": 5,
+              "VOZEN": 5
+            },
+            "own_total": 33,
+            "raw_13_class_correct": 64,
+            "raw_definition": "class_argmax",
+            "raw_named_top1_correct": 41,
+            "rows": 72,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 66,
+              "VOSEN": 66
+            },
+            "wrong_named_acceptances": 2
+          }
+        },
+        "controls": 24,
+        "controls_rejected": 24,
+        "named_rejected": 13,
+        "named_rows": 48,
+        "own_denominators": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 6,
+          "VOZEN": 6
+        },
+        "own_supported": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 3,
+          "MEMO": 5,
+          "MERO": 1,
+          "MIRO": 3,
+          "NERO": 5,
+          "VOSEN": 5,
+          "VOZEN": 5
+        },
+        "own_total": 33,
+        "raw_13_class_correct": 64,
+        "raw_definition": "class_argmax",
+        "raw_named_top1_correct": 41,
+        "rows": 72,
+        "target_false_accepts": {
+          "MERO": 0,
+          "VOSEN": 0
+        },
+        "target_non_target_denominators": {
+          "MERO": 66,
+          "VOSEN": 66
+        },
+        "wrong_named_acceptances": 2
+      },
+      "fixed_R35": {
+        "accepted_confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "BOSEN_Z": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 6,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MEMO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 6,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 6,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MIRO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 6,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "NERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 6,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_PLAIN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_M": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_V": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "VOSEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 5,
+            "VOZEN": 1
+          },
+          "VOZEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 6
+          }
+        },
+        "by_engine": {
+          "Paddle": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 6,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 6,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 6,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 6,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 6,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 6,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 6,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 5,
+                "VOZEN": 1
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 6
+              }
+            },
+            "controls": 24,
+            "controls_rejected": 24,
+            "named_rejected": 0,
+            "named_rows": 48,
+            "own_denominators": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 6,
+              "MEMO": 6,
+              "MERO": 6,
+              "MIRO": 6,
+              "NERO": 6,
+              "VOSEN": 6,
+              "VOZEN": 6
+            },
+            "own_supported": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 6,
+              "MEMO": 6,
+              "MERO": 6,
+              "MIRO": 6,
+              "NERO": 6,
+              "VOSEN": 5,
+              "VOZEN": 6
+            },
+            "own_total": 47,
+            "raw_definition": "r35_family_readout",
+            "raw_family_readout_label_matches": 47,
+            "raw_family_readout_named_matches": 47,
+            "rows": 72,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 66,
+              "VOSEN": 66
+            },
+            "wrong_named_acceptances": 1
+          }
+        },
+        "controls": 24,
+        "controls_rejected": 24,
+        "named_rejected": 0,
+        "named_rows": 48,
+        "own_denominators": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 6,
+          "VOZEN": 6
+        },
+        "own_supported": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 5,
+          "VOZEN": 6
+        },
+        "own_total": 47,
+        "raw_definition": "r35_family_readout",
+        "raw_family_readout_label_matches": 47,
+        "raw_family_readout_named_matches": 47,
+        "rows": 72,
+        "target_false_accepts": {
+          "MERO": 0,
+          "VOSEN": 0
+        },
+        "target_non_target_denominators": {
+          "MERO": 66,
+          "VOSEN": 66
+        },
+        "wrong_named_acceptances": 1
+      },
+      "scope": "opened_development_report_only"
+    },
+    "opened_R40_72": {
+      "candidate": {
+        "accepted_confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "BOSEN_Z": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 6,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MEMO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 5,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 2,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 4,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MIRO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 5,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "NERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 6,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 3
+          },
+          "OPEN_PLAIN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_M": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_V": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "VOSEN": {
+            "BOSEN_S": 1,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 2,
+            "VOSEN": 3,
+            "VOZEN": 0
+          },
+          "VOZEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 6
+          }
+        },
+        "by_engine": {
+          "FastPitch": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 3,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 3,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 2,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 2,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 2,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 3,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 2
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 2,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 1,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 1,
+                "VOZEN": 0
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 3
+              }
+            },
+            "controls": 12,
+            "controls_rejected": 10,
+            "named_rejected": 4,
+            "named_rows": 24,
+            "own_denominators": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 3,
+              "MERO": 3,
+              "MIRO": 3,
+              "NERO": 3,
+              "VOSEN": 3,
+              "VOZEN": 3
+            },
+            "own_supported": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 2,
+              "MERO": 2,
+              "MIRO": 2,
+              "NERO": 3,
+              "VOSEN": 1,
+              "VOZEN": 3
+            },
+            "own_total": 19,
+            "raw_13_class_correct": 27,
+            "raw_definition": "class_argmax",
+            "raw_named_top1_correct": 21,
+            "rows": 36,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 33,
+              "VOSEN": 33
+            },
+            "wrong_named_acceptances": 3
+          },
+          "Paddle": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 3,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 3,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 3,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 3,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 3,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 2,
+                "VOSEN": 0,
+                "VOZEN": 1
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 2,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 2,
+                "VOZEN": 0
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 3
+              }
+            },
+            "controls": 12,
+            "controls_rejected": 11,
+            "named_rejected": 4,
+            "named_rows": 24,
+            "own_denominators": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 3,
+              "MERO": 3,
+              "MIRO": 3,
+              "NERO": 3,
+              "VOSEN": 3,
+              "VOZEN": 3
+            },
+            "own_supported": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 3,
+              "MERO": 0,
+              "MIRO": 3,
+              "NERO": 3,
+              "VOSEN": 2,
+              "VOZEN": 3
+            },
+            "own_total": 20,
+            "raw_13_class_correct": 30,
+            "raw_definition": "class_argmax",
+            "raw_named_top1_correct": 24,
+            "rows": 36,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 33,
+              "VOSEN": 33
+            },
+            "wrong_named_acceptances": 1
+          }
+        },
+        "controls": 24,
+        "controls_rejected": 21,
+        "named_rejected": 8,
+        "named_rows": 48,
+        "own_denominators": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 6,
+          "VOZEN": 6
+        },
+        "own_supported": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 5,
+          "MERO": 2,
+          "MIRO": 5,
+          "NERO": 6,
+          "VOSEN": 3,
+          "VOZEN": 6
+        },
+        "own_total": 39,
+        "raw_13_class_correct": 57,
+        "raw_definition": "class_argmax",
+        "raw_named_top1_correct": 45,
+        "rows": 72,
+        "target_false_accepts": {
+          "MERO": 0,
+          "VOSEN": 0
+        },
+        "target_non_target_denominators": {
+          "MERO": 66,
+          "VOSEN": 66
+        },
+        "wrong_named_acceptances": 4
+      },
+      "fixed_R35": {
+        "accepted_confusion": {
+          "BOSEN_S": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "BOSEN_Z": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 6,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MEMO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 6,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 6,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "MIRO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 6,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "NERO": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 6,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "OPEN_HEY": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 4,
+            "VOSEN": 0,
+            "VOZEN": 2
+          },
+          "OPEN_PLAIN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 6,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_M": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "PARTIAL_V": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 3,
+            "VOSEN": 0,
+            "VOZEN": 0
+          },
+          "VOSEN": {
+            "BOSEN_S": 1,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 1,
+            "VOSEN": 4,
+            "VOZEN": 0
+          },
+          "VOZEN": {
+            "BOSEN_S": 0,
+            "BOSEN_Z": 0,
+            "MEMO": 0,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 0,
+            "OTHER": 0,
+            "VOSEN": 0,
+            "VOZEN": 6
+          }
+        },
+        "by_engine": {
+          "FastPitch": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 3,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 3,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 3,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 3,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 3,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 3,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 2
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 2,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 1,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 2,
+                "VOZEN": 0
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 3
+              }
+            },
+            "controls": 12,
+            "controls_rejected": 10,
+            "named_rejected": 0,
+            "named_rows": 24,
+            "own_denominators": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 3,
+              "MERO": 3,
+              "MIRO": 3,
+              "NERO": 3,
+              "VOSEN": 3,
+              "VOZEN": 3
+            },
+            "own_supported": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 3,
+              "MERO": 3,
+              "MIRO": 3,
+              "NERO": 3,
+              "VOSEN": 2,
+              "VOZEN": 3
+            },
+            "own_total": 23,
+            "raw_definition": "r35_family_readout",
+            "raw_family_readout_label_matches": 23,
+            "raw_family_readout_named_matches": 23,
+            "rows": 36,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 33,
+              "VOSEN": 33
+            },
+            "wrong_named_acceptances": 3
+          },
+          "Paddle": {
+            "accepted_confusion": {
+              "BOSEN_S": {
+                "BOSEN_S": 3,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "BOSEN_Z": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 3,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MEMO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 3,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 3,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "MIRO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 3,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "NERO": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 3,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_HEY": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "OPEN_PLAIN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 3,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_M": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "PARTIAL_V": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 2,
+                "VOSEN": 0,
+                "VOZEN": 0
+              },
+              "VOSEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 1,
+                "VOSEN": 2,
+                "VOZEN": 0
+              },
+              "VOZEN": {
+                "BOSEN_S": 0,
+                "BOSEN_Z": 0,
+                "MEMO": 0,
+                "MERO": 0,
+                "MIRO": 0,
+                "NERO": 0,
+                "OTHER": 0,
+                "VOSEN": 0,
+                "VOZEN": 3
+              }
+            },
+            "controls": 12,
+            "controls_rejected": 12,
+            "named_rejected": 1,
+            "named_rows": 24,
+            "own_denominators": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 3,
+              "MERO": 3,
+              "MIRO": 3,
+              "NERO": 3,
+              "VOSEN": 3,
+              "VOZEN": 3
+            },
+            "own_supported": {
+              "BOSEN_S": 3,
+              "BOSEN_Z": 3,
+              "MEMO": 3,
+              "MERO": 3,
+              "MIRO": 3,
+              "NERO": 3,
+              "VOSEN": 2,
+              "VOZEN": 3
+            },
+            "own_total": 23,
+            "raw_definition": "r35_family_readout",
+            "raw_family_readout_label_matches": 24,
+            "raw_family_readout_named_matches": 24,
+            "rows": 36,
+            "target_false_accepts": {
+              "MERO": 0,
+              "VOSEN": 0
+            },
+            "target_non_target_denominators": {
+              "MERO": 33,
+              "VOSEN": 33
+            },
+            "wrong_named_acceptances": 0
+          }
+        },
+        "controls": 24,
+        "controls_rejected": 22,
+        "named_rejected": 1,
+        "named_rows": 48,
+        "own_denominators": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 6,
+          "VOZEN": 6
+        },
+        "own_supported": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 6,
+          "MIRO": 6,
+          "NERO": 6,
+          "VOSEN": 4,
+          "VOZEN": 6
+        },
+        "own_total": 46,
+        "raw_definition": "r35_family_readout",
+        "raw_family_readout_label_matches": 47,
+        "raw_family_readout_named_matches": 47,
+        "rows": 72,
+        "target_false_accepts": {
+          "MERO": 0,
+          "VOSEN": 0
+        },
+        "target_non_target_denominators": {
+          "MERO": 66,
+          "VOSEN": 66
+        },
+        "wrong_named_acceptances": 3
+      },
+      "scope": "opened_development_report_only"
+    }
+  },
+  "formal_G1": false,
+  "formal_G2": false,
+  "limits": {
+    "R40_terminal_state": "CAL_SCIENTIFIC_REJECTED remains unchanged; its opened72 are report-only development and are never a reopened CAL or fresh BLIND.",
+    "causal_claim": "The comparison changes representation, objective and training data. It does not isolate a single causal source of improvement.",
+    "engine_reference": "R35 training included the held engines. Its saved accepted-label results are contextual references, not equally isolated transfer fits.",
+    "independent_confidence": "Cohort counts are not continuous-stream FAR or proof of physical SSC305 performance.",
+    "parent_identity": "Known canonical parent grouping; cross-corpus physical donor overlap remains unknown.",
+    "raw_comparison": "Candidate raw is a 13-class argmax. R35 raw is its family/pair readout. Raw diagnostics have different definitions and are not ranked against each other.",
+    "source_truth": "Synthetic program intentions are labels. Frozen encoder posteriors and this head do not establish independent pronunciation truth."
+  },
+  "method": {
+    "all_valid_frames_consumed": true,
+    "class_order": [
+      "MERO",
+      "MIRO",
+      "NERO",
+      "MEMO",
+      "VOSEN",
+      "BOSEN_S",
+      "VOZEN",
+      "BOSEN_Z",
+      "HEY",
+      "PARTIAL_M",
+      "PARTIAL_V",
+      "OPEN_HEY",
+      "OPEN_PLAIN"
+    ],
+    "decision": {
+      "gap_strictly_above": 0.15,
+      "named_class_must_be_unique_top": true,
+      "normalized_score_at_least": 0.5,
+      "scores_are_independently_calibrated_probabilities": false
+    },
+    "input_dimensions": 392,
+    "l2": 0.001,
+    "name": "Five-state full-sequence latent CRF on frozen phoneme posteriors",
+    "no_family_route": true,
+    "runtime_scope": "Host readout requiring a frozen Wav2Vec2 phoneme encoder; not standalone or SSC305-qualified.",
+    "states_per_class": 5,
+    "training_weights": "equal class mass then equal known-parent mass within class",
+    "weight_constraint": "zero_feature_mean_per_class_state"
+  },
+  "preregistered_readout_diagnostics": {
+    "held_FastPitch": {
+      "baseline_accepted_correctness_by_new_raw_agreement": {
+        "baseline_correct": {
+          "new_raw_agrees": 23,
+          "new_raw_differs": 21
+        },
+        "baseline_wrong": {
+          "new_raw_agrees": 2,
+          "new_raw_differs": 0
+        }
+      },
+      "baseline_accepted_rows": 46,
+      "baseline_rejected_rows": 26,
+      "joint_fixed_decision_outcomes": {
+        "correct_named_acceptance": {
+          "correct_named_acceptance": 22,
+          "rejected_control": 0,
+          "rejected_named_row": 11,
+          "wrong_named_acceptance": 11
+        },
+        "rejected_control": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 23,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 1
+        },
+        "rejected_named_row": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 0,
+          "rejected_named_row": 2,
+          "wrong_named_acceptance": 0
+        },
+        "wrong_named_acceptance": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 0,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 2
+        }
+      },
+      "rows": 72,
+      "scope": "Already saved readout outcomes; no composite decision, new candidate, threshold search, fit or prediction.",
+      "truth_basis": "Original synthesis program intention, not independently verified acoustic truth."
+    },
+    "held_Paddle": {
+      "baseline_accepted_correctness_by_new_raw_agreement": {
+        "baseline_correct": {
+          "new_raw_agrees": 41,
+          "new_raw_differs": 6
+        },
+        "baseline_wrong": {
+          "new_raw_agrees": 1,
+          "new_raw_differs": 0
+        }
+      },
+      "baseline_accepted_rows": 48,
+      "baseline_rejected_rows": 24,
+      "joint_fixed_decision_outcomes": {
+        "correct_named_acceptance": {
+          "correct_named_acceptance": 33,
+          "rejected_control": 0,
+          "rejected_named_row": 12,
+          "wrong_named_acceptance": 2
+        },
+        "rejected_control": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 24,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 0
+        },
+        "rejected_named_row": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 0,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 0
+        },
+        "wrong_named_acceptance": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 0,
+          "rejected_named_row": 1,
+          "wrong_named_acceptance": 0
+        }
+      },
+      "rows": 72,
+      "scope": "Already saved readout outcomes; no composite decision, new candidate, threshold search, fit or prediction.",
+      "truth_basis": "Original synthesis program intention, not independently verified acoustic truth."
+    },
+    "opened_R40_72": {
+      "baseline_accepted_correctness_by_new_raw_agreement": {
+        "baseline_correct": {
+          "new_raw_agrees": 44,
+          "new_raw_differs": 2
+        },
+        "baseline_wrong": {
+          "new_raw_agrees": 2,
+          "new_raw_differs": 1
+        }
+      },
+      "baseline_accepted_rows": 49,
+      "baseline_rejected_rows": 23,
+      "joint_fixed_decision_outcomes": {
+        "correct_named_acceptance": {
+          "correct_named_acceptance": 39,
+          "rejected_control": 0,
+          "rejected_named_row": 7,
+          "wrong_named_acceptance": 0
+        },
+        "rejected_control": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 20,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 2
+        },
+        "rejected_named_row": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 0,
+          "rejected_named_row": 1,
+          "wrong_named_acceptance": 0
+        },
+        "wrong_named_acceptance": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 1,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 2
+        }
+      },
+      "rows": 72,
+      "scope": "Already saved readout outcomes; no composite decision, new candidate, threshold search, fit or prediction.",
+      "truth_basis": "Original synthesis program intention, not independently verified acoustic truth."
+    },
+    "primary_OOF144": {
+      "baseline_accepted_correctness_by_new_raw_agreement": {
+        "baseline_correct": {
+          "new_raw_agrees": 72,
+          "new_raw_differs": 19
+        },
+        "baseline_wrong": {
+          "new_raw_agrees": 2,
+          "new_raw_differs": 1
+        }
+      },
+      "baseline_accepted_rows": 94,
+      "baseline_rejected_rows": 50,
+      "joint_fixed_decision_outcomes": {
+        "correct_named_acceptance": {
+          "correct_named_acceptance": 59,
+          "rejected_control": 0,
+          "rejected_named_row": 25,
+          "wrong_named_acceptance": 7
+        },
+        "rejected_control": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 47,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 1
+        },
+        "rejected_named_row": {
+          "correct_named_acceptance": 0,
+          "rejected_control": 0,
+          "rejected_named_row": 1,
+          "wrong_named_acceptance": 1
+        },
+        "wrong_named_acceptance": {
+          "correct_named_acceptance": 1,
+          "rejected_control": 0,
+          "rejected_named_row": 0,
+          "wrong_named_acceptance": 2
+        }
+      },
+      "rows": 144,
+      "scope": "Already saved readout outcomes; no composite decision, new candidate, threshold search, fit or prediction.",
+      "truth_basis": "Original synthesis program intention, not independently verified acoustic truth."
+    }
+  },
+  "primary_OOF144": {
+    "candidate": {
+      "accepted_confusion": {
+        "BOSEN_S": {
+          "BOSEN_S": 11,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 1,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "BOSEN_Z": {
+          "BOSEN_S": 3,
+          "BOSEN_Z": 8,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 1,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "HEY": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 12,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "MEMO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 11,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 1,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "MERO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 2,
+          "MIRO": 0,
+          "NERO": 1,
+          "OTHER": 9,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "MIRO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 1,
+          "MERO": 0,
+          "MIRO": 3,
+          "NERO": 2,
+          "OTHER": 6,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "NERO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 8,
+          "OTHER": 4,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "OPEN_HEY": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 12,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "OPEN_PLAIN": {
+          "BOSEN_S": 1,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 11,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "PARTIAL_M": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 6,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "PARTIAL_V": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 6,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "VOSEN": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 2,
+          "VOSEN": 10,
+          "VOZEN": 0
+        },
+        "VOZEN": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 2,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 2,
+          "VOSEN": 1,
+          "VOZEN": 7
+        }
+      },
+      "by_engine": {
+        "FastPitch": {
+          "accepted_confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 5,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 1,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "BOSEN_Z": {
+              "BOSEN_S": 1,
+              "BOSEN_Z": 5,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MEMO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 5,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 1,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 1,
+              "OTHER": 5,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MIRO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 1,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 2,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "NERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 3,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_PLAIN": {
+              "BOSEN_S": 1,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 5,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_M": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_V": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "VOSEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 2,
+              "VOSEN": 4,
+              "VOZEN": 0
+            },
+            "VOZEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 2,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 1,
+              "VOSEN": 1,
+              "VOZEN": 2
+            }
+          },
+          "controls": 24,
+          "controls_rejected": 23,
+          "named_rejected": 16,
+          "named_rows": 48,
+          "own_denominators": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 6,
+            "MEMO": 6,
+            "MERO": 6,
+            "MIRO": 6,
+            "NERO": 6,
+            "VOSEN": 6,
+            "VOZEN": 6
+          },
+          "own_supported": {
+            "BOSEN_S": 5,
+            "BOSEN_Z": 5,
+            "MEMO": 5,
+            "MERO": 0,
+            "MIRO": 0,
+            "NERO": 3,
+            "VOSEN": 4,
+            "VOZEN": 2
+          },
+          "own_total": 24,
+          "raw_13_class_correct": 53,
+          "raw_definition": "class_argmax",
+          "raw_named_top1_correct": 31,
+          "rows": 72,
+          "target_false_accepts": {
+            "MERO": 0,
+            "VOSEN": 1
+          },
+          "target_non_target_denominators": {
+            "MERO": 66,
+            "VOSEN": 66
+          },
+          "wrong_named_acceptances": 9
+        },
+        "Paddle": {
+          "accepted_confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "BOSEN_Z": {
+              "BOSEN_S": 2,
+              "BOSEN_Z": 3,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 1,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MEMO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 6,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 2,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 4,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MIRO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 3,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "NERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 5,
+              "OTHER": 1,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_PLAIN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_M": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_V": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "VOSEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 6,
+              "VOZEN": 0
+            },
+            "VOZEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 1,
+              "VOSEN": 0,
+              "VOZEN": 5
+            }
+          },
+          "controls": 24,
+          "controls_rejected": 24,
+          "named_rejected": 10,
+          "named_rows": 48,
+          "own_denominators": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 6,
+            "MEMO": 6,
+            "MERO": 6,
+            "MIRO": 6,
+            "NERO": 6,
+            "VOSEN": 6,
+            "VOZEN": 6
+          },
+          "own_supported": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 3,
+            "MEMO": 6,
+            "MERO": 2,
+            "MIRO": 3,
+            "NERO": 5,
+            "VOSEN": 6,
+            "VOZEN": 5
+          },
+          "own_total": 36,
+          "raw_13_class_correct": 66,
+          "raw_definition": "class_argmax",
+          "raw_named_top1_correct": 42,
+          "rows": 72,
+          "target_false_accepts": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "target_non_target_denominators": {
+            "MERO": 66,
+            "VOSEN": 66
+          },
+          "wrong_named_acceptances": 2
+        }
+      },
+      "controls": 48,
+      "controls_rejected": 47,
+      "named_rejected": 26,
+      "named_rows": 96,
+      "own_denominators": {
+        "BOSEN_S": 12,
+        "BOSEN_Z": 12,
+        "MEMO": 12,
+        "MERO": 12,
+        "MIRO": 12,
+        "NERO": 12,
+        "VOSEN": 12,
+        "VOZEN": 12
+      },
+      "own_supported": {
+        "BOSEN_S": 11,
+        "BOSEN_Z": 8,
+        "MEMO": 11,
+        "MERO": 2,
+        "MIRO": 3,
+        "NERO": 8,
+        "VOSEN": 10,
+        "VOZEN": 7
+      },
+      "own_total": 60,
+      "raw_13_class_correct": 119,
+      "raw_definition": "class_argmax",
+      "raw_named_top1_correct": 73,
+      "rows": 144,
+      "target_false_accepts": {
+        "MERO": 0,
+        "VOSEN": 1
+      },
+      "target_non_target_denominators": {
+        "MERO": 132,
+        "VOSEN": 132
+      },
+      "wrong_named_acceptances": 11
+    },
+    "development_checks": {
+      "controls_nondecreasing": false,
+      "each_engine_name_at_least_4_of_6": false,
+      "each_name_at_least_10_of_12": false,
+      "own_support_each_nondecreasing": false,
+      "wrong_names_decrease": false,
+      "zero_target_false_accepts": false
+    },
+    "development_progress": false,
+    "fixed_R35": {
+      "accepted_confusion": {
+        "BOSEN_S": {
+          "BOSEN_S": 12,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 0,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "BOSEN_Z": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 12,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 0,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "HEY": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 12,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "MEMO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 12,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 0,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "MERO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 12,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 0,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "MIRO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 12,
+          "NERO": 0,
+          "OTHER": 0,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "NERO": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 12,
+          "OTHER": 0,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "OPEN_HEY": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 12,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "OPEN_PLAIN": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 12,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "PARTIAL_M": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 6,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "PARTIAL_V": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 6,
+          "VOSEN": 0,
+          "VOZEN": 0
+        },
+        "VOSEN": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 0,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 1,
+          "VOSEN": 10,
+          "VOZEN": 1
+        },
+        "VOZEN": {
+          "BOSEN_S": 0,
+          "BOSEN_Z": 2,
+          "MEMO": 0,
+          "MERO": 0,
+          "MIRO": 0,
+          "NERO": 0,
+          "OTHER": 1,
+          "VOSEN": 0,
+          "VOZEN": 9
+        }
+      },
+      "by_engine": {
+        "FastPitch": {
+          "accepted_confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "BOSEN_Z": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 6,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MEMO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 6,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 6,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MIRO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 6,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "NERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 6,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_PLAIN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_M": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_V": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "VOSEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 1,
+              "VOSEN": 5,
+              "VOZEN": 0
+            },
+            "VOZEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 2,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 1,
+              "VOSEN": 0,
+              "VOZEN": 3
+            }
+          },
+          "controls": 24,
+          "controls_rejected": 24,
+          "named_rejected": 2,
+          "named_rows": 48,
+          "own_denominators": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 6,
+            "MEMO": 6,
+            "MERO": 6,
+            "MIRO": 6,
+            "NERO": 6,
+            "VOSEN": 6,
+            "VOZEN": 6
+          },
+          "own_supported": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 6,
+            "MEMO": 6,
+            "MERO": 6,
+            "MIRO": 6,
+            "NERO": 6,
+            "VOSEN": 5,
+            "VOZEN": 3
+          },
+          "own_total": 44,
+          "raw_definition": "r35_family_readout",
+          "raw_family_readout_label_matches": 45,
+          "raw_family_readout_named_matches": 45,
+          "rows": 72,
+          "target_false_accepts": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "target_non_target_denominators": {
+            "MERO": 66,
+            "VOSEN": 66
+          },
+          "wrong_named_acceptances": 2
+        },
+        "Paddle": {
+          "accepted_confusion": {
+            "BOSEN_S": {
+              "BOSEN_S": 6,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "BOSEN_Z": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 6,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MEMO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 6,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 6,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "MIRO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 6,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "NERO": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 6,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_HEY": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "OPEN_PLAIN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 6,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_M": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "PARTIAL_V": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 3,
+              "VOSEN": 0,
+              "VOZEN": 0
+            },
+            "VOSEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 5,
+              "VOZEN": 1
+            },
+            "VOZEN": {
+              "BOSEN_S": 0,
+              "BOSEN_Z": 0,
+              "MEMO": 0,
+              "MERO": 0,
+              "MIRO": 0,
+              "NERO": 0,
+              "OTHER": 0,
+              "VOSEN": 0,
+              "VOZEN": 6
+            }
+          },
+          "controls": 24,
+          "controls_rejected": 24,
+          "named_rejected": 0,
+          "named_rows": 48,
+          "own_denominators": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 6,
+            "MEMO": 6,
+            "MERO": 6,
+            "MIRO": 6,
+            "NERO": 6,
+            "VOSEN": 6,
+            "VOZEN": 6
+          },
+          "own_supported": {
+            "BOSEN_S": 6,
+            "BOSEN_Z": 6,
+            "MEMO": 6,
+            "MERO": 6,
+            "MIRO": 6,
+            "NERO": 6,
+            "VOSEN": 5,
+            "VOZEN": 6
+          },
+          "own_total": 47,
+          "raw_definition": "r35_family_readout",
+          "raw_family_readout_label_matches": 47,
+          "raw_family_readout_named_matches": 47,
+          "rows": 72,
+          "target_false_accepts": {
+            "MERO": 0,
+            "VOSEN": 0
+          },
+          "target_non_target_denominators": {
+            "MERO": 66,
+            "VOSEN": 66
+          },
+          "wrong_named_acceptances": 1
+        }
+      },
+      "controls": 48,
+      "controls_rejected": 48,
+      "named_rejected": 2,
+      "named_rows": 96,
+      "own_denominators": {
+        "BOSEN_S": 12,
+        "BOSEN_Z": 12,
+        "MEMO": 12,
+        "MERO": 12,
+        "MIRO": 12,
+        "NERO": 12,
+        "VOSEN": 12,
+        "VOZEN": 12
+      },
+      "own_supported": {
+        "BOSEN_S": 12,
+        "BOSEN_Z": 12,
+        "MEMO": 12,
+        "MERO": 12,
+        "MIRO": 12,
+        "NERO": 12,
+        "VOSEN": 10,
+        "VOZEN": 9
+      },
+      "own_total": 91,
+      "raw_definition": "r35_family_readout",
+      "raw_family_readout_label_matches": 92,
+      "raw_family_readout_named_matches": 92,
+      "rows": 144,
+      "target_false_accepts": {
+        "MERO": 0,
+        "VOSEN": 0
+      },
+      "target_non_target_denominators": {
+        "MERO": 132,
+        "VOSEN": 132
+      },
+      "wrong_named_acceptances": 3
+    }
+  },
+  "product_qualification": false,
+  "public_boundary": "Only fixed methods, complete aggregates and hashes; no row/voice identities, transcripts, native programs, arrays, weights or private storage locations.",
+  "schema": "kws-ordered-posterior-public-development-v1",
+  "scope": "Already opened synthetic development; no formal G1 or device acceptance.",
+  "status": "DEVELOPMENT_CRITERIA_NOT_MET",
+  "trained_models": [
+    {
+      "evaluation_parent_count": 1,
+      "evaluation_role": "whole_person_fold",
+      "evaluation_rows": 24,
+      "known_parent_overlap": 0,
+      "model_number": 1,
+      "model_sha256": "841df3368323ff4eb13fadc24fa3bae575eb5f0530e5f7321852b47d4fb956ed",
+      "optimizer": {
+        "completed_function_evaluations": 111,
+        "converged": false,
+        "frame_count": 36686,
+        "gradient_infinity_norm": 0.0979632977462667,
+        "gradient_l2_norm": 0.1954868893536053,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 111,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.7393985094244274,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 1029,
+        "sample_weight_sum": 0.9999999999999998,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 59,
+      "training_rows": 1029
+    },
+    {
+      "evaluation_parent_count": 1,
+      "evaluation_role": "whole_person_fold",
+      "evaluation_rows": 24,
+      "known_parent_overlap": 0,
+      "model_number": 2,
+      "model_sha256": "4efcb010e923c7a6ba925e50bf298e5d91c2bd1be37f096ad85315830a4f9c93",
+      "optimizer": {
+        "completed_function_evaluations": 112,
+        "converged": false,
+        "frame_count": 36745,
+        "gradient_infinity_norm": 0.1585694243426213,
+        "gradient_l2_norm": 0.20533357941409897,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 112,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.7232562167875249,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 1029,
+        "sample_weight_sum": 0.9999999999999999,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 59,
+      "training_rows": 1029
+    },
+    {
+      "evaluation_parent_count": 1,
+      "evaluation_role": "whole_person_fold",
+      "evaluation_rows": 24,
+      "known_parent_overlap": 0,
+      "model_number": 3,
+      "model_sha256": "c9a5e960eb3629c30b7d6b610df4dd58832b0d84722acb01472d0bd659e2e1b9",
+      "optimizer": {
+        "completed_function_evaluations": 110,
+        "converged": false,
+        "frame_count": 36810,
+        "gradient_infinity_norm": 0.07419486632010122,
+        "gradient_l2_norm": 0.14363592890473106,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 110,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.737894876561723,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 1029,
+        "sample_weight_sum": 1.0,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 59,
+      "training_rows": 1029
+    },
+    {
+      "evaluation_parent_count": 1,
+      "evaluation_role": "whole_person_fold",
+      "evaluation_rows": 24,
+      "known_parent_overlap": 0,
+      "model_number": 4,
+      "model_sha256": "d4d32774d701332f1377044aeb89d37abe508d23a2698f432b7172ae1b173e52",
+      "optimizer": {
+        "completed_function_evaluations": 111,
+        "converged": false,
+        "frame_count": 36876,
+        "gradient_infinity_norm": 0.10137491756674863,
+        "gradient_l2_norm": 0.1634926694193188,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 111,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.7464255566728166,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 1029,
+        "sample_weight_sum": 0.9999999999999999,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 59,
+      "training_rows": 1029
+    },
+    {
+      "evaluation_parent_count": 1,
+      "evaluation_role": "whole_person_fold",
+      "evaluation_rows": 24,
+      "known_parent_overlap": 0,
+      "model_number": 5,
+      "model_sha256": "1223a1a3bd84e604acacc4d0f67f3d33902b8858127c0d6017afead63453a5ea",
+      "optimizer": {
+        "completed_function_evaluations": 114,
+        "converged": false,
+        "frame_count": 36862,
+        "gradient_infinity_norm": 0.090391437562902,
+        "gradient_l2_norm": 0.1917255991738619,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 114,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.7446905768912093,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 1029,
+        "sample_weight_sum": 1.0,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 59,
+      "training_rows": 1029
+    },
+    {
+      "evaluation_parent_count": 1,
+      "evaluation_role": "whole_person_fold",
+      "evaluation_rows": 24,
+      "known_parent_overlap": 0,
+      "model_number": 6,
+      "model_sha256": "9f03c63f4712b13f6387dea550bda2bc489a1459afea130e455b1e92679772d7",
+      "optimizer": {
+        "completed_function_evaluations": 111,
+        "converged": false,
+        "frame_count": 36843,
+        "gradient_infinity_norm": 0.05475795281439876,
+        "gradient_l2_norm": 0.12605345650988997,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 111,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.7958389134458173,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 1029,
+        "sample_weight_sum": 0.9999999999999999,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 59,
+      "training_rows": 1029
+    },
+    {
+      "evaluation_parent_count": 6,
+      "evaluation_role": "engine_and_person_transfer",
+      "evaluation_rows": 72,
+      "known_parent_overlap": 0,
+      "model_number": 7,
+      "model_sha256": "9d4a080a22384f334a5242bbf52e88a738ede1b77e96d79d41f1b0d378a64f50",
+      "optimizer": {
+        "completed_function_evaluations": 121,
+        "converged": false,
+        "frame_count": 20833,
+        "gradient_infinity_norm": 0.10123409064481122,
+        "gradient_l2_norm": 0.17850757734803435,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 121,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.6422912882172862,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 537,
+        "sample_weight_sum": 1.0,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 40,
+      "training_rows": 537
+    },
+    {
+      "evaluation_parent_count": 6,
+      "evaluation_role": "engine_and_person_transfer",
+      "evaluation_rows": 72,
+      "known_parent_overlap": 0,
+      "model_number": 8,
+      "model_sha256": "e36570d89f4018c8a9e0d8b2f4e1ac1b52db1081db159f6258465f4234a988b6",
+      "optimizer": {
+        "completed_function_evaluations": 116,
+        "converged": false,
+        "frame_count": 26690,
+        "gradient_infinity_norm": 0.10478086306889343,
+        "gradient_l2_norm": 0.1968175687861443,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 116,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.7853364031219405,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 725,
+        "sample_weight_sum": 1.0,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 54,
+      "training_rows": 725
+    },
+    {
+      "evaluation_parent_count": 6,
+      "evaluation_role": "full_fit_opened_R40_replay",
+      "evaluation_rows": 72,
+      "known_parent_overlap": 0,
+      "model_number": 9,
+      "model_sha256": "8e4695c6c0118b4d80ea6659df68cc25abc7fffa3986afcc4162eec8b2ccb830",
+      "optimizer": {
+        "completed_function_evaluations": 113,
+        "converged": false,
+        "frame_count": 37575,
+        "gradient_infinity_norm": 0.14735801876227547,
+        "gradient_l2_norm": 0.27563042792093273,
+        "heldout_checkpoint_selection": false,
+        "initialization": "zeros",
+        "l2": 0.001,
+        "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "nfev": 113,
+        "nit": 100,
+        "numerical_failure_present": false,
+        "objective": 0.7574893587561475,
+        "optimizer": "L-BFGS-B",
+        "original_message_sha256": "5c3670d4d34f038248518d8c38342661a2423742ad228283dcab942293478705",
+        "parameter_array_shape": [
+          13,
+          5,
+          392
+        ],
+        "retry_count": 0,
+        "sample_count": 1053,
+        "sample_weight_sum": 1.0,
+        "serialized_weight_values": 25480,
+        "status": 1,
+        "weight_constraint": "zero_feature_mean_per_class_state"
+      },
+      "training_parent_count": 60,
+      "training_rows": 1053
+    }
+  ],
+  "training_authority": false
+}
