@@ -1,5 +1,13 @@
 # kws-data：中文唤醒词研究数据
 
+## 2026-12-09 英文双候选纯合成研究
+
+**Hey Mero /heɪ ˈmɛroʊ/ 与 Hey Vosen /heɪ ˈvoʊsən/ 保持独立候选身份。** R17、R40未建立来源准入；已暴露的R41及有序后验资料继续按开发证据处理。新的有界来源实验、四原生观察器、谱系隔离快照、独立FSMN训练和带置信工作点的C11路径，见[kws-pipeline实现审查 #909](https://github.com/jiying2007/kws-pipeline/pull/909)与[新探索实现说明](https://github.com/jiying2007/kws-pipeline/blob/f7c018ffd5e3c3ba6ea7f8a303467a72f78ebfd7/research/english_kws_v7/exploration/README.zh-CN.md)。
+
+本阶段英文实验只使用已登记的合成参考与开源模型，生成、观察、机器音型证据、真实训练和资格分别记账。UNKNOWN保留在完整计划分母中，不进入负例。E1-A只做来源控制诊断；E1-B整批确认及新来源资格尚未完成，后续训练须使用独立冻结、可回算的来源与TRAIN/DEV快照。历史失败结论与旧禁用训练配置保持原身份。
+
+原始波形、原生转写、logits和逐条诊断保留在私有执行证据中；本页更新当前研究导航。既有42条公开catalog及下方中文历史资料的身份与用途保持原样。新的独立CAL/LOCKED连续流与物理SSC305验收仍需各自实际数据和测量。
+
 [中英文 KWS 音频数据源与模型许可研究入口](automation/README.md)：仅无模型的离线任务规划；不改变当前来源/标签审核与训练准入。
 
 ## 2026-11-07 自然窗口证据消费进展
